@@ -2347,6 +2347,11 @@ function vScore(V){
 
 /* ===== i18n.js ===== */
 var AR = {
+"Members":"الأعضاء",
+"Search name or email":"دوّر بالاسم أو الإيميل",
+"Choose a member to edit":"اختار عضو للتعديل",
+"No members found":"مفيش أعضاء",
+"Waiting for approval":"مستنيين الموافقة",
 "Go straight to":"روح على طول لـ",
 "Signed out – please sign in again":"اتسجّل خروجك – ادخل تاني","Too many requests – please wait a minute and try again":"طلبات كتير – استنى دقيقة وجرّب تاني","Platform tools (all clubs, Accounts) are hidden because this account is not the platform owner. If you are, run the latest setup SQL in Supabase, then tap 🔄.":"أدوات المنصة (كل الأندية والحسابات) مخفية لأن الحساب ده مش صاحب المنصة. لو انت صاحبها، شغّل أحدث كود SQL في Supabase وبعدين دوس 🔄.",
 "FIP category":"فئة FIP",
@@ -4953,6 +4958,20 @@ function vOnline(){
 }
 
 /* ---------- owner: club card (branding, members) ---------- */
+var MSEL = { q:'', id:'', f:'pend' };
+function memberShow(m){ if (m.status === 'pending') return true; return MSEL.id === m.user_id; }
+function memberPicker(){
+  var L = CLUBM.list.filter(function(m){ return m.status !== 'pending'; }), q = normName(MSEL.q || '');
+  var R0 = { owner:0, creator:1, scorer:2, viewer:3 };
+  var opts = L.filter(function(m){ return !q || normName((m.name || '') + ' ' + (m.email || '')).indexOf(q) >= 0; })
+    .sort(function(a, b){ return (R0[a.role] - R0[b.role]) || String(a.name || a.email).localeCompare(String(b.name || b.email)); });
+  var cnt = {}; L.forEach(function(m){ cnt[m.role] = (cnt[m.role] || 0) + 1; });
+  return '<h4>👥 ' + 'Members' + ' (' + L.length + ') <span class="mut">' + ['owner', 'creator', 'scorer', 'viewer'].filter(function(r){ return cnt[r]; }).map(function(r){ return ROLE_INFO[r][0] + ' ' + cnt[r]; }).join(' · ') + '</span></h4>' +
+    '<div class="row"><input type="text" dir="auto" placeholder="🔍 ' + 'Search name or email' + '" value="' + esc(MSEL.q) + '" oninput="MSEL.q=this.value;clearTimeout(MSEL.t);MSEL.t=setTimeout(function(){ render(); var e=document.querySelector(\'.msearch\'); if(e){ e.focus(); e.setSelectionRange(e.value.length,e.value.length); } },350)" class="msearch" style="flex:1;min-width:150px"></div>' +
+    '<select onchange="MSEL.id=this.value;render()"><option value="">' + (opts.length ? '— ' + 'Choose a member to edit' + ' (' + opts.length + ') —' : 'No members found') + '</option>' +
+    opts.map(function(m){ return '<option value="' + esc(m.user_id) + '"' + (MSEL.id === m.user_id ? ' selected' : '') + '>' + ROLE_INFO[m.role][0] + ' ' + esc(m.name || m.email) + ' · ' + esc(m.email || '') + '</option>'; }).join('') + '</select>' +
+    '';
+}
 function vClub(){
   if (role() !== 'owner' || BUILD !== 'web') return '';
   var h = '';
@@ -4971,8 +4990,8 @@ function vClub(){
       '<div class="row">' + btn('📤 Send invite on WhatsApp', 'A.clubInviteSend()', 'pri') + btn('Copy link', 'A.copy(clubInvite())', 'ghost') + btn('🔄', 'CLUBM.at=0;render()', 'sm ghost') + '</div>' +
       fld('New accounts', '<div class="seg"><button class="' + (CLUB.auto !== false ? 'on' : '') + '" onclick="if(CLUB.auto===false)A.clubAuto()">' + 'Auto-approve players & scorers' + '</button><button class="' + (CLUB.auto === false ? 'on' : '') + '" onclick="if(CLUB.auto!==false)A.clubAuto()">' + 'I approve everyone' + '</button></div>') +
       (pend.length ? '<div class="banner warn">⏳ ' + pend.length + ' ' + 'waiting for approval' + '</div>' : '') +
-      CLUBM.list.map(function(m){ var own = m.role === 'owner', id = 'm_' + m.user_id;
-        return '<div class="mrow' + (m.status === 'pending' ? ' pend' : '') + '"><div><b class="nt">' + esc(m.name || m.email) + '</b> <span class="mut nt">' + esc(m.email || '') + '</span>' + (m.status === 'pending' ? ' <span class="tag warn">' + 'pending' + '</span>' : '') + '</div>' +
+      memberPicker() + CLUBM.list.filter(memberShow).sort(function(a, b){ return (a.status === 'pending' ? 1 : 0) - (b.status === 'pending' ? 1 : 0); }).map(function(m, ix, arr){ var hd = m.status === 'pending' && (ix === 0 || arr[ix - 1].status !== 'pending') ? '<h4>⏳ ' + 'Waiting for approval' + '</h4>' : ''; var own = m.role === 'owner', id = 'm_' + m.user_id;
+        return hd + '<div class="mrow' + (m.status === 'pending' ? ' pend' : '') + '"><div><b class="nt">' + esc(m.name || m.email) + '</b> <span class="mut nt">' + esc(m.email || '') + '</span>' + (m.status === 'pending' ? ' <span class="tag warn">' + 'pending' + '</span>' : '') + '</div>' +
           (own ? '<div class="mut">👑 ' + 'Manager – full access to this club' + '</div>' :
           (m.want ? '<div class="mut">' + 'Asked for' + ': ' + ROLE_INFO[m.want][0] + ' ' + ROLE_INFO[m.want][1] + '</div>' : '') + '<div class="row"><select id="' + id + '">' + ['scorer', 'creator', 'viewer'].map(function(r){ var cur = m.status === 'pending' ? (m.want || 'scorer') : m.role; return '<option value="' + r + '"' + (cur === r ? ' selected' : '') + '>' + ROLE_INFO[r][0] + ' ' + ROLE_INFO[r][1] + '</option>'; }).join('') + '</select>' +
           btn(m.status === 'pending' ? '✅ Approve' : 'Save', 'A.clubSetRole(' + jsq(m.user_id) + ')', 'sm pri') + btn('✕', 'A.clubRemove(' + jsq(m.user_id) + ')', 'sm danger') + '</div>' +
