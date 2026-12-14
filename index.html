@@ -1107,7 +1107,9 @@ function saveS(){ if (typeof suAuto === 'function') suAuto();
   clearTimeout(saveT); saveT = setTimeout(function(){ var d = remote(); if (d && !emp){ d.set('s_' + S.tid, S); d.set('slots', SLOTS); d.set('cur', S.tid); } if (S.liveOn || S.scOn || (typeof clubOn === 'function' && clubOn() && canManage())) livePush(); }, 800);
 }
 function saveR(){ RT = null; if (typeof PUB !== 'undefined') PUB.dirty = 1; if (useLocalShared()) lsSet('pm_roster', R); var d = remote(); if (d) d.set('roster', R); }
-function saveH(){ RT = null; if (typeof PUB !== 'undefined') PUB.dirty = 1; if (useLocalShared()) lsSet('pm_hist', HIST); var d = remote(); if (d) d.set('hist', HIST); }
+function saveH(){ RT = null; if (typeof PUB !== 'undefined') PUB.dirty = 1; if (useLocalShared()) lsSet('pm_hist', HIST); var d = remote(); if (!d) return;
+    Promise.resolve(d.get('hist')).then(function(hi){ var del = {}; (typeof HDEL !== 'undefined' ? HDEL : []).forEach(function(z){ del[z] = 1; }); var ids = {}; HIST.forEach(function(h){ ids[h.id] = 1; }); var add = 0;
+      (hi || []).forEach(function(h){ if (!ids[h.id] && !del[h.id]){ HIST.push(h); add = 1; } }); if (add){ RT = null; lsSet('pm_hist', HIST); } d.set('hist', HIST); }, function(){ d.set('hist', HIST); }); }
 function saveLG(){ if (useLocalShared()) lsSet('pm_lgs', LG); var d = remote(); if (d) LG.forEach(function(l){ d.set('lg_' + l.id, l); }); }
 function loadLocal(){
   S = fixS(lsGet('pm_S', null) || defS()); R = lsGet('pm_roster', {}) || {};
@@ -1130,7 +1132,7 @@ function syncPull(){
         if (!X.payNote && xr.payNote) X.payNote = xr.payNote; if ((xr.upd || 0) > (X.upd || 0)) ['ev', 'pht', 'refs', 'lad', 'ladDone', 'ladLog', 'lfgHide', 'seenIb', 'evAuto', 'venues', 'payAuto', 'pin', 'book', 'wal', 'pkgs', 'pred', 'coach', 'ciSeen', 'payLog', 'payQ', 'paySeen', 'upd'].forEach(function(k){ if (xr[k] !== undefined) X[k] = xr[k]; }); if (typeof fixX2 === 'function') fixX2(); if (typeof fixX3 === 'function') fixX3(); if (typeof fixPay === 'function') fixPay(); lsSet('pm_x', X); }
     var ro = a[0] || {}, hi = a[1] || [], lgs = a[2] || [], sl = a[3] || {};
     Object.keys(ro).forEach(function(k){ if (!R[k]) R[k] = ro[k]; else if ((ro[k].at || 0) > (R[k].at || 0) || (ro[k].lv && !R[k].lv)) R[k] = ro[k]; });
-    var ids = {}; HIST.forEach(function(h){ ids[h.id] = 1; }); hi.forEach(function(h){ if (!ids[h.id]) HIST.push(h); });
+    var ids = {}, hdl = {}; (typeof HDEL !== 'undefined' ? HDEL : []).forEach(function(z){ hdl[z] = 1; }); HIST = HIST.filter(function(h){ return !hdl[h.id]; }); HIST.forEach(function(h){ ids[h.id] = 1; }); hi.forEach(function(h){ if (!ids[h.id] && !hdl[h.id]) HIST.push(h); });
     var lids = {}; LG.forEach(function(l){ lids[l.id] = 1; }); lgs.forEach(function(x){ var l = x.data || x; if (l && l.id && !lids[l.id]) LG.push(l); });
     Object.keys(sl).forEach(function(k){ if (!SLOTS[k]) SLOTS[k] = sl[k]; });
     saveR(); saveH(); saveLG(); saveS(); return true;
@@ -1504,7 +1506,7 @@ function profile(n){
   var m = w + d + l;
   return '<div class="prof"><div class="ph">' + av(n) + '<b class="nt">' + esc(n) + '</b> ' + lvTag(n) + (isLocked(n) ? ' 🔒' : '') + ' <span class="mut">' + esc(bandOf(lvNumOf(n))) + '</span>' + (role() === 'owner' ? ' ' + btn('✏️', 'A.lvEdit(' + jsq(n) + ')', 'sm ghost') : '') + '</div>' + ((badgesAll()[n] || []).length ? '<div class="bdg">' + badgesAll()[n].map(badgeChip).join('') + '</div>' : '') +
     '<div class="kp"><div><b>' + w + '-' + d + '-' + l + '</b><span>Record</span></div><div><b>' + (m ? Math.round(100 * (w + d / 2) / m) : 0) + '%</b><span>Win %</span></div><div><b>' + (gd > 0 ? '+' : '') + gd + '</b><span>GD</span></div><div><b>' + (eloOf(n) == null ? '–' : Math.round(eloOf(n))) + '</b><span>Rating</span></div></div>' +
-    '<div>Form: ' + (form || '–') + '</div><div>Best partner: ' + (bp ? nm(bp) + ' (' + part[bp].w + '/' + part[bp].m + ')' : '–') + '</div><div>Toughest opponent: ' + (to ? nm(to) + ' (' + opp[to].l + ' losses in ' + opp[to].m + ')' : '–') + '</div>' + ratingCurve(n) + '<div class="row">' + btn('🪪 Player card', 'A.myCard(' + jsq(n) + ')', 'sm') + btn('🎁 Wrapped', 'A.myWrap(' + jsq(n) + ')', 'sm') + (canManage() ? btn('📷 Photo', 'A.setPh(' + jsq(n) + ')', 'sm ghost') : '') + '</div></div>';
+    '<div>Form: ' + (form || '–') + '</div><div>Best partner: ' + (bp ? nm(bp) + ' (' + part[bp].w + '/' + part[bp].m + ')' : '–') + '</div><div>Toughest opponent: ' + (to ? nm(to) + ' (' + opp[to].l + ' losses in ' + opp[to].m + ')' : '–') + '</div>' + ratingCurve(n) + '<div class="row">' + btn('🪪 Player card', 'A.myCard(' + jsq(n) + ')', 'sm') + btn('🎁 Wrapped', 'A.myWrap(' + jsq(n) + ')', 'sm') + (canManage() ? btn('📷 Photo', 'A.setPh(' + jsq(n) + ')', 'sm ghost') + (hasPhoto(n) ? btn('🗑 ' + 'Delete photo', 'A.phDel(' + jsq(n) + ')', 'sm danger') : '') : '') + '</div></div>';
 }
 function ratingCurve(n){
   var c = (ratings().curve[n] || []); if (c.length < 2) return '<p class="mut">Rating curve appears after a few rated matches.</p>';
@@ -1670,14 +1672,14 @@ var HELP = {
     ['Score-entry link for players','Board → 📝 Score-entry link → Start → Send on WhatsApp (or show the QR). Players open it on their phones, write their name and enter the games; the standings update for everyone. They can only enter scores – no schedule, attendance, penalties or settings. Add a PIN if the link may be forwarded. Keep the app open on your phone so it collects the scores. Scores you type yourself always win. Needs the website version with the online database.'],
     ['Club page, events and growth','🏟 Club tab (owner): share one club link for WhatsApp/Instagram. It shows the ranking, upcoming events, latest results, the ladder, find-a-game and a beginners guide – no account needed. Create an event, share it; players register with name, WhatsApp number and a photo; you approve or accept automatically until full; ⚡ Create tournament turns the list into a session. Players open their page from the ranking to share their 🪪 padel card and monthly 🎁 Wrapped. Invite links give the 🧲 Recruiter badge when the friend plays. 🔔 alerts work while the page or installed app is open.'],
     ['Keep your data safe','Open the app from the same link every time (put the website on Netlify and add it to the home screen). Use Setup → Tournaments & backup → Export before changing phones.']],
- ar:[['بداية سريعة','1. الإعداد ← 📋 لصق القائمة (انسخ الأسماء من واتساب أولاً) أو اضغط على اللاعبين المحفوظين.\n2. اختر النظام وعدد الملاعب وطريقة انتهاء المباراة.\n3. ⚡ إنشاء الجدول.\n4. المباريات ← اكتب جيمات كل فريق (أو اضغط فاز الأعلى / فاز الأسفل).\n5. الترتيب يظهر مباشرة. الأرشيف ← أرشفة الجلسة في آخر الليلة.'],
-  ['قائمة اللاعبين','اسم في كل سطر. الأرقام والإيموجي والعلامات المخفية من واتساب تُحذف تلقائياً. اختياري بعد فاصلة: الجهة L / R / F (مرن) و M / W (للمختلط فقط). مثال: أحمد, L'],
-  ['الفرق الثابتة','اختر لاعبين واضغط ➕ إضافة فريق (أضف ثالثاً لفريق ثلاثي). الباقي يتم تقسيمهم تلقائياً. اللاعب المتنقل ليس له شريك ثابت: يلعب ضد كل فريق مرة مع شريك من فريق مستريح. لو العدد فردي يصبح لاعب واحد متنقلاً تلقائياً.'],
-  ['تغيير النظام في نص الجلسة','اختر نظاماً آخر من الإعداد. المباريات الملعوبة تُحفظ كـ "المرحلة 1" ونقاطها تبقى في الترتيب، والجدول الجديد يكمل الدوران: الأقل لعباً أو الأطول راحة يلعب أولاً. أضف أو احذف لاعبين ثم ⚡ إنشاء الجدول. من الترتيب يمكنك عرض كل المراحل معاً أو كل مرحلة وحدها.'],
-  ['إضافة مباراة لُعبت خارج الجدول','السجل ← اختر 4 لاعبين والنتيجة والجولة. افتراضياً تدخل في الجولة التالية لآخر جولة مسجلة. الجولات التي فيها نتائج تبقى، والجولات بعدها يُعاد بناؤها حول المباراة الجديدة ليظل الدوران عادلاً. اختر جولة ملعوبة لتضيفها داخلها.'],
-  ['تعديل مباراة في الجدول','اضغط ✎ على أي مباراة بدون نتيجة لتبديل اللاعبين أو حذفها.'],
-  ['المتأخرون والغائبون','المباريات ← الحضور: علّم الغائب أو اختر دقائق التأخير ثم تحديث الجدول. المباريات الملعوبة تبقى. خصم التأخير من الإعداد ← إعدادات إضافية.'],
-  ['النتيجة','بالوقت: العب حتى الصافرة واكتب الجيمات، التساوي = تعادل. بالنتيجة: سِتات إلى N جيم بفارق 2. التاي بريك (لـ 7 بفارق 2) عند N-N زي FIP (6-6 ← 7-6، و4-4 ← 5-4 في الميني سِت)، أو عند N−1 للسِتات القصيرة. أفضل من 3 ممكن يخلص بسِت كامل أو تاي بريك فاصل لـ 7 أو سوبر تاي بريك لـ 10 (اكتب نقاط التاي بريك كسِت تالت، مثلاً 10-8). عند 40-40: نقطة ذهبية، أو نقطة النجمة (FIP: بعد ديوسين بأدفانتيج الديوس التالت نقطة فاصلة – وتقدر تختار العدد)، أو أدفانتيج عادي. 🎾 التسجيل المباشر والحَكَم بيمشوا على القواعد دي (قاعدة FIP 5): تغيير الجهة بعد أول جيم من غير راحة، وبعدين بعد كل جيم فردي مع عداد 90 ثانية، وكل 6 نقاط في التاي بريك (20 ثانية)، ودقيقتين بين السِتات. 🧰 أدوات الماتش في الحَكَم/التسجيل المباشر: 🪙 القرعة (قاعدة 4)، ⏱ مؤقتات FIP (إحماء 3:00، تغيير الجهة 1:30، بين السِتات 2:00، بين النقط 0:20)، 🚑 وقت علاج 3 دقايق مرة لكل لاعب أو انسحاب، 🟨 عقوبات (سلوك: إنذار ← إنذار وخصم نقطة ← استبعاد؛ وقت: إنذار ← خسارة الإرسال الأول/نقطة). 🚪 W.O. في كارت الماتش بيسجّل انسحاب (قاعدة FIP 2: الفريق اللي مش جاهز بعد 10 دقايق من البداية بيخسر؛ الفريق الحاضر بيكسب كل سِت 6-0).'],
+ ar:[["بداية سريعة", "1. التجهيز ← 📋 الصق القايمة (انسخ الأسامي من الواتساب الأول) أو دوس على اللاعيبة المحفوظين.\n2. اختار النظام وعدد الملاعب والماتش هيخلص إزاي.\n3. ⚡ اعمل الجدول.\n4. الماتشات ← اكتب جيمات كل فريق (أو دوس \"اللي فوق كسب\" / \"اللي تحت كسب\").\n5. الترتيب بيتحدّث على طول. وفي آخر الليلة: الأدوات ← 🌙 خلّص الليلة."],
+    ["قايمة اللاعيبة", "اسم في كل سطر. الأرقام والإيموجي والعلامات المستخبية بتاعة الواتساب بتتشال لوحدها. اختياري بعد فصلة: الجهة L / R / F (أي جهة) و M / W (للمختلط بس). مثال: أحمد, L"],
+    ["الفرق الثابتة", "اختار لاعبين ودوس ➕ ضيف فريق (ضيف تالت لو ثلاثي). الباقي بيتقسموا لوحدهم. اللاعب المتنقل ملوش شريك ثابت: بيلعب قصاد كل فريق مرة مع شريك من فريق مستريح. ولو العدد فردي، واحد بيبقى متنقل لوحده."],
+    ["تغيير النظام في نص الجلسة", "اختار نظام تاني من التجهيز. الماتشات اللي اتلعبت بتتحفظ كـ \"مرحلة 1\" ونقطها بتفضل في الترتيب، والجدول الجديد بيكمّل الدوران: اللي لعب أقل أو ارتاح أكتر بيلعب الأول. ضيف أو شيل لاعيبة وبعدين ⚡ اعمل الجدول."],
+    ["ضيف ماتش اتلعب برا الجدول", "السجل ← اختار الـ 4 لاعيبة والنتيجة والجولة. افتراضياً بيدخل في الجولة اللي بعد آخر جولة متسجلة، والجولات اللي بعدها بتتعاد عشان الدوران يفضل عادل."],
+    ["تعديل ماتش في الجدول", "دوس ✎ على أي ماتش لسه متسجلش عشان تبدّل اللاعيبة أو تمسحه."],
+    ["المتأخرين والغايبين", "الماتشات ← الحضور: علّم الغايب أو اكتب دقايق التأخير وبعدين حدّث الجدول. الماتشات اللي اتلعبت بتفضل زي ما هي. خصم التأخير من التجهيز ← إعدادات تانية."],
+    ['النتيجة','بالوقت: العب حتى الصافرة واكتب الجيمات، التساوي = تعادل. بالنتيجة: سِتات إلى N جيم بفارق 2. التاي بريك (لـ 7 بفارق 2) عند N-N زي FIP (6-6 ← 7-6، و4-4 ← 5-4 في الميني سِت)، أو عند N−1 للسِتات القصيرة. أفضل من 3 ممكن يخلص بسِت كامل أو تاي بريك فاصل لـ 7 أو سوبر تاي بريك لـ 10 (اكتب نقاط التاي بريك كسِت تالت، مثلاً 10-8). عند 40-40: نقطة ذهبية، أو نقطة النجمة (FIP: بعد ديوسين بأدفانتيج الديوس التالت نقطة فاصلة – وتقدر تختار العدد)، أو أدفانتيج عادي. 🎾 التسجيل المباشر والحَكَم بيمشوا على القواعد دي (قاعدة FIP 5): تغيير الجهة بعد أول جيم من غير راحة، وبعدين بعد كل جيم فردي مع عداد 90 ثانية، وكل 6 نقاط في التاي بريك (20 ثانية)، ودقيقتين بين السِتات. 🧰 أدوات الماتش في الحَكَم/التسجيل المباشر: 🪙 القرعة (قاعدة 4)، ⏱ مؤقتات FIP (إحماء 3:00، تغيير الجهة 1:30، بين السِتات 2:00، بين النقط 0:20)، 🚑 وقت علاج 3 دقايق مرة لكل لاعب أو انسحاب، 🟨 عقوبات (سلوك: إنذار ← إنذار وخصم نقطة ← استبعاد؛ وقت: إنذار ← خسارة الإرسال الأول/نقطة). 🚪 W.O. في كارت الماتش بيسجّل انسحاب (قاعدة FIP 2: الفريق اللي مش جاهز بعد 10 دقايق من البداية بيخسر؛ الفريق الحاضر بيكسب كل سِت 6-0).'],
   ['المستويات','المستويات على مقياس Playtomic من 0 لـ 7: أقل من 1 بداية، 1–1.49 مبتدئ، 1.5–2.49 متوسط مبتدئ، 2.5–3.49 متوسط، 3.5–4.49 متوسط عالي، 4.5–5.49 متوسط متقدم، 5.5+ منافسات. اللاعب الجديد بيبدأ بالمستوى اللي اختاره وهو بيسجل (أو 2.0) وبيتغير بعد كل ماتش مؤرشف: النتيجة ومتوسط المنافسين والشريك. الموثوقية بتزيد مع عدد الماتشات – عند 0% المستوى بيتحرك بسرعة، وعند 100% بيتحرك قليل. المالك بس يقدر يعدّل المستوى أو يقفله (الأرشيف ← مستويات اللاعيبة).'],
   ['المستخدمين وتسجيل الدخول ووضع العرض','1) الأدوات ← 🔐 المستخدمين والصلاحيات ← اكتب اسمك وباسورد المالك ← حفظ باسورد المالك. من دلوقتي التطبيق بيفتح على شاشة تسجيل الدخول. 2) إضافة مستخدم: اسم + باسورد + صلاحية (مسجّل نتايج = النتايج بس؛ منظم = يعمل ويدير بطولات وتقدر تحدد الأنظمة؛ مشاهدة بس). 3) لو هتدي الموبايل لحد: 🏠 ← تغيير المستخدم، وهو يدخل بالباسورد بتاعه. 4) وضع العرض: 🏠 ← 📺 وضع العرض. بيعرض الجولة الحالية والنتايج والترتيب وبيتحدث لوحده ومحدش يقدر يغيّر حاجة. الخروج منه محتاج باسورد. 5) نسيت باسورد المالك؟ مفيش استرجاع – خلي معاك نسخة احتياطية (الإعداد ← البطولات والنسخ الاحتياطي ← تصدير). القفل شغال على الجهاز ده؛ للموبايلات التانية استخدم روابط العرض المباشر.'],
     ['رابط تسجيل النتايج للاعيبة','الترتيب ← 📝 رابط تسجيل النتايج ← ابدأ ← ابعت على واتساب (أو اعرض الـ QR). اللاعيبة يفتحوه على موبايلاتهم ويكتبوا اسمهم والجيمات؛ والترتيب بيتحدث للكل. يقدروا يسجّلوا نتايج بس – مفيش جدول أو حضور أو عقوبات أو إعدادات. ضيف رقم سري لو الرابط ممكن يتبعت لحد تاني. خلي التطبيق مفتوح على موبايلك عشان يجمع النتايج. النتايج اللي انت بتكتبها بنفسك ليها الأولوية. محتاج نسخة الموقع مع قاعدة البيانات أونلاين.'],
@@ -2111,11 +2113,12 @@ function vPayments(){
   var h = fld('Payment note (InstaPay / Vodafone Cash)', '<input type="text" dir="auto" value="' + esc(X.payNote) + '" placeholder="InstaPay: name@instapay · Vodafone Cash: 010…" onchange="X.payNote=this.value;saveX()">');
   h += '<div class="row">' + btn('➕ Add tonight to payments', 'A.ledgerAdd()', 'pri') + '</div>' + (typeof payCard === 'function' ? payCard() : '') + (typeof vWallet === 'function' ? vWallet() : '');
   if (ow.length) h += '<div class="big">' + 'Outstanding' + ': <b>' + sum(ow.map(function(o){ return o[1]; })) + ' EGP</b></div>';
+    if (names.length) h += '<div class="row">' + btn('🧹 ' + 'Remove everyone fully paid', 'A.payClearPaid()', 'sm ghost') + '</div>';
   h += names.length ? names.sort(function(a, b){ return (ow.filter(function(o){ return o[0] === b; })[0] || [0, 0])[1] - (ow.filter(function(o){ return o[0] === a; })[0] || [0, 0])[1]; }).map(function(n){
     var due = sum(X.pay[n].filter(function(e){ return !e.p; }).map(function(e){ return +e.a; }));
     return '<details class="payr"><summary>' + pn(n) + ' <b class="' + (due ? 'warn' : 'ok') + '">' + (due ? due + ' EGP' : '✓') + '</b></summary>' +
-      X.pay[n].slice().reverse().map(function(e){ return '<div class="pre"><span class="mut">' + new Date(e.d).toLocaleDateString() + '</span> <span class="nt">' + esc(e.t) + '</span> <b>' + e.a + '</b> <label class="cb"><input type="checkbox"' + (e.p ? ' checked' : '') + ' onchange="A.payMark(' + jsq(n) + ',' + jsq(e.id) + ',this.checked)"> paid</label></div>'; }).join('') +
-      '<div class="row">' + (due ? btn('💬 Reminder', 'A.payRemind(' + jsq(n) + ')', 'sm') + btn('✓ All paid', 'A.payAll(' + jsq(n) + ')', 'sm ghost') : '') + '</div></details>'; }).join('') : '<p class="mut">' + 'Set the court cost in Court fee split, then add tonight.' + '</p>';
+      X.pay[n].slice().reverse().map(function(e){ return '<div class="pre"><span class="mut">' + new Date(e.d).toLocaleDateString() + '</span> <span class="nt">' + esc(e.t) + '</span> <b>' + e.a + '</b> <label class="cb"><input type="checkbox"' + (e.p ? ' checked' : '') + ' onchange="A.payMark(' + jsq(n) + ',' + jsq(e.id) + ',this.checked)"> paid</label>' + btn('✕', 'A.payDelEntry(' + jsq(n) + ',' + jsq(e.id) + ')', 'sm ghost') + '</div>'; }).join('') +
+      '<div class="row">' + (due ? btn('💬 Reminder', 'A.payRemind(' + jsq(n) + ')', 'sm') + btn('✓ All paid', 'A.payAll(' + jsq(n) + ')', 'sm ghost') : '') + btn('🗑 ' + 'Remove player', 'A.payDelPlayer(' + jsq(n) + ')', 'sm danger') + '</div></details>'; }).join('') : '<p class="mut">' + 'Set the court cost in Court fee split, then add tonight.' + '</p>';
   return crd('💳 Payments', h);
 }
 var VOTES = { at:0, t:{}, win:'' };
@@ -2149,7 +2152,7 @@ function cardStory(n){
   logoImg(function(lg){ var src = STORY_PH[n] || (typeof PHOTOS !== 'undefined' && PHOTOS[n]); if (!src) return draw(lg, null); var im = new Image(); im.onload = function(){ draw(lg, im); }; im.onerror = function(){ draw(lg, null); }; im.src = src; });
 }
 function storyCard(){ var st = stand().slice(0, 3), ch = champion() || []; var names = ch.concat(st.map(function(r){ return r.n; })).filter(function(v, i, a){ return a.indexOf(v) === i; }).slice(0, 4);
-  if (!names.length) return ''; return crd('📸 Story cards (Instagram)', names.map(function(n){ return '<div class="pre">' + pn(n) + (STORY_PH[n] ? ' <span class="tag lv">📷 ✓</span>' : '') + ' <span class="acts">' + btn('📷 Photo', 'A.storyPhotoFor(' + jsq(n) + ')', 'sm ghost') + btn('📸 Card', 'A.story(' + jsq(n) + ')', 'sm pri') + '</span></div>'; }).join('')); }
+  if (!names.length) return ''; return crd('📸 Story cards (Instagram)', names.map(function(n){ return '<div class="pre">' + pn(n) + (hasPhoto(n) ? ' <span class="tag lv">📷 ✓</span>' : '') + ' <span class="acts">' + btn('📷 Photo', 'A.storyPhotoFor(' + jsq(n) + ')', 'sm ghost') + (hasPhoto(n) ? btn('🗑', 'A.phDel(' + jsq(n) + ')', 'sm danger') : '') + btn('📸 Card', 'A.story(' + jsq(n) + ')', 'sm pri') + '</span></div>'; }).join('')); }
 
 /* ================= Insights ================= */
 var EPL = 0.005; // level units per Elo point
@@ -3262,6 +3265,7 @@ var AR = {
 'absent players':'غائبين','Not enough':'غير كافٍ','Played':'لُعبت','Season':'الموسم','Start ':'ابدأ ','TB':'تاي بريك','Box ':'مجموعة ',
 'Changing the format clears the current schedule and its scores (logged matches stay). Continue?':'تغيير النظام يمسح الجدول الحالي ونتائجه (المباريات المسجلة تبقى). متابعة؟','Live view is available in the website version (the app keeps data on this phone).':'العرض المباشر متاح في نسخة الموقع (التطبيق يحفظ البيانات على هذا الهاتف).','Anon key':'المفتاح العام','Padel session':'جلسة بادل','Save standings.csv':'حفظ الترتيب CSV','Save matches.csv':'حفظ المباريات CSV','Online database':'قاعدة البيانات أونلاين'
 };
+(function(){ var O = {"Setup": "التجهيز", "Matches": "الماتشات", "Log": "السجل", "Board": "الترتيب", "Finals": "النهائي", "History": "الأرشيف", "League": "الدوري", "Insights": "الإحصائيات", "Tools": "الأدوات", "Help": "مساعدة", "Formats": "الأنظمة", "Paste list": "الصق القايمة", "Clean list": "نضّف القايمة", "Clear": "امسح", "Save a player": "احفظ لاعب", "Generate schedule": "اعمل الجدول", "Reshuffle": "اخلط تاني", "Players": "اللاعيبة", "players": "لاعيبة", "Player": "لاعب", "Courts": "الملاعب", "Format": "النظام", "Match ends": "الماتش بيخلص", "By time": "بالوقت", "By score": "بالنتيجة", "Session (min)": "مدة الجلسة (دقيقة)", "Match length": "مدة الماتش", "Changeover": "وقت التبديل", "Rounds": "الجولات", "Round": "جولة", "More settings": "إعدادات تانية", "Session name": "اسم الجلسة", "Venue": "المكان", "Start time": "ميعاد البداية", "Max players (waitlist)": "أقصى عدد (والباقي انتظار)", "No limit": "مفيش حد", "Balance matches by level": "وازن الماتشات بالمستوى", "Points": "النقط", "Win": "فوز", "Draw": "تعادل", "Loss": "خسارة", "Win by tie-break": "فوز بالتاي بريك", "Loss by tie-break": "خسارة بالتاي بريك", "Per game won": "لكل جيم", "Per set won": "لكل سِت", "Tournaments & backup": "البطولات والنسخة الاحتياطية", "New tournament": "بطولة جديدة", "Delete": "امسح", "Export": "صدّر", "Import": "استورد", "New session": "جلسة جديدة", "Attendance": "الحضور", "absent": "غايب", "Update schedule": "حدّث الجدول", "Waitlist": "قايمة الانتظار", "Resting": "بيرتاحوا", "Court": "ملعب", "Top won": "اللي فوق كسب", "Bottom won": "اللي تحت كسب", "Not scored": "لسه متسجلش", "Win chance": "فرصة الكسب", "lopsided": "مش متكافئ", "Live scoring": "تسجيل مباشر", "Referee": "حَكَم", "Announce": "أعلن", "Share schedule": "شارك الجدول", "Change format": "غيّر النظام", "Add a played match": "ضيف ماتش اتلعب", "Team 1": "الفريق الأول", "Team 2": "الفريق التاني", "Before the schedule": "قبل الجدول", "Add match": "ضيف الماتش", "Save changes": "احفظ التعديلات", "Cancel": "إلغاء", "Edit": "عدّل", "Save": "احفظ", "Close": "اقفل", "Copy": "انسخ", "Share": "شارك", "OK": "تمام", "Standings": "الترتيب", "Ranking": "الترتيب", "Copy ranking": "انسخ الترتيب", "No results yet.": "لسه مفيش نتايج.", "No results yet": "لسه مفيش نتايج", "Rank by": "رتّب حسب", "Session points": "نقط الجلسة", "Total games won": "مجموع الجيمات", "Win %": "نسبة الكسب", "Game difference": "فرق الجيمات", "Points per match": "النقط لكل ماتش", "Champion": "البطل", "Champions": "الأبطال", "Best Pair": "أحسن ثنائي", "Best Team": "أحسن فريق", "Best Streak": "أطول سلسلة انتصارات", "Player standings": "ترتيب اللاعيبة", "Pair statistics": "إحصائيات الثنايات", "Share results": "شارك النتايج", "Share results picture": "صورة النتايج", "Live view": "العرض المباشر", "Start": "ابدأ", "Stop": "وقّف", "Copy link": "انسخ الرابط", "Save & sync": "الحفظ والمزامنة", "Archive this session": "أرشف الجلسة دي", "Backup": "نسخة احتياطية", "Restore": "رجّع نسخة", "Period": "الفترة", "All time": "من الأول", "This month": "الشهر ده", "Last 30 days": "آخر 30 يوم", "This year": "السنة دي", "All-time ranking": "الترتيب العام", "Player profile": "صفحة اللاعب", "Choose a player": "اختار لاعب", "Record": "السجل", "Form": "الفورمة", "Best partner": "أحسن شريك", "Toughest opponent": "أصعب منافس", "Head-to-head": "المواجهات", "Hall of fame": "لوحة الشرف", "Titles": "البطولات", "Past sessions": "الجلسات اللي فاتت", "No archived sessions yet.": "لسه مفيش جلسات متأرشفة.", "Season league": "دوري الموسم", "Create a season": "اعمل موسم", "End": "النهاية", "Create season": "اعمل الموسم", "Delete season": "امسح الموسم", "Session story": "حكاية الجلسة", "Closest match": "أقرب ماتش", "Biggest win": "أكبر فوز", "Upset of the night": "مفاجأة الليلة", "Levels": "المستويات", "Now": "دلوقتي", "Unranked": "لسه ملوش مستوى", "Left": "شمال", "Right": "يمين", "Flexible": "أي جهة", "Round timer": "تايمر الجولة", "Pause": "وقّف", "Reset": "من الأول", "Court fee split": "تقسيم الإيجار", "Total cost (EGP)": "الإيجار كله (جنيه)", "Fee for absent players": "المطلوب من الغايب", "Per player": "على كل لاعب", "EGP": "جنيه", "paid": "دفع", "Copy summary": "انسخ الملخص", "Theme": "الشكل", "Light": "فاتح", "Dark": "غامق", "Auto": "تلقائي", "Who serves first?": "مين هيرسل الأول؟", "Match finished": "الماتش خلص", "Undo": "رجوع", "Save result": "احفظ النتيجة", "Latest results": "آخر النتايج", "Updated": "اتحدّث", "Copied": "اتنسخ", "Saved": "اتحفظ", "Archived": "اتأرشفت", "Imported": "اتستورد", "Synced": "اتزامن", "Schedule ready": "الجدول جاهز", "Schedule updated": "الجدول اتحدّث", "Signed in": "دخلت", "Add at least 4 players": "ضيف 4 لاعيبة على الأقل", "Choose 4 players": "اختار 4 لاعيبة", "A player cannot appear twice": "مينفعش اللاعب يتكرر", "Nothing to archive yet": "لسه مفيش حاجة تتأرشف", "Delete this tournament?": "تمسح البطولة دي؟", "Delete this archived session?": "تمسح الجلسة المتأرشفة دي؟", "Tournament name": "اسم البطولة", "Email": "الإيميل", "Password": "الباسورد", "Sign in": "ادخل", "Create account": "اعمل حساب", "Sign out": "اخرج", "Payments": "الفلوس", "Outstanding": "الباقي", "Reminder": "فكّره", "All paid": "دفع كله", "Add tonight to payments": "ضيف الليلة دي للفلوس", "Remove player": "شيل اللاعب", "Remove everyone fully paid": "شيل كل اللي دفعوا خالص", "Story cards (Instagram)": "صور ستوري (إنستجرام)", "Photo": "صورة", "Card": "كارت", "Delete photo": "امسح الصورة", "Photo deleted": "الصورة اتمسحت", "removed": "اتشالوا", "Removed": "اتشال", "End the night": "خلّص الليلة", "One-tap recap": "ملخص بضغطة", "Recap of the last archived night": "ملخص آخر ليلة اتأرشفت", "Archive updated from your other device": "الأرشيف اتحدّث من جهازك التاني", "Choose the Pro features": "اختار مميزات الـ Pro", "Save Pro features": "احفظ مميزات الـ Pro", "Payment matching from messages": "مطابقة الدفع من الرسايل", "Own name, logo & colour": "اسم ولوجو ولون خاصين", "Excel export": "تصدير إكسل", "Ticked features are locked for every club on Free. Set a club to ⭐ Pro (in the list below) after it pays you to unlock them. You always see everything.": "المميزات المعلّم عليها مقفولة لأي نادي على المجاني. حوّل النادي لـ ⭐ Pro (من القايمة تحت) بعد ما يدفعلك عشان تتفتح. انت دايماً بتشوف كل حاجة.", "Welcome": "أهلاً", "Continue tournament": "كمّل البطولة", "View mode": "وضع المشاهدة", "Go straight to": "روح على طول لـ"}; for (var k in O) AR[k] = O[k]; })();
 var AR_KEYS = null, AR_RE = null;
 function arInit(){ if (AR_RE) return; AR_KEYS = Object.keys(AR).sort(function(a, b){ return b.length - a.length; });
   AR_RE = new RegExp(AR_KEYS.map(function(k){ var e = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return (/^\w/.test(k) ? '\\b' : '') + e + (/\w$/.test(k) ? '\\b' : ''); }).join('|'), 'g'); }
@@ -3462,7 +3466,7 @@ var A = {
   archive:function(){ var g = games(true); if (!g.length){ say('Nothing to archive yet'); return; }
     var prev = HIST.filter(function(h){ return h.tid === S.tid; }); if (prev.length && !ask('This session is already archived. Replace it?')) return;
     HIST = HIST.filter(function(h){ return h.tid !== S.tid; }); HIST.push(archiveObj()); rememberNames(g.reduce(function(a, G){ return a.concat(G.t[0], G.t[1]); }, [])); saveR(); saveH(); toast('Archived'); render(); },
-  delH:function(id){ if (!ask('Delete this archived session?')) return; HIST = HIST.filter(function(h){ return h.id !== id; }); saveH(); render(); },
+  delH:function(id){ if (!ask('Delete this archived session?')) return; if (typeof hdelAdd === 'function') hdelAdd([id]); HIST = HIST.filter(function(h){ return h.id !== id; }); saveH(); render(); },
   // league
   lgNew:function(){ var n = ($('lg_n').value || '').trim() || 'Season'; var L = { id:'lg' + uid(), name:n, from:$('lg_f').value, to:$('lg_t').value, mode:$('lg_m').value, bestN:+$('lg_b').value || 0, bonus:+$('lg_a').value || 0, po:+$('lg_p').value || 4 };
     LG.push(L); LV.cur = L.id; S.lg = L.id; saveLG(); saveS(); render(); },
@@ -3806,7 +3810,7 @@ Object.assign(A, {
       if (!ts.length && !hs.length){ say('Select at least one item'); return; }
       if (!ask('Delete ' + ts.length + ' tournaments and ' + hs.length + ' archived sessions? This cannot be undone.')) return;
       var cur = ts.indexOf(S.tid) >= 0; ts.forEach(function(t){ if (t !== S.tid) dropSlot(t); });
-      if (hs.length){ HIST = HIST.filter(function(h){ return hs.indexOf(h.id) < 0; }); RT = null; BG = null; saveH(); }
+      if (hs.length){ if (typeof hdelAdd === 'function') hdelAdd(hs); HIST = HIST.filter(function(h){ return hs.indexOf(h.id) < 0; }); RT = null; BG = null; saveH(); }
       if (cur){ dropSlot(S.tid); var ks = Object.keys(SLOTS); if (ks.length) loadSlot(ks[0]).then(render); else { S = fixS(defS()); saveS(); render(); } } else { saveS(); render(); }
       if (typeof PUB !== 'undefined') PUB.dirty = 1; toast('Deleted'); },
     delSlot:function(t){ if (!ask('Delete this tournament?')) return; if (t === S.tid){ A.delT(); return; } dropSlot(t); saveS(); showStart(); toast('Deleted'); },
@@ -4493,7 +4497,7 @@ function regRow(e, g){ var st = { 'in':'✅', wl:'⏳', pend:'❔' }[g.st] || ''
     (g.pt ? ' <span class="mut">+ <span class="nt">' + esc(g.pt) + '</span></span>' : '') + (g.ref ? ' <span class="mut">via <span class="nt">' + esc(g.ref) + '</span></span>' : '') + '</div><div class="row">' +
     (e.fee ? btn(g.paid ? '💰✓' : '💰', 'A.evFee(' + jsq(e.id) + ',' + jsq(g.n) + ')', 'sm' + (g.paid ? ' on' : '')) : '') + (g.ph ? '<a class="btn sm ghost" href="https://wa.me/' + esc(waNum(g.ph)) + '" target="_blank" rel="noopener">💬</a>' : '') +
       btn('✅', 'A.regSt(' + jsq(e.id) + ',' + jsq(g.n) + ',\'in\')', 'sm' + (g.st === 'in' ? ' on' : '')) + btn('⏳', 'A.regSt(' + jsq(e.id) + ',' + jsq(g.n) + ',\'wl\')', 'sm' + (g.st === 'wl' ? ' on' : '')) + btn('✕', 'A.regSt(' + jsq(e.id) + ',' + jsq(g.n) + ',\'no\')', 'sm danger') + '</div></div>'; }
-function evAdmin(){
+function evAdmin(){ if (!proOK('ev')) return proCard('🎟 ' + 'Events & registration');
   var f = '<details class="sub"' + (X.ev.length ? '' : ' open') + '><summary>➕ ' + 'New event' + '</summary><div class="grid2">' +
     fld('Title', '<input id="ev_t" type="text" dir="auto" value="' + esc(L10('Friday Americano', 'أمريكانو الجمعة')) + '">') + fld('Date', '<input id="ev_d" type="date" value="' + nextDate(5) + '">') +
     fld('Start time', '<input id="ev_s" type="time" value="21:00">') + fld('Venue', '<input id="ev_v" type="text" dir="auto" list="venlist" value="' + esc(S.venue || '') + '">' + venueList()) +
@@ -4508,7 +4512,7 @@ function evAdmin(){
   return crd('🎟 ' + 'Events & registration', fld('New registrations', '<div class="seg"><button class="' + (X.evAuto ? 'on' : '') + '" onclick="A.evAuto(1)">' + 'Accept automatically until full' + '</button><button class="' + (!X.evAuto ? 'on' : '') + '" onclick="A.evAuto(0)">' + 'I approve each one' + '</button></div>') + f + list);
 }
 function openChal(rows, done){ var d0 = {}; (done || []).forEach(function(k){ d0[k] = 1; }); return (rows || []).map(function(r){ return r && (r.data || r); }).filter(function(c){ return c && c.id && c.a && c.b && !d0[c.id]; }); }
-function ladAdmin(){
+function ladAdmin(){ if (!proOK('lad')) return proCard('🪜 ' + 'Ladder');
   var L = X.lad, open = openChal(CIB.chal, Object.keys(X.ladDone));
   var h = L.length ? '<ol class="lad">' + L.map(function(n, i){ return '<li>' + pn(n) + '<span class="acts">' + btn('▲', 'A.ladMove(' + i + ',-1)', 'sm ghost') + btn('▼', 'A.ladMove(' + i + ',1)', 'sm ghost') + btn('✕', 'A.ladDel(' + i + ')', 'sm ghost') + '</span></li>'; }).join('') + '</ol>'
     : '<p class="mut">' + 'Start the ladder from the all-time ranking. Players then challenge someone up to 3 places above them from the club page.' + '</p>';
@@ -4807,7 +4811,7 @@ function payPull(){
     if (!ch) return; var ks = Object.keys(X.paySeen); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(function(z){ delete X.paySeen[z]; });
     var r2 = payProcess(texts, 'auto'); if (r2.auto) toast('💳 ' + r2.auto + ' ' + tr('payments matched automatically')); if (r2.q) toast('💳 ' + r2.q + ' ' + tr('payments need your check'));
     if (UI.tab === 'tools' && !STARTUP) safeRender(); }); }).catch(function(){}); }
-function payCard(){
+function payCard(){ if (!proOK('pay')) return '<h4>⚡ ' + 'Match payments from messages' + '</h4><p class="mut">⭐ ' + 'This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.' + '</p>';
   var h = '<h4>⚡ ' + 'Match payments from messages' + '</h4><p class="mut">' + 'Paste InstaPay, Vodafone Cash or bank messages (one or many). Payments are matched by phone number or name and amount; anything unsure waits for your check.' + '</p>' +
     '<textarea id="payTxt" rows="4" dir="auto" placeholder="You have received EGP 150.00 from AHMED ALI via InstaPay"></textarea><div class="row">' + btn('📋 Paste', 'A.payPaste()', 'sm ghost') + btn('🔍 Match payments', 'A.payParse()', 'pri') + '</div>';
   if (X.payQ.length){ var owing = Object.keys(X.pay).filter(function(n){ return payDue(n).length; }).sort();
@@ -5034,7 +5038,7 @@ function vPlatform(){
       '<select onchange="A.setPlan(' + jsq(c.id) + ',this.value)">' + [['free', 'Free'], ['pro', '⭐ Pro']].map(function(o){ return '<option value="' + o[0] + '"' + ((c.plan || 'free') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + btn('👑 Set manager', 'A.adminMgr(' + jsq(c.id) + ')', 'sm') + (c.status === 'active' && !(CLUB && CLUB.id === c.id) ? btn('▶ Open', 'A.clubSwitch(' + jsq(c.id) + ')', 'sm ghost') : '') +
       btn('🗑', 'A.adminClub(' + jsq(c.id) + ',\'delete\')', 'sm danger') + '</div></div>'; }).join('');
   return crd('🌐 ' + 'Platform – all clubs', (pend.length ? '<div class="banner warn">⏳ ' + pend.length + ' ' + 'club requests waiting for you' + '</div>' : '') +
-    fld('Club plans', '<div class="seg"><button class="' + (!PLANS.enforce ? 'on' : '') + '" onclick="A.enforcePlans(0)">' + 'Everything free' + '</button><button class="' + (PLANS.enforce ? 'on' : '') + '" onclick="A.enforcePlans(1)">' + 'Pro features need Pro' + '</button></div>') + '<p class="mut">' + 'Pro features: court bookings, manager dashboard, prepaid packages.' + '</p>' + '<p class="mut">' + 'Only you see this. Approve new clubs, venues and communities, choose their managers and open any club. Managers approve their own members.' + '</p>' + rows +
+    fld('Club plans', '<div class="seg"><button class="' + (!PLANS.enforce ? 'on' : '') + '" onclick="A.enforcePlans(0)">' + 'Everything free' + '</button><button class="' + (PLANS.enforce ? 'on' : '') + '" onclick="A.enforcePlans(1)">' + 'Pro features need Pro' + '</button></div>') + planFeatBox() + '<p class="mut">' + 'Only you see this. Approve new clubs, venues and communities, choose their managers and open any club. Managers approve their own members.' + '</p>' + rows +
     '<details class="sub"><summary>➕ ' + 'Create a club, venue or community' + '</summary>' + vNewClub(true) + '</details>' + vAccounts());
 }
 
@@ -5129,7 +5133,7 @@ Object.assign(A, {
       toast('Request sent – the platform owner will approve it'); if (!clubOn()){ lsSet('pm_club_pick', r.id); CLUB = null; return clubLoad().then(function(){ STARTUP = 1; showStart(); }); } return clubLoad().then(render);
     }).catch(function(e){ say('Error: ' + e.message + '\n' + tr('Run the latest setup SQL in Supabase first.')); }); },
   ncLogo:function(which){ pickPhoto(function(big){ squareImg(big, 160, 0.85, function(lg){ LOGOPICK[which] = lg || big; render(); }); }); },
-  clubBrand:function(rm){ var body = { name:(($('br_n') || {}).value || CLUB.name).trim().slice(0, 60), kind:($('br_k') || {}).value || CLUB.kind, acc:($('br_c') || {}).value || CLUB.acc || null, logo:rm ? null : (LOGOPICK.br || CLUB.logo || null) };
+  clubBrand:function(rm){ if (!proOK('brand')){ say('This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.'); return; } var body = { name:(($('br_n') || {}).value || CLUB.name).trim().slice(0, 60), kind:($('br_k') || {}).value || CLUB.kind, acc:($('br_c') || {}).value || CLUB.acc || null, logo:rm ? null : (LOGOPICK.br || CLUB.logo || null) };
     SB.q('PATCH', 'clubs?id=eq.' + CLUB.id, body, { Prefer:'return=minimal' }).then(function(){ Object.assign(CLUB, body); CLUB.logo = body.logo || ''; LOGOPICK.br = ''; saveClub(); UI.accMine = 0; saveUI(); applyBrand(); applyTheme(); pubPush(1); toast('Saved'); render(); })
       .catch(function(e){ say('Error: ' + e.message); }); },
   clubSwitch:function(id){ if (!id || (CLUB && CLUB.id === id)) return Promise.resolve(); lsSet('pm_club_pick', id); try { clearTimeout(saveT); } catch(e){} CLUB = null; saveClub(); CLUBM = { list:[], at:0 };
@@ -5194,7 +5198,7 @@ function extSnap(s){
   var at = {}; allTime(HIST).forEach(function(r){ at[r.n] = r; });
   Object.keys(s.pl || {}).forEach(function(n){ var t = tierOf(at[n]); s.pl[n].tier = t; s.pl[n].tn = at[n] ? tierNext(at[n]) : null; s.pl[n].h2 = rivalsOf(n); });
   s.rank.forEach(function(r){ var t = tierOf(at[r[0]]); r[9] = t ? t[0] : ''; });
-  if (proOK()){ var since = dayStr(-1); s.book = { cfg:bkCfg(), tk:X.book.res.filter(function(b){ return b.st !== 'no' && b.date >= since; }).map(function(b){ return [b.date, b.time, b.court, b.st === 'ok' ? 1 : 0]; }) }; }
+  if (proOK('book')){ var since = dayStr(-1); s.book = { cfg:bkCfg(), tk:X.book.res.filter(function(b){ return b.st !== 'no' && b.date >= since; }).map(function(b){ return [b.date, b.time, b.court, b.st === 'ok' ? 1 : 0]; }) }; }
   s.ev.forEach(function(e){ var o = X.ev.filter(function(z){ return z.id === e.id; })[0]; if (o){ e.fee = +o.fee || 0; e.ko = o.ko ? 1 : 0; e.rep = o.rep ? 1 : 0; e.ci = (o.reg || []).filter(function(g){ return g.ci; }).map(function(g){ return g.n; }); } });
   s.prl = predAll().slice(0, 10);
   return s;
@@ -5267,7 +5271,7 @@ function dash(ven, ym){
     nsr:(ns + ci) ? Math.round(100 * ns / (ns + ci)) : null, bk:bk.length, bkInc:sum(bk.map(function(b){ return +b.amt || slotPrice(bkCfg()); })), pkg:pkg, players:Object.keys(first).length };
 }
 function vDash(){
-  if (!proOK()) return proCard('📊 ' + 'Manager dashboard');
+  if (!proOK('dash')) return proCard('📊 ' + 'Manager dashboard');
   var D = dash(OPS.dashVen), vs = venuesAll(), mths = HIST.map(function(h){ return ymOf(h.date); }).concat([ymOf(Date.now())]).filter(function(v, i, a){ return a.indexOf(v) === i; }).sort().reverse();
   var kp = function(v, l){ return '<div><b>' + v + '</b><span>' + l + '</span></div>'; };
   return crd('📊 ' + 'Manager dashboard', '<div class="grid2"><select onchange="OPS.dashVen=this.value;render()"><option value="">🌍 ' + 'All venues' + '</option>' + vs.map(function(v){ return '<option' + (OPS.dashVen === v ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select>' +
@@ -5288,7 +5292,7 @@ function slotAbs(day, s){ var d = new Date(day + 'T' + s.t); if (s.nd) d.setDate
 function bkDay(b){ var d = new Date(b.date + 'T12:00'); if (b.nd) d.setDate(d.getDate() + 1); return dstr(d); }
 function durTxt(min){ var h = Math.floor(min / 60), m = min % 60; return (h ? h + 'h' : '') + (h && m ? ' ' : '') + (m ? m + 'm' : '') || '0m'; }
 function vBookAdmin(){
-  if (!proOK()) return proCard('📅 ' + 'Court bookings');
+  if (!proOK('book')) return proCard('📅 ' + 'Court bookings');
   var c = bkCfg(), pend = X.book.res.filter(function(b){ return b.st === 'pend'; }), up = X.book.res.filter(function(b){ return b.st === 'ok' && b.date >= dayStr(-1); }).sort(function(a, b){ return (a.date + (a.nd ? '1' : '0') + a.time).localeCompare(b.date + (b.nd ? '1' : '0') + b.time); });
   function grp(list){ var g = {}, order = []; list.forEach(function(b){ var k = b.gid || b.id; if (!g[k]){ g[k] = []; order.push(k); } g[k].push(b); }); return order.map(function(k){ return g[k]; }); }
   function card(G){ var b0 = G[0], tot = sum(G.map(function(b){ return +b.amt || 0; })), pendG = G.some(function(b){ return b.st === 'pend'; }), gid = b0.gid || b0.id;
@@ -5375,7 +5379,7 @@ function predHtml(d){ if (!d || !d.r) return ''; var me = lsGet('pm_me_name', ''
 
 /* ---------- coach mode ---------- */
 var DRILLS = ['Serve', 'Return', 'Volley', 'Bandeja', 'Víbora', 'Smash', 'Lob', 'Back wall', 'Side wall', 'Footwork', 'Positioning', 'Chiquita'];
-function vCoach(){
+function vCoach(){ if (!proOK('coach')) return proCard('🎓 ' + 'Coach mode');
   var studs = X.coach.map(function(l){ return l.s; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).sort(), sel = OPS.coachSt || studs[0] || '';
   var h = '<details class="sub"' + (X.coach.length ? '' : ' open') + '><summary>➕ ' + 'New lesson' + '</summary><div class="grid2">' + fld('Student', '<input id="co_s" list="co_list" type="text" dir="auto"><datalist id="co_list">' + Object.keys(R).concat(studs).filter(function(v, i, a){ return a.indexOf(v) === i; }).map(function(n){ return '<option value="' + esc(n) + '">'; }).join('') + '</datalist>') +
     fld('Date', '<input id="co_d" type="date" value="' + dayStr(0) + '">') + fld('Level after the lesson', '<select id="co_l"><option value="">–</option>' + LVL_OPTS.map(function(v){ return '<option>' + v + '</option>'; }).join('') + '</select>') + fld('Minutes', '<input id="co_m" type="number" value="60">') + '</div>' +
@@ -5392,7 +5396,7 @@ function vCoach(){
 /* ---------- wallet / packages ---------- */
 function walB(n){ return (X.wal[n] && X.wal[n].b) || 0; }
 function vWallet(){
-  if (!proOK()) return '';
+    if (!proOK('pkg')) return '<h4>🎟 ' + 'Prepaid packages' + '</h4><p class="mut">⭐ ' + 'This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.' + '</p>';
   var holders = Object.keys(X.wal).filter(function(n){ return X.wal[n].b || (X.wal[n].log || []).length; }).sort(function(a, b){ return walB(b) - walB(a); });
   var names = Object.keys(R).concat(Object.keys(X.pay)).filter(function(v, i, a){ return a.indexOf(v) === i; }).sort();
   return '<h4>🎟 ' + 'Prepaid packages' + '</h4><div class="chips">' + X.pkgs.map(function(p, i){ return '<span class="chip on"><b>' + p.n + ' ' + 'sessions' + ' · ' + p.price + ' EGP</b><i onclick="A.pkgDel(' + i + ')">✕</i></span>'; }).join('') + '</div>' +
@@ -5463,7 +5467,7 @@ Object.assign(A, {
   pairSolos:function(id){ var e = X.ev.filter(function(z){ return z.id === id; })[0]; if (!e) return; var n = pairSolos(e); saveX(); render(); toast(n ? n + ' ' + tr('pairs made') : 'No solo players to pair'); },
   evFee:function(id, n){ var e = X.ev.filter(function(z){ return z.id === id; })[0]; if (!e) return; var g = e.reg.filter(function(z){ return z.n === n; })[0]; if (!g) return; g.paid = g.paid ? 0 : 1; saveX(); render(); },
   dashCard:function(){ dashCard(); },
-  xlsx:function(){ download(((CLUB && CLUB.name) || 'x3padel').replace(/\W+/g, '-') + '-' + dayStr(0) + '.xls', xlsxText(), 'application/vnd.ms-excel'); },
+  xlsx:function(){ if (!proOK('xlsx')){ say('This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.'); return; } download(((CLUB && CLUB.name) || 'x3padel').replace(/\W+/g, '-') + '-' + dayStr(0) + '.xls', xlsxText(), 'application/vnd.ms-excel'); },
   bracketCard:function(){ bracketCard(); },
   receipt:function(i){ var p = X.payLog[i]; if (p) receiptCard(p); },
   receiptWa:function(i){ var p = X.payLog[i]; if (!p) return; var ph = (R[p.n] || {}).ph || ''; var t = L10('🧾 Payment received – thank you ' + p.n + '! ' + p.amt + ' EGP', '🧾 الدفع وصل – شكراً يا ' + p.n + '! ' + p.amt + ' جنيه') + (walB(p.n) ? '\n🎟 ' + walB(p.n) + ' ' + L10('sessions left', 'جلسات باقية') : '');
@@ -5723,6 +5727,85 @@ Object.assign(A, {
 });
 ['lgInc', 'lgEvCfg', 'lgSave'].forEach(function(k){ ROLE_DENY.creator[k] = 0; });
 ROLE_DENY.creator.lvEdit = 1; ROLE_DENY.creator.lvClear = 1; ROLE_DENY.creator.plMerge = 1;
+wrapActs(A); gateActs(A);
+
+/* ===== fix8.js : payments cleanup, cross-device archive sync, recap of last archived night, photo delete, per-feature Pro ===== */
+/* ---------- deleted archived sessions are remembered so other devices drop them too ---------- */
+var HDEL = lsGet('pm_hdel', []) || [];
+function hdelAdd(ids){ ids.forEach(function(id){ if (HDEL.indexOf(id) < 0) HDEL.push(id); }); HDEL = HDEL.slice(-500); lsSet('pm_hdel', HDEL); var d = remote(); if (d) d.set('hdel', HDEL); }
+var SYNC = { busy:0, at:0 };
+/* pull-only merge: archived sessions, saved players, payments/events; pushes back only when this device had something the cloud did not */
+function syncMerge(force){
+  var d = remote(); if (!d || SYNC.busy || (!force && Date.now() - SYNC.at < 25000)) return Promise.resolve(false); SYNC.busy = 1; SYNC.at = Date.now();
+  return Promise.all([d.get('hist'), d.get('hdel'), d.get('roster'), d.get('x')]).then(function(a){
+    var hi = a[0] || [], hd = a[1] || [], ro = a[2] || {}, xr = a[3], chH = 0, pushH = 0;
+    hd.forEach(function(id){ if (HDEL.indexOf(id) < 0) HDEL.push(id); }); lsSet('pm_hdel', HDEL);
+    var del = {}; HDEL.forEach(function(id){ del[id] = 1; });
+    var before = HIST.length; HIST = HIST.filter(function(h){ return !del[h.id]; }); if (HIST.length !== before) chH = 1;
+    var ids = {}, rids = {}; HIST.forEach(function(h){ ids[h.id] = 1; }); hi.forEach(function(h){ rids[h.id] = 1; if (!ids[h.id] && !del[h.id]){ HIST.push(h); chH = 1; } });
+    HIST.forEach(function(h){ if (!rids[h.id]) pushH = 1; });
+    var chR = 0; Object.keys(ro).forEach(function(k){ if (!R[k] || (ro[k].at || 0) > (R[k].at || 0)){ R[k] = ro[k]; chR = 1; } });
+    var chX = 0; if (xr && typeof xr === 'object' && (xr.upd || 0) > (X.upd || 0)){
+      Object.keys(xr.pay || {}).forEach(function(n){ var L = X.pay[n] = X.pay[n] || []; xr.pay[n].forEach(function(e){ var m = L.filter(function(z){ return z.id === e.id; })[0]; if (!m) L.push(e); else if (e.p) m.p = 1; }); });
+      (X.payDel || []).forEach(function(n){ delete X.pay[n]; });
+      ['ev', 'pht', 'refs', 'lad', 'ladDone', 'ladLog', 'lfgHide', 'evAuto', 'venues', 'payAuto', 'book', 'wal', 'pkgs', 'pred', 'coach', 'payLog', 'payQ', 'payNote', 'payDel'].forEach(function(k){ if (xr[k] !== undefined) X[k] = xr[k]; });
+      if (xr.payDel) xr.payDel.forEach(function(n){ delete X.pay[n]; });
+      X.upd = xr.upd; fixX2(); fixX3(); fixPay(); lsSet('pm_x', X); chX = 1; }
+    if (chH || chR){ RT = null; BG = null; lsSet('pm_hist', HIST); lsSet('pm_roster', R); }
+    if (pushH){ d.set('hist', HIST); }
+    SYNC.busy = 0;
+    if ((chH || chR || chX) && !LIVEVIEW){ PUB.dirty = 1; if (!REF && !LSC){ if (STARTUP) showStart(); else safeRender(); } toast(chH ? '🔄 ' + tr('Archive updated from your other device') : '🔄 ' + tr('Synced')); }
+    return true;
+  }).catch(function(){ SYNC.busy = 0; return false; });
+}
+try { document.addEventListener('visibilitychange', function(){ if (!document.hidden) syncMerge(1); }); } catch(e){}
+setInterval(function(){ if (!document.hidden && typeof clubOn === 'function' && clubOn()) syncMerge(); }, 30000);
+
+/* ---------- recap of the last archived night (works on any device) ---------- */
+function recapFromHist(h, lang){
+  var ar = lang === 'ar', md = ['🥇', '🥈', '🥉'], gl = (h.ms || []).filter(function(m){ return !m.f; }).map(function(m){ var o = out(m.r, h.sc); return o ? { t:[m.a, m.b], o:o, g:m.g } : null; }).filter(Boolean);
+  var st = stand(gl, { noPen:1, points:h.pt, gct:h.gct, rankBy:'pts', eqm:'all' });
+  var L = ['🏆 ' + ((CLUB && CLUB.name) || 'X3 Padel Club') + ' – ' + (h.name || (ar ? 'جلسة بادل' : 'Padel night')) + ' (' + new Date(h.date).toLocaleDateString(ar ? 'ar-EG' : 'en-GB') + ')'];
+  if (h.champ) L.push((ar ? '👑 الأبطال: ' : '👑 Champions: ') + h.champ.join(' & '));
+  st.slice(0, 3).forEach(function(r, i){ L.push(md[i] + ' ' + r.n + ' – ' + (Math.round(r.pts * 10) / 10) + (ar ? ' نقطة' : ' pts') + ' (' + r.w + '-' + r.d + '-' + r.l + ')'); });
+  if (gl.length){ var cl = gl.slice().sort(function(a, b){ return Math.abs(a.o.ga - a.o.gb) - Math.abs(b.o.ga - b.o.gb); })[0], bw = gl.slice().sort(function(a, b){ return Math.abs(b.o.ga - b.o.gb) - Math.abs(a.o.ga - a.o.gb); })[0];
+    var mt = function(G){ return G.t[0].join(' & ') + ' ' + G.o.ga + '-' + G.o.gb + ' ' + G.t[1].join(' & '); };
+    L.push((ar ? '🤏 أقرب ماتش: ' : '🤏 Closest match: ') + mt(cl)); L.push((ar ? '💥 أكبر فوز: ' : '💥 Biggest win: ') + mt(bw)); }
+  var ow = owed(); if (ow.length){ L.push(''); L.push(ar ? '💳 لسه مدفعوش:' : '💳 Still to pay:'); ow.forEach(function(o){ L.push('• ' + o[0] + ' – ' + o[1] + (ar ? ' جنيه' : ' EGP')); }); if (X.payNote) L.push(X.payNote); }
+  L.push(''); L.push('© Moghazy · X3 Padel Club'); return { txt:L.join('\n'), st:st };
+}
+function shareHistResults(h, st){ rowsCard(h.name || 'Results', (h.venue ? h.venue + ' · ' : '') + new Date(h.date).toLocaleDateString('en-GB'), [['#', 56], ['Player', 130], ['M', 640], ['W-D-L', 730], ['GD', 880], ['Pts', 970]],
+  st.slice(0, 12).map(function(r, i){ return [i + 1, r.n.slice(0, 26), r.m, r.w + '-' + r.d + '-' + r.l, (r.gd > 0 ? '+' : '') + r.gd, Math.round(r.pts * 10) / 10]; }), 'results.png'); }
+
+/* ---------- photos: remove completely ---------- */
+function hasPhoto(n){ return !!(STORY_PH[n] || PHOTOS[n] || (X.pht && X.pht[n])); }
+
+/* ---------- Pro features chosen by the platform owner ---------- */
+var PRO_FEATS = [['book', '📅', 'Court bookings'], ['dash', '📊', 'Manager dashboard'], ['pkg', '🎟', 'Prepaid packages'], ['pay', '⚡', 'Payment matching from messages'], ['ev', '🎟', 'Events & registration'], ['lad', '🪜', 'Ladder'], ['coach', '🎓', 'Coach mode'], ['brand', '🎨', 'Own name, logo & colour'], ['xlsx', '📗', 'Excel export']];
+function proOK(f){ if (!PLANS.enforce) return true; if (typeof ADMIN !== 'undefined' && ADMIN) return true; if (CLUB && CLUB.plan === 'pro') return true;
+  var fe = PLANS.feat || { book:1, dash:1, pkg:1 }; return f ? !fe[f] : false; }
+function planFeatBox(){ var fe = PLANS.feat || { book:1, dash:1, pkg:1 };
+  return '<details class="sub"' + (PLANS.enforce ? ' open' : '') + '><summary>⭐ ' + 'Choose the Pro features' + '</summary><div class="chips">' + PRO_FEATS.map(function(p){ return '<label class="chip"><input type="checkbox" class="pf_ck" value="' + p[0] + '"' + (fe[p[0]] ? ' checked' : '') + '> ' + p[1] + ' ' + p[2] + '</label>'; }).join('') + '</div>' +
+    '<div class="row">' + btn('💾 Save Pro features', 'A.planFeat()', 'sm pri') + '</div><p class="mut">' + 'Ticked features are locked for every club on Free. Set a club to ⭐ Pro (in the list below) after it pays you to unlock them. You always see everything.' + '</p></details>'; }
+Object.assign(A, {
+  payDelPlayer:function(n){ if (!ask('Remove ' + n + ' and all their payment records? Use this for test names or players who left.')) return;
+    delete X.pay[n]; X.payDel = (X.payDel || []).filter(function(z){ return z !== n; }).concat([n]).slice(-300); saveX(); render(); toast('Removed'); },
+  payDelEntry:function(n, id){ X.pay[n] = (X.pay[n] || []).filter(function(e){ return e.id !== id; }); if (!X.pay[n].length){ delete X.pay[n]; X.payDel = (X.payDel || []).concat([n]); } saveX(); render(); },
+  payClearPaid:function(){ if (!ask('Remove every player who has nothing left to pay from this list? Their records are deleted.')) return; var c = 0;
+    Object.keys(X.pay).forEach(function(n){ if (!payDue(n).length){ delete X.pay[n]; X.payDel = (X.payDel || []).concat([n]); c++; } }); saveX(); render(); toast(c + ' ' + tr('removed')); },
+  phDel:function(n){ if (!ask('Delete the photo of ' + n + '?')) return; delete STORY_PH[n]; delete PHOTOS[n]; if (X.pht) delete X.pht[n]; if (X.phPub) delete X.phPub[n];
+    savePh(); saveX(); try { if (typeof SB !== 'undefined' && SB && SB.signedIn() && typeof clubOn === 'function' && clubOn()) SB.liveSet(phKey(n), { n:n, p:null }); } catch(e){} render(); toast('Photo deleted'); },
+  planFeat:function(){ var fe = {}; [].slice.call(document.querySelectorAll('.pf_ck')).forEach(function(x){ if (x.checked) fe[x.value] = 1; });
+    var v = { enforce:!!PLANS.enforce, feat:fe }; SB.q('POST', 'app_cfg?on_conflict=k', [{ k:'plans', v:v }], { Prefer:'resolution=merge-duplicates,return=minimal' }).then(function(){ PLANS = v; toast('Saved'); render(); }).catch(function(e){ say('Error: ' + e.message); }); },
+  enforcePlans:function(v){ var nv = { enforce:!!v, feat:PLANS.feat || { book:1, dash:1, pkg:1 } }; SB.q('POST', 'app_cfg?on_conflict=k', [{ k:'plans', v:nv }], { Prefer:'resolution=merge-duplicates,return=minimal' }).then(function(){ PLANS = nv; toast('Saved'); render(); }).catch(function(e){ say('Error: ' + e.message); }); },
+  endNight:function(){ var g = games(true);
+    if (!g.length){ var h = HIST.slice().sort(function(a, b){ return b.date - a.date; })[0];
+      if (!h){ say('Nothing to archive yet'); return; }
+      var r = recapFromHist(h, UI.recapL || 'ar'); shareHistResults(h, r.st); setTimeout(function(){ waShare(r.txt); }, 600); toast(tr('Recap of the last archived night') + ': ' + h.name); return; }
+    HIST = HIST.filter(function(h){ return h.tid !== S.tid; }); HIST.push(archiveObj()); saveH(); if (+S.cost) ledgerAdd();
+    var txt = recapText(UI.recapL || 'ar'); markBadgesSeen(); cardResults(); setTimeout(function(){ waShare(txt); }, 600); toast('Archived'); render(); }
+});
+ROLE_DENY.creator.payDelPlayer = 1; ROLE_DENY.creator.payClearPaid = 1; ROLE_DENY.creator.planFeat = 1;
 wrapActs(A); gateActs(A);
 
 /* ===== boot.js ===== */
