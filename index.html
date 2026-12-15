@@ -274,7 +274,7 @@ function findNames(line, pool){
   var unknown = L.split(' ').filter(function(w){ return w && !/^(و|and|with|مع|ضد|vs?)$/i.test(w); });
   return { names:hits.sort(function(a, b){ return a.pos - b.pos; }).map(function(h){ return h.n; }), unknown:unknown };
 }
-var FMTS = { am:'Americano', mx:'Mixed Americano', mex:'Mexicano', kotc:'King of the Court', box:'Box league', fx:'Fixed teams' };
+var FMTS = { am:'Americano', amt:'Americano Teams', mx:'Mixed Americano', mex:'Mexicano', kotc:'King of the Court', box:'Box league', fx:'Fixed teams' };
 
 function defS(){
   return { v:3, tid:uid(), title:'', venue:'', raw:'', dur:120, courts:2, chg:2, ovr:0, used:0, rnd:0, st:'',
@@ -567,6 +567,56 @@ function cacheGet(k, ttl){ try { var v = JSON.parse(sessionStorage.getItem('pm_c
 function cacheSet(k, d){ try { sessionStorage.setItem('pm_c_' + k, JSON.stringify({ t:Date.now(), d:d })); } catch(e){} }
 
 /* ===== gen.js ===== */
+/* ===== Americano Teams: fixed pairs play a round robin, then new pairs are drawn, until everyone has partnered everyone or time runs out ===== */
+function amtCycleRounds(k, C){ if (k < 2) return 0; var per = Math.max(1, Math.min(C, Math.floor(k / 2))), rr = k % 2 ? k : k - 1, mpr = Math.floor(k / 2);
+  return rr * Math.ceil(mpr / per); }
+function amtNeed(n, C){ var k = Math.floor(n / 2); return (n % 2 ? n : n - 1) * amtCycleRounds(k, C); }
+/* all partner sets at once (1-factorization, circle method): every player partners every other player exactly once;
+   with an odd number one player sits out per set, each player once. Several labelings are tried to keep Left+Right teams. */
+function amtFactors(names, rnd){
+  function side(n){ var p = act().filter(function(x){ return x.n === n; })[0]; return p ? (p.side || 'F') : 'F'; }
+  var best = null, bs = Infinity, tries = sidesOn() ? 80 : 1;
+  for (var t = 0; t < tries; t++){
+    var L = shuffle(names, rnd); if (L.length % 2) L.push(null); var m = L.length, F = [];
+    for (var r = 0; r < m - 1; r++){ var pr = [], out = null;
+      for (var i = 0; i < m / 2; i++){ var a = L[i], b = L[m - 1 - i]; if (a == null) out = b; else if (b == null) out = a; else pr.push(lrOrder([a, b])); }
+      var cl = sidesOn() ? pr.filter(function(q){ var x = side(q[0]), y = side(q[1]); return x !== 'F' && x === y; }).length : 0;
+      F.push({ p:pr, out:out, cl:cl }); L.splice(1, 0, L.pop()); }
+    F.sort(function(x, y){ return x.cl - y.cl; });
+    var sc = 0; F.forEach(function(f, i){ sc += f.cl * (F.length - i); }); if (sc < bs){ bs = sc; best = F; } if (!bs) break; }
+  return best || [];
+}
+/* circle-method round robin of the teams, packed into rounds of at most C courts */
+function amtRobin(teams, C){
+  var L = teams.slice(); if (L.length % 2) L.push(null); var m = L.length, rounds = [];
+  for (var r = 0; r < m - 1; r++){ var ms = [];
+    for (var i = 0; i < m / 2; i++){ var a = L[i], b = L[m - 1 - i]; if (a && b) ms.push([a, b]); }
+    for (var j = 0; j < ms.length; j += C) rounds.push(ms.slice(j, j + C));
+    L.splice(1, 0, L.pop()); }
+  return rounds;
+}
+function amtEngine(names, maxRounds, startR, kept, rnd){
+  var C = Math.max(1, +S.courts || 1), T = tally(genHistory(kept || []), names), out = [], r = startR, cy = 0;
+  (kept || []).forEach(function(m){ if (m.cy != null) cy = Math.max(cy, m.cy + 1); });
+  var limit = maxRounds > 0 ? maxRounds : amtNeed(names.length, C), queue = [];
+  function refill(){ var F = amtFactors(names, rnd); F.forEach(function(f){ f.rep = f.p.filter(function(q){ return T.pc[pk(q[0], q[1])]; }).length; }); F.sort(function(x, y){ return (x.rep - y.rep) || (x.cl - y.cl); }); queue = F; }
+  refill(); var firstPass = true;
+  while (r - startR < limit){
+    if (!queue.length){ if (maxRounds <= 0) break; refill(); firstPass = false; }
+    var f = queue.shift(), pairs = f.p, sit = f.out; if (pairs.length < 2) break;
+    if (firstPass && f.rep && maxRounds <= 0 && queue.every(function(q){ return q.rep; })) break;
+    var rounds = amtRobin(pairs, C);
+    for (var i = 0; i < rounds.length && r - startR < limit; i++, r++){
+      rounds[i].forEach(function(fx, c){ out.push(canon({ r:r, c:c, t:[fx[0].slice(), fx[1].slice()], cy:cy, out:sit || undefined })); }); }
+    pairs.forEach(function(q){ var k = pk(q[0], q[1]); T.pc[k] = (T.pc[k] || 0) + 1; });
+    cy++;
+  }
+  return out;
+}
+function amtBanner(r){ var ms = S.M.filter(function(m){ return m.r === r; }); if (S.fmt !== 'amt' || !ms.length || ms[0].cy == null) return '';
+  var cy = ms[0].cy, prev = S.M.filter(function(m){ return m.r === r - 1; })[0]; if (prev && prev.cy === cy) return '';
+  var teams = {}, sit = ms[0].out; S.M.filter(function(m){ return m.cy === cy; }).forEach(function(m){ m.t.forEach(function(t){ teams[t.join(' & ')] = 1; }); });
+  return '<div class="banner">🤝 <b>' + tr('Teams set') + ' ' + (cy + 1) + '</b> · ' + Object.keys(teams).map(esc).join(' · ') + (sit ? ' · ' + tr('Out this set') + ': ' + esc(sit) : '') + '</div>'; }
 var ONDEMAND = { mex:1, kotc:1 };
 function isOnDemand(){ return ONDEMAND[S.fmt] || (S.fmt === 'fx' && S.stage === 'tmx'); }
 function estLen(){ var sc = S.scoring; return Math.ceil((2 * sc.gps - 1) * (+sc.sets === 2 ? 2.5 : 1) * 2.5 / 5) * 5; }
@@ -600,6 +650,7 @@ function makePlan(kept, startR){ startR = startR || 0;
   names.forEach(function(a){ names.forEach(function(b){ if (a < b && T.pc[pk(a, b)]) done += 2; }); });
   var avgDone = n ? done / n : 0, need = frac ? Math.max(1, Math.ceil((n - 1 - avgDone) / frac)) : 0;
   if (S.fmt === 'box'){ var nb = Math.floor(n / 4); need = 3 * Math.ceil(nb / C); }
+  if (S.fmt === 'amt'){ need = amtNeed(n, C); }
   if (S.fmt === 'fx'){ var E = fxEntities(); var F = fxFixtures(E, kept || []).length; var par = Math.max(1, Math.min(C, Math.floor(E.length / 2))); need = Math.ceil(F / par) || 1; }
   var plan = { n:n, need:need, warn:warn, info:info, per:per };
   if (sc.mode === 'tm'){
@@ -614,7 +665,7 @@ function makePlan(kept, startR){ startR = startR || 0;
       slots = best;
     }
     plan.slots = Math.max(0, slots); plan.end = elapsed + plan.slots * (L + chg);
-    if (plan.slots < need && S.fmt !== 'fx') warn.push('Not enough time for everyone to partner everyone (' + plan.slots + ' of ' + need + ' rounds)');
+    if (plan.slots < need && S.fmt !== 'fx' && S.fmt !== 'amt') warn.push('Not enough time for everyone to partner everyone (' + plan.slots + ' of ' + need + ' rounds)');
   } else {
     var Rn = +S.rnd || 0;
     if (!Rn){ Rn = need; if ((S.fmt === 'am' || S.fmt === 'mx') && per && n > per){ for (var e = 0; e <= 12; e++){ if (((need + e) * per) % n === 0){ Rn = need + e; break; } } } }
@@ -985,6 +1036,7 @@ function generate(opts){
     S.plan = makePlan(kept, startR);
     var hist = genHistory(kept);
     if (S.fmt === 'am' || S.fmt === 'mx'){ fresh = amEngine(names, Math.max(0, S.plan.slots), startR, hist, rnd); }
+    else if (S.fmt === 'amt'){ fresh = amtEngine(names, Math.max(0, S.plan.slots), startR, kept, rnd); if (S.scoring.mode === 'tm' && S.plan.slots < S.plan.need) S.plan.info.push(tr('Time allows') + ' ' + S.plan.slots + ' / ' + S.plan.need + ' ' + tr('rounds – the last teams set may be cut short')); }
     else if (S.fmt === 'mex'){ if (!games().length) fresh = amEngine(names, 1, startR, hist, rnd); else fresh = mexRound(names, startR, hist, rnd); }
     else if (S.fmt === 'kotc'){ var kr = kotcRound(names, startR, hist); if (kr.err) return { err:kr.err }; fresh = kr.m; }
     else if (S.fmt === 'box'){ if (kept.length){ S.msg = ['Box league keeps its fixtures once scores exist']; return { ok:1, msgs:S.msg, added:0 }; } fresh = boxGen(startR); }
@@ -1017,6 +1069,7 @@ function addMore(n, unit){
       ord.forEach(function(a){ if (used[a.n]) return; var b = ord.filter(function(x){ return x !== a && !used[x.n]; }).sort(function(x, y){ return (pc[pk(a.n, x.n)] || 0) - (pc[pk(a.n, y.n)] || 0); })[0]; if (!b) return; used[a.n] = used[b.n] = 1; ms.push([a, b]); });
       ms.forEach(function(p, c){ fresh.push(canon({ r:startR + r, c:c, t:[trioPick(p[0], {}), trioPick(p[1], {})], e:[p[0].n, p[1].n] })); gc[p[0].n]++; gc[p[1].n]++; pc[pk(p[0].n, p[1].n)] = (pc[pk(p[0].n, p[1].n)] || 0) + 1; });
     }
+  } else if (S.fmt === 'amt'){ fresh = amtEngine(names, rounds, startR, S.M, rnd);
   } else {
     var mixed = S.fmt === 'mx' && act().every(function(p){ return p.g === 'M' || p.g === 'W'; });
     var keep = S.fmt; if (!mixed && S.fmt === 'mx') S.fmt = 'am';
@@ -1390,7 +1443,7 @@ function vSetup(){
     '<select id="np_l"><option value="">Level</option>' + LVL_OPTS.map(function(v){ return '<option>' + v + '</option>'; }).join('') + '</select>' + btn('Add', 'A.addR()', 'pri') + '</div></details>');
   /* format */
   var sc = S.scoring, b = '';
-  b += fld('Format', seg('fmt', S.fmt, [['am', '🔄 Americano'], ['mx', '⚥ Mixed'], ['mex', '📈 Mexicano'], ['kotc', '👑 King'], ['box', '📦 Box'], ['fx', '🤝 Fixed teams']]));
+  b += fld('Format', seg('fmt', S.fmt, [['am', '🔄 Americano'], ['amt', '🤝🔄 Am. Teams'], ['mx', '⚥ Mixed'], ['mex', '📈 Mexicano'], ['kotc', '👑 King'], ['box', '📦 Box'], ['fx', '🤝 Fixed teams']]));
       if (S.fmt !== 'fx' && S.fmt !== 'box') b += fld('Sides', seg('sideMode', S.sideMode || 'side', [['side', '↔️ Left + Right'], ['any', '🔀 Anyone with anyone']]));
     b += fld('Courts', seg('courts', S.courts, rng(1, 6)));
   b += fld('Match ends', seg('scoring.mode', sc.mode, [['tm', '⏱ By time'], ['sc', '🎯 By score']]));
@@ -1500,7 +1553,7 @@ function vMatches(){
     ms.forEach(function(m){ m.t[0].concat(m.t[1]).forEach(function(n){ playing[n] = 1; }); }); lg.forEach(function(x){ x[0].t[0].concat(x[0].t[1]).forEach(function(n){ playing[n] = 1; }); });
     var rest = act().map(function(p){ return p.n; }).filter(function(n){ return !playing[n]; });
     var tl = S.scoring.mode === 'tm' ? ' · ' + fmtMin(base + r * (L + chg)) + '–' + fmtMin(base + r * (L + chg) + L) : '';
-    h += '<div class="rh"><span class="badge">Round ' + (r + 1) + tl + '</span></div>';
+    h += amtBanner(r) + '<div class="rh"><span class="badge">Round ' + (r + 1) + tl + '</span></div>';
     if (rest.length) h += '<div class="rest">Resting: ' + rest.map(nm).join(', ') + '</div>';
     h += '<div class="mgrid">' + ms.map(function(m){ if (EDITM === m.id) return editCard(m);
       var sc = hasScore(S.res[m.id]); return mcard(m.id, m.t, { court:(+S.courts > 1 ? 'Court ' + (m.c + 1) : ''), fl:m.fl, del:(sc || !canManage()) ? '' : btn('✎', 'A.editM(' + jsq(m.id) + ')', 'sm ghost') }); }).join('') +
@@ -1854,6 +1907,11 @@ var FG = {
     rest:'If players are not a multiple of 4 × courts, the extra players rest each round. Whoever has played least and rested longest plays next, so nobody rests twice in a row or stays on court too long when it can be avoided.',
     cnt:'The whole schedule is made in advance. By time: match length is calculated from the session time. By score: enough rounds for everyone to partner everyone. Everyone plays the same number of matches – if that is impossible, the Plan card says so (e.g. 3 players have 6, 5 have 5).',
     pts:'Each player gets the match points individually (win 3, win by tie-break 2, draw 1, loss by tie-break 1, loss 0, plus optional points per game or set).', fin:'Optional final of the top 4 in the Finals tab: left #1 + right #2 v right #1 + left #2.', tip:'Use ➕ Add more matches if time is left – rotation stays fair.' },
+   amt:{ ic:'🤝', n:'Americano Teams', best:'Groups who like playing a few matches with the same partner before switching.', need:'4 or more players. Odd numbers: one player sits out each teams set, in turn.',
+    pair:'The app draws teams (Left + Right when Sides is on). Every team plays every other team once, then new teams are drawn – nobody gets the same partner again until everyone has partnered everyone.',
+    rest:'With an odd number of teams one team rests each round of the set. With an odd number of players a different player sits out each set.',
+    cnt:'One set = every team v every team. Sets keep coming until all partner combinations are used (e.g. 6 players: 5 sets × 3 matches) or the session time ends.',
+    pts:'Individual points – each player gets the result of his team, so standings are per player.', fin:'Optional top-4 final.', tip:'6 players on 1 court: A&B, C&D, E&F play each other, then A&C, B&E, D&F, and so on.' },
    mx:{ ic:'⚥', n:'Mixed Americano', best:'Groups with men and women who want mixed teams.', need:'4 or more players with M or W on every name. Equal numbers of men and women work best.',
     pair:'Like Americano, but every team is one man + one woman.', rest:'Same fair rule as Americano. With uneven numbers the app warns you.', cnt:'Same as Americano.', pts:'Same as Americano – individual points.', fin:'Optional top-4 final.', tip:'Write names like: Sara, F, W.' },
    mex:{ ic:'📈', n:'Mexicano', best:'When you want close matches even with mixed levels.', need:'4 or more players.',
@@ -1887,6 +1945,11 @@ var FG = {
     rest:'لو العدد مش مضاعف 4 × الملاعب، الزيادة بيرتاحوا كل جولة. الأقل لعباً والأطول راحة يلعب الأول، فمحدش يرتاح مرتين ورا بعض أو يفضل في الملعب كتير لو ممكن نتجنب ده.',
     cnt:'الجدول كله بيتعمل من الأول. بالوقت: طول الماتش بيتحسب من وقت الجلسة. بالنتيجة: جولات كفاية إن الكل يلعب مع الكل. الكل بياخد نفس عدد الماتشات – ولو مستحيل، كارت الخطة بيقولك (مثلاً 3 لاعيبة 6 و5 لاعيبة 5).',
     pts:'كل لاعب بياخد نقاط الماتش لوحده (فوز 3، فوز بتاي بريك 2، تعادل 1، خسارة بتاي بريك 1، خسارة 0، + نقاط اختيارية لكل جيم أو سِت).', fin:'نهائي اختياري لأفضل 4 في تبويب النهائي: الأول شمال + التاني يمين ضد الأول يمين + التاني شمال.', tip:'لو فيه وقت، استخدم ➕ ضيف ماتشات تانية – الدوران بيفضل عادل.' },
+   amt:{ ic:'🤝', n:'أمريكانو فرق', best:'المجموعات اللي بتحب تلعب كام ماتش مع نفس الشريك قبل ما تغيّر.', need:'4 لاعيبة أو أكتر. لو العدد فردي: لاعب بيقعد كل مجموعة فرق بالدور.',
+    pair:'التطبيق بيقسّم فرق (شمال + يمين لو الجهات شغالة). كل فريق بيلعب قصاد كل فريق مرة، وبعدين فرق جديدة – محدش بياخد نفس الشريك تاني لحد ما الكل يلعب مع الكل.',
+    rest:'لو عدد الفرق فردي فريق بيرتاح كل جولة. ولو عدد اللاعيبة فردي لاعب مختلف بيقعد كل مجموعة.',
+    cnt:'المجموعة = كل فريق قصاد كل فريق. المجموعات بتكمّل لحد ما كل الشراكات تخلص (مثلاً 6 لاعيبة: 5 مجموعات × 3 ماتشات) أو وقت الجلسة يخلص.',
+    pts:'نقاط فردية – كل لاعب بياخد نتيجة فريقه، فالترتيب لكل لاعب.', fin:'نهائي اختياري لأفضل 4.', tip:'6 لاعيبة على ملعب واحد: A&B و C&D و E&F يلعبوا مع بعض، وبعدين A&C و B&E و D&F، وهكذا.' },
    mx:{ ic:'⚥', n:'أمريكانو مختلط', best:'مجموعات فيها رجالة وستات وعايزين فرق مختلطة.', need:'4 أو أكتر مع M أو W جنب كل اسم. أحسن لو العدد متساوي.',
     pair:'زي الأمريكانو بس كل فريق راجل + ست.', rest:'نفس قاعدة العدل. لو العدد مش متساوي التطبيق بينبهك.', cnt:'زي الأمريكانو.', pts:'زي الأمريكانو – نقاط فردية.', fin:'نهائي اختياري لأفضل 4.', tip:'اكتب الأسماء كده: سارة, F, W.' },
    mex:{ ic:'📈', n:'مكسيكانو', best:'لما تكون عايز ماتشات متقاربة حتى لو المستويات مختلفة.', need:'4 لاعيبة أو أكتر.',
@@ -1917,7 +1980,7 @@ var FGOPEN = '';
 function vFormats(){
   var L = FG[UI.lang === 'ar' ? 'ar' : 'en'], h = '<div class="notr">';
   h += '<section class="card"><h3>🧭 ' + esc(L.title) + '</h3>' + L.pick.map(function(p){ var f = L.f[p[1]]; return '<button class="fgpick" onclick="FGOPEN=\'' + p[1] + '\';render();setTimeout(function(){var e=document.getElementById(\'fg_' + p[1] + '\');e&&e.scrollIntoView({block:\'start\'})},50)"><span>' + esc(p[0]) + '</span><b>' + f.ic + ' ' + esc(f.n) + '</b></button>'; }).join('') + '</section>';
-  ['am', 'mx', 'mex', 'kotc', 'box', 'fx'].forEach(function(k){ var f = L.f[k];
+  ['am', 'amt', 'mx', 'mex', 'kotc', 'box', 'fx'].forEach(function(k){ var f = L.f[k];
     h += '<details class="card fg" id="fg_' + k + '"' + (FGOPEN === k ? ' open' : '') + '><summary><b>' + f.ic + ' ' + esc(f.n) + '</b> <span class="mut">' + esc(f.best) + '</span></summary>' +
       ['need', 'pair', 'rest', 'cnt', 'pts', 'fin', 'tip'].map(function(x){ return '<div class="fgrow"><div class="fgl">' + esc(L.lab[x]) + '</div><div>' + esc(f[x]) + '</div></div>'; }).join('') +
       (k === S.fmt ? '' : '<div class="row"><button class="btn sm pri" onclick="A.useFmt(\'' + k + '\')">' + (UI.lang === 'ar' ? 'استخدم النظام ده' : 'Use this format') + '</button></div>') + '</details>'; });
@@ -3433,7 +3496,7 @@ var AR = {
 };
 (function(){ var O = {"Setup": "التجهيز", "Matches": "الماتشات", "Log": "السجل", "Board": "الترتيب", "Finals": "النهائي", "History": "الأرشيف", "League": "الدوري", "Insights": "الإحصائيات", "Tools": "الأدوات", "Help": "مساعدة", "Formats": "الأنظمة", "Paste list": "الصق القايمة", "Clean list": "نضّف القايمة", "Clear": "امسح", "Save a player": "احفظ لاعب", "Generate schedule": "اعمل الجدول", "Reshuffle": "اخلط تاني", "Players": "اللاعيبة", "players": "لاعيبة", "Player": "لاعب", "Courts": "الملاعب", "Format": "النظام", "Match ends": "الماتش بيخلص", "By time": "بالوقت", "By score": "بالنتيجة", "Session (min)": "مدة الجلسة (دقيقة)", "Match length": "مدة الماتش", "Changeover": "وقت التبديل", "Rounds": "الجولات", "Round": "جولة", "More settings": "إعدادات تانية", "Session name": "اسم الجلسة", "Venue": "المكان", "Start time": "ميعاد البداية", "Max players (waitlist)": "أقصى عدد (والباقي انتظار)", "No limit": "مفيش حد", "Balance matches by level": "وازن الماتشات بالمستوى", "Points": "النقط", "Win": "فوز", "Draw": "تعادل", "Loss": "خسارة", "Win by tie-break": "فوز بالتاي بريك", "Loss by tie-break": "خسارة بالتاي بريك", "Per game won": "لكل جيم", "Per set won": "لكل سِت", "Tournaments & backup": "البطولات والنسخة الاحتياطية", "New tournament": "بطولة جديدة", "Delete": "امسح", "Export": "صدّر", "Import": "استورد", "New session": "جلسة جديدة", "Attendance": "الحضور", "absent": "غايب", "Update schedule": "حدّث الجدول", "Waitlist": "قايمة الانتظار", "Resting": "بيرتاحوا", "Court": "ملعب", "Top won": "اللي فوق كسب", "Bottom won": "اللي تحت كسب", "Not scored": "لسه متسجلش", "Win chance": "فرصة الكسب", "lopsided": "مش متكافئ", "Live scoring": "تسجيل مباشر", "Referee": "حَكَم", "Announce": "أعلن", "Share schedule": "شارك الجدول", "Change format": "غيّر النظام", "Add a played match": "ضيف ماتش اتلعب", "Team 1": "الفريق الأول", "Team 2": "الفريق التاني", "Before the schedule": "قبل الجدول", "Add match": "ضيف الماتش", "Save changes": "احفظ التعديلات", "Cancel": "إلغاء", "Edit": "عدّل", "Save": "احفظ", "Close": "اقفل", "Copy": "انسخ", "Share": "شارك", "OK": "تمام", "Standings": "الترتيب", "Ranking": "الترتيب", "Copy ranking": "انسخ الترتيب", "No results yet.": "لسه مفيش نتايج.", "No results yet": "لسه مفيش نتايج", "Rank by": "رتّب حسب", "Session points": "نقط الجلسة", "Total games won": "مجموع الجيمات", "Win %": "نسبة الكسب", "Game difference": "فرق الجيمات", "Points per match": "النقط لكل ماتش", "Champion": "البطل", "Champions": "الأبطال", "Best Pair": "أحسن ثنائي", "Best Team": "أحسن فريق", "Best Streak": "أطول سلسلة انتصارات", "Player standings": "ترتيب اللاعيبة", "Pair statistics": "إحصائيات الثنايات", "Share results": "شارك النتايج", "Share results picture": "صورة النتايج", "Live view": "العرض المباشر", "Start": "ابدأ", "Stop": "وقّف", "Copy link": "انسخ الرابط", "Save & sync": "الحفظ والمزامنة", "Archive this session": "أرشف الجلسة دي", "Backup": "نسخة احتياطية", "Restore": "رجّع نسخة", "Period": "الفترة", "All time": "من الأول", "This month": "الشهر ده", "Last 30 days": "آخر 30 يوم", "This year": "السنة دي", "All-time ranking": "الترتيب العام", "Player profile": "صفحة اللاعب", "Choose a player": "اختار لاعب", "Record": "السجل", "Form": "الفورمة", "Best partner": "أحسن شريك", "Toughest opponent": "أصعب منافس", "Head-to-head": "المواجهات", "Hall of fame": "لوحة الشرف", "Titles": "البطولات", "Past sessions": "الجلسات اللي فاتت", "No archived sessions yet.": "لسه مفيش جلسات متأرشفة.", "Season league": "دوري الموسم", "Create a season": "اعمل موسم", "End": "النهاية", "Create season": "اعمل الموسم", "Delete season": "امسح الموسم", "Session story": "حكاية الجلسة", "Closest match": "أقرب ماتش", "Biggest win": "أكبر فوز", "Upset of the night": "مفاجأة الليلة", "Levels": "المستويات", "Now": "دلوقتي", "Unranked": "لسه ملوش مستوى", "Left": "شمال", "Right": "يمين", "Flexible": "أي جهة", "Round timer": "تايمر الجولة", "Pause": "وقّف", "Reset": "من الأول", "Court fee split": "تقسيم الإيجار", "Total cost (EGP)": "الإيجار كله (جنيه)", "Fee for absent players": "المطلوب من الغايب", "Per player": "على كل لاعب", "EGP": "جنيه", "paid": "دفع", "Copy summary": "انسخ الملخص", "Theme": "الشكل", "Light": "فاتح", "Dark": "غامق", "Auto": "تلقائي", "Who serves first?": "مين هيرسل الأول؟", "Match finished": "الماتش خلص", "Undo": "رجوع", "Save result": "احفظ النتيجة", "Latest results": "آخر النتايج", "Updated": "اتحدّث", "Copied": "اتنسخ", "Saved": "اتحفظ", "Archived": "اتأرشفت", "Imported": "اتستورد", "Synced": "اتزامن", "Schedule ready": "الجدول جاهز", "Schedule updated": "الجدول اتحدّث", "Signed in": "دخلت", "Add at least 4 players": "ضيف 4 لاعيبة على الأقل", "Choose 4 players": "اختار 4 لاعيبة", "A player cannot appear twice": "مينفعش اللاعب يتكرر", "Nothing to archive yet": "لسه مفيش حاجة تتأرشف", "Delete this tournament?": "تمسح البطولة دي؟", "Delete this archived session?": "تمسح الجلسة المتأرشفة دي؟", "Tournament name": "اسم البطولة", "Email": "الإيميل", "Password": "الباسورد", "Sign in": "ادخل", "Create account": "اعمل حساب", "Sign out": "اخرج", "Payments": "الفلوس", "Outstanding": "الباقي", "Reminder": "فكّره", "All paid": "دفع كله", "Add tonight to payments": "ضيف الليلة دي للفلوس", "Remove player": "شيل اللاعب", "Remove everyone fully paid": "شيل كل اللي دفعوا خالص", "Story cards (Instagram)": "صور ستوري (إنستجرام)", "Photo": "صورة", "Card": "كارت", "Delete photo": "امسح الصورة", "Photo deleted": "الصورة اتمسحت", "removed": "اتشالوا", "Removed": "اتشال", "End the night": "خلّص الليلة", "One-tap recap": "ملخص بضغطة", "Recap of the last archived night": "ملخص آخر ليلة اتأرشفت", "Archive updated from your other device": "الأرشيف اتحدّث من جهازك التاني", "Choose the Pro features": "اختار مميزات الـ Pro", "Save Pro features": "احفظ مميزات الـ Pro", "Payment matching from messages": "مطابقة الدفع من الرسايل", "Own name, logo & colour": "اسم ولوجو ولون خاصين", "Excel export": "تصدير إكسل", "Ticked features are locked for every club on Free. Set a club to ⭐ Pro (in the list below) after it pays you to unlock them. You always see everything.": "المميزات المعلّم عليها مقفولة لأي نادي على المجاني. حوّل النادي لـ ⭐ Pro (من القايمة تحت) بعد ما يدفعلك عشان تتفتح. انت دايماً بتشوف كل حاجة.", "Welcome": "أهلاً", "Continue tournament": "كمّل البطولة", "View mode": "وضع المشاهدة", "Go straight to": "روح على طول لـ"}; for (var k in O) AR[k] = O[k]; })();
 (function(){ var O = {"Places (total)": "الأماكن (الإجمالي)", "Left places": "أماكن الشمال", "Right places": "أماكن اليمين", "In": "جوه", "Confirmed": "أكّد", "Confirmation on the day": "التأكيد يوم الماتش", "Ask players to confirm": "اطلب من اللاعيبة يأكدوا", "Confirm before": "أكّد قبل", "Send confirmation link": "ابعت رابط التأكيد", "Reset confirmations": "امسح التأكيدات", "At the deadline, players in the list who did not confirm are dropped and the first waitlisted players who confirmed take their places.": "عند الميعاد، اللي في القايمة ومأكدش بيتشال، وأول اللي في الانتظار وأكّدوا بياخدوا مكانهم.", "Dropped (not confirmed)": "اتشالوا (مأكدوش)", "dropped – not confirmed": "اتشالوا – مأكدوش", "Live": "مباشر", "Confirmation closed": "التأكيد اتقفل", "or you lose your place": "وإلا مكانك هيروح", "You are in": "انت جوه", "You are on the waitlist": "انت في قايمة الانتظار", "Confirm I'm coming": "أكّد إني جاي", "sending…": "بيتبعت…", "Confirmed ✅": "اتأكد ✅", "Round closed": "الجولة اتقفلت", "Round finished": "الجولة خلصت", "finished": "خلصت", "Reopen": "افتح تاني", "Finish tournament": "خلّص البطولة", "Tournament finished": "البطولة خلصت", "Tournament finished – archived with all results": "البطولة خلصت – اتأرشفت بكل النتايج", "Finish this tournament? It is archived with all results and rankings, and score entry closes on every device.": "تخلّص البطولة؟ هتتأرشف بكل النتايج والترتيب، وتسجيل النتايج هيتقفل على كل الأجهزة.", "Archived with all results. The ranking, levels and league are updated. Share the night recap now?": "اتأرشفت بكل النتايج. الترتيب والمستويات والدوري اتحدّثوا. تشارك ملخص الليلة دلوقتي؟", "Reopened": "اتفتحت تاني", "Score entries differ": "النتايج المتسجلة مختلفة", "Choose the right one": "اختار الصح", "match(es): the score entries differ – choose the right one": "ماتش: النتايج المتسجلة مختلفة – اختار الصح", "Score entries": "النتايج المتسجلة", "Use this": "استخدم دي", "Clear entries": "امسح المتسجل", "match(es) in this round have no score. Finish the round anyway?": "ماتش في الجولة دي من غير نتيجة. تخلّص الجولة برضه؟", "This round is closed – only the organizer can edit": "الجولة اتقفلت – المنظم بس اللي يعدّل", "Share the picture": "شارك الصورة", "Then send the text": "وبعدين ابعت الكلام"}; for (var k in O) AR[k] = O[k]; })();
-(function(){ var O = {"Show more":"اعرض أكتر","Preparing…":"بيتجهز…","due":"عليه","renew soon":"جدّد قريب","Same side":"نفس الجهة"}; for (var k in O) AR[k] = O[k]; })();
+(function(){ var O = {"Americano Teams":"أمريكانو فرق","Am. Teams":"أمريكانو فرق","Teams set":"مجموعة الفرق","Out this set":"قاعد المجموعة دي","Time allows":"الوقت بيسمح بـ","rounds – the last teams set may be cut short":"جولة – آخر مجموعة فرق ممكن متكملش","Show more":"اعرض أكتر","Preparing…":"بيتجهز…","due":"عليه","renew soon":"جدّد قريب","Same side":"نفس الجهة"}; for (var k in O) AR[k] = O[k]; })();
 var AR_KEYS = null, AR_RE = null;
 function arInit(){ if (AR_RE) return; AR_KEYS = Object.keys(AR).sort(function(a, b){ return b.length - a.length; });
   AR_RE = new RegExp(AR_KEYS.map(function(k){ var e = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return (/^\w/.test(k) ? '\\b' : '') + e + (/\w$/.test(k) ? '\\b' : ''); }).join('|'), 'g'); }
