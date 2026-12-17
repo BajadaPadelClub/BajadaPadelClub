@@ -252,6 +252,7 @@ header.hd .t1{white-space:normal;overflow:visible;text-overflow:clip}header.hd .
 .bdg1:hover::after,.bdg1:focus::after,.bdg1:hover::before,.bdg1:focus::before{opacity:1;transform:translate(-50%,0)}
 .bdg1:hover::before,.bdg1:focus::before{transform:translateX(-50%)}
 .tw:has(.bdg1:focus),.tw:has(.bdg1:hover){overflow:visible}
+.archbar{position:sticky;top:0;z-index:6;box-shadow:var(--sh)}.archbar .btn{margin-inline-start:auto}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -1786,7 +1787,7 @@ function vHistory(){
   h += crd('🏛 Hall of fame', hof());
   var PS = pgSlice('ps', HIST.slice().sort(function(a, b){ return b.date - a.date; }), 20);
     h += crd('📚 Past sessions', HIST.length ? PS.items.map(function(s){ return '<details' + (HV.open === s.id ? ' open' : '') + '><summary><b>' + esc(s.name) + '</b> <span class="mut">' + new Date(s.date).toLocaleDateString() + ' · ' + (FMTS[s.fmt] || '') + ' · ' + s.ps.length + ' players' + (s.champ ? ' · 🏆 ' + esc(s.champ.join(' & ')) : '') + '</span></summary>' +
-    s.ms.map(function(m){ return '<div class="pre">' + teamH(m.a) + ' <b>' + esc(scoreText(m.r)) + '</b> ' + teamH(m.b) + (m.g ? ' <span class="tag">guest ' + esc(m.g) + '</span>' : '') + (m.f ? ' <span class="tag">final</span>' : '') + '</div>'; }).join('') + '<div class="row">' + btn('Delete', 'A.delH(' + jsq(s.id) + ')', 'sm danger') + '</div></details>'; }).join('') + pgMore('ps', PS.more, 20) : '<p class="mut">No archived sessions yet.</p>');
+    s.ms.map(function(m){ return '<div class="pre">' + teamH(m.a) + ' <b>' + esc(scoreText(m.r)) + '</b> ' + teamH(m.b) + (m.g ? ' <span class="tag">guest ' + esc(m.g) + '</span>' : '') + (m.f ? ' <span class="tag">final</span>' : '') + '</div>'; }).join('') + '<div class="row">' + btn('🔍 Open full view', 'A.archOpen(' + jsq(s.id) + ')', 'sm pri') + (canManage() ? btn('Delete', 'A.delH(' + jsq(s.id) + ')', 'sm danger') : '') + '</div></details>'; }).join('') + pgMore('ps', PS.more, 20) : '<p class="mut">No archived sessions yet.</p>');
   return h;
 }
 function playerMatches(n, hist){ var o = []; (hist || HIST).slice().sort(function(a, b){ return a.date - b.date; }).forEach(function(h){ h.ms.forEach(function(m){ var x = m.a.indexOf(n) >= 0 ? 0 : m.b.indexOf(n) >= 0 ? 1 : -1; if (x < 0) return; var r = out(m.r, h.sc); if (!r) return; o.push({ x:x, o:r, m:m, h:h, guest:m.g === n }); }); }); return o; }
@@ -3597,6 +3598,7 @@ var AR = {
 (function(){ var O = {"Which team starts on the LEFT side of the court?": "أنهي فريق بيبدأ في الجهة الشمال من الملعب؟", "Teams change sides at every change of ends (FIP) – swap them on the screen automatically": "الفرق بتبدّل الجهة مع كل تغيير (FIP) – بدّلهم على الشاشة تلقائي", "Swap sides": "بدّل الجهات", "Left side": "الجهة الشمال", "Right side": "الجهة اليمين", "Whole club – all sessions": "النادي كله – كل الجلسات", "This tournament": "البطولة دي", "Finish or archive tournaments to build the club ranking.": "خلّص أو أرشف البطولات عشان يتعمل ترتيب النادي.", "Player of the period": "لاعب الفترة", "Most titles": "أكتر بطولات", "Best win %": "أعلى نسبة فوز", "Latest sessions": "آخر الجلسات", "Club highlights": "أبرز لحظات النادي", "Club insights appear once tournaments are archived.": "إحصائيات النادي بتظهر لما البطولات تتأرشف.", "– No venue –": "– من غير ملعب –", "New venue…": "ملعب جديد…", "New venue": "ملعب جديد"}; for (var k in O) AR[k] = O[k]; })();
 (function(){ var O = {"Open my app":"افتح التطبيق","Americano Teams":"أمريكانو فرق","Am. Teams":"أمريكانو فرق","Teams set":"مجموعة الفرق","Out this set":"قاعد المجموعة دي","Time allows":"الوقت بيسمح بـ","rounds – the last teams set may be cut short":"جولة – آخر مجموعة فرق ممكن متكملش","Show more":"اعرض أكتر","Preparing…":"بيتجهز…","due":"عليه","renew soon":"جدّد قريب","Same side":"نفس الجهة"}; for (var k in O) AR[k] = O[k]; })();
 (function(){ var O = {"Something went wrong on this screen. Please reload the page.": "حصلت مشكلة في الشاشة دي. اعمل تحديث للصفحة.", "Reload": "تحديث", "Shareable picture": "صورة للمشاركة", "Your photo": "صورتك", "Club logo": "لوجو النادي", "Keep me signed in on this device": "خليني مسجّل على الجهاز ده", "Enter a valid email and a password of 6–72 characters": "اكتب إيميل صحيح وباسورد من 6 لـ 72 حرف", "Enter a valid WhatsApp number (8–15 digits)": "اكتب رقم واتساب صحيح (8–15 رقم)", "Please confirm your email first – we sent the link again. Check your inbox and spam folder.": "أكّد إيميلك الأول – بعتنالك الرابط تاني. شوف الوارد والسبام.", "Please choose a photo (JPG, PNG, WebP or HEIC)": "اختار صورة (JPG أو PNG أو WebP أو HEIC)", "The photo is too large (max 10 MB)": "الصورة كبيرة (أقصى حاجة 10 ميجا)", "Please choose a .json backup file": "اختار ملف نسخة احتياطية .json", "The backup file is too large (max 5 MB)": "ملف النسخة الاحتياطية كبير (أقصى حاجة 5 ميجا)", "No file selected": "مفيش ملف"}; for (var k in O) AR[k] = O[k]; })();
+(function(){ var O = {"Viewing archived": "بتتفرج على بطولة متأرشفة", "read only": "للمشاهدة بس", "Open full view": "افتح كل التفاصيل", "Start new tournament": "ابدأ بطولة جديدة", "New tournament started – the finished one is in History": "بطولة جديدة بدأت – اللي خلصت موجودة في الأرشيف"}; for (var k in O) AR[k] = O[k]; })();
 var AR_KEYS = null, AR_RE = null;
 function arInit(){ if (AR_RE) return; AR_KEYS = Object.keys(AR).sort(function(a, b){ return b.length - a.length; });
   AR_RE = new RegExp(AR_KEYS.map(function(k){ var e = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return (/^\w/.test(k) ? '\\b' : '') + e + (/\w$/.test(k) ? '\\b' : ''); }).join('|'), 'g'); }
@@ -4280,7 +4282,7 @@ function vStart(){
     h += welcomeCard(r);
   var hasCur = S.raw.trim() || S.M.length;
   if (r !== 'viewer'){
-    if (hasCur) h += '<button class="startbtn pri" onclick="A.startGo(\'cont\')"><span class="ic">▶️</span><span><b>' + (r === 'guest' || r === 'scorer' ? 'Enter scores' : 'Continue tournament') + '</b><small class="nt">' + esc(S.title || 'Padel session') + ' · ' + FMTS[S.fmt] + ' · ' + progressOf(S) + ' ' + 'matches scored' + '</small></span></button>';
+    if (hasCur) h += '<button class="startbtn pri" onclick="A.startGo(\'cont\')"><span class="ic">▶️</span><span><b>' + (r === 'guest' || r === 'scorer' ? 'Enter scores' : (S.done && canManage() ? '➕ Start new tournament' : 'Continue tournament')) + '</b><small class="nt">' + esc(S.title || 'Padel session') + ' · ' + FMTS[S.fmt] + ' · ' + progressOf(S) + ' ' + 'matches scored' + '</small></span></button>';
     if (canManage()) h += '<button class="startbtn" onclick="A.startGo(\'new\')"><span class="ic">➕</span><span><b>' + 'New tournament' + '</b><small>' + (r === 'creator' && ((CLUB && clubRole() === 'creator' && CLUB.fmts) || (ME && ME.fmts) || []).length ? ((CLUB && clubRole() === 'creator' && CLUB.fmts) || ME.fmts).map(function(f){ return FMTS[f]; }).join(' · ') : 'Any format') + '</small></span></button>';
   }
   if (onlineMode()) h += '<button class="startbtn" onclick="A.cpGo(\'club\',\'' + clubCode() + '\')"><span class="ic">🏟</span><span><b>' + 'Club page' + '</b><small>' + 'Events, ranking, ladder and find a game' + '</small></span></button>';
@@ -6437,6 +6439,67 @@ var _startGo11 = A.startGo; A.startGo = function(w){ if (w === 'cont' || w === '
 wrapActs(A); gateActs(A);
 
 (function(){ var r0 = render, s0 = showStart; render = function(){ var x = r0.apply(this, arguments); seoUpdate(); return x; }; showStart = function(){ var x = s0.apply(this, arguments); seoUpdate(); return x; }; try { addEventListener('hashchange', seoUpdate); } catch(e){} })();
+/* ===== v13.js : auto new tournament after finishing, full read-only view of archived tournaments ===== */
+/* ---------- 1. a finished tournament is replaced by a blank one when Setup / Matches is opened ---------- */
+function freshT(){
+  if (!S.done || !canManage() || ARCH) return false;
+  saveS(); var keep = { points:clone(S.points), scoring:clone(S.scoring), fmt:S.fmt, courts:S.courts, dur:S.dur, chg:S.chg, venue:S.venue, stage:S.stage, sideMode:S.sideMode, cap:S.cap, capL:S.capL, capR:S.capR };
+  S = fixS(Object.assign(defS(), keep)); S.title = 'Session ' + new Date().toLocaleDateString('en-GB');
+  try { lsSet('pm_livecode', null); } catch(e){}   /* new live / score links; the finished tournament keeps its final snapshot */
+  RT = null; saveS(); toast('New tournament started – the finished one is in History'); return true;
+}
+var _tab13 = A.tab; A.tab = function(t){ if ((t === 'setup' || t === 'matches') && S.done && !ARCH) freshT(); return _tab13.apply(A, arguments); };
+var _goTab13 = A.goTab; A.goTab = function(t){ if ((t === 'setup' || t === 'matches') && S.done && !ARCH) freshT(); return _goTab13.apply(A, arguments); };
+var _startGo13 = A.startGo; A.startGo = function(w){ if (w === 'cont' && S.done && canManage() && !ARCH){ freshT(); UI.tab = 'setup'; saveUI(); leaveStart(); return; } return _startGo13.apply(A, arguments); };
+/* ---------- 2. open an archived tournament as if it were the current one (read only) ---------- */
+var ARCH = null;
+function histToS(h){
+  var s = fixS(defS()), C = 1, idx = 0, byR = {};
+  s.tid = 'arch_' + h.id; s.title = h.name || 'Session'; s.venue = h.venue || ''; s.fmt = FMTS[h.fmt] ? h.fmt : 'am'; s.stage = 'rr';
+  s.scoring = Object.assign(s.scoring, h.sc || {}); s.points = Object.assign(s.points, h.pt || {}); s.gct = h.gct || 0; s.done = h.date; s.cost = h.cost || 0; s.exp = clone(h.exp || {});
+  s.date = new Date(h.date).toISOString().slice(0, 10); s.booked = 1;
+  var names = (h.ps || []).slice(); (h.ms || []).forEach(function(m){ m.a.concat(m.b).forEach(function(n){ if (names.indexOf(n) < 0) names.push(n); }); });
+  s.raw = names.map(function(n){ var r = R[n] || {}; return n + (r.s && r.s !== 'F' ? ', ' + r.s : '') + (r.g ? ', ' + r.g : ''); }).join('\n'); s.P = parseP(s.raw);
+  (h.ms || []).forEach(function(m){ if (m.c != null) C = Math.max(C, m.c + 1); }); s.courts = C;
+  var teams = {}, tname = function(t){ return t.slice().sort().join(' & '); };
+  (h.ms || []).forEach(function(m, i){
+    if (m.f){ s.pre.push({ t:[m.a.slice(), m.b.slice()], r:clone(m.r), rd:m.rd != null ? m.rd : null, ph:0, f:1 }); return; }
+    var r = m.rd != null ? m.rd : Math.floor(idx / C), c = m.c != null ? m.c : (byR[r] = (byR[r] || 0)) ; if (m.c == null) byR[r]++; idx++;
+    var mm = { r:r, c:c, t:[m.a.slice(), m.b.slice()], id:'h' + i };
+    if (s.fmt === 'fx'){ mm.e = [tname(m.a), tname(m.b)]; [m.a, m.b].forEach(function(t){ if (t.length >= 2) teams[tname(t)] = t.slice(); }); }
+    if (m.g) mm.fl = { g:m.g, f:'' };
+    s.M.push(mm); s.res[mm.id] = clone(m.r); s.rdone[r] = 1;
+  });
+  s.teams = Object.keys(teams).map(function(k){ return { n:k, m:teams[k] }; });
+  return s;
+}
+function archOpen(id){
+  var h = HIST.filter(function(x){ return x.id === id; })[0]; if (!h) return;
+  try { clearTimeout(saveT); } catch(e){}
+  if (!ARCH) ARCH = { S:S, tab:UI.tab, scope:UI.scope }; ARCH.h = h;
+  S = histToS(h); RT = null; BG = null; UI.scope = 'cur'; UI.tab = 'board'; STARTUP = 0; var nav = $('nav'); if (nav) nav.style.display = '';
+  render(); try { scrollTo(0, 0); } catch(e){}
+}
+function archClose(){ if (!ARCH) return; S = ARCH.S; UI.tab = 'history'; UI.scope = ARCH.scope; ARCH = null; RT = null; BG = null; render(); try { scrollTo(0, 0); } catch(e){} }
+/* read-only: nothing is saved, pushed live or changed while an archived tournament is open */
+var _saveS13 = saveS; saveS = function(){ if (ARCH) return; return _saveS13.apply(this, arguments); };
+var _livePush13 = livePush; livePush = function(){ if (ARCH) return; return _livePush13.apply(this, arguments); };
+var _clubTick13 = clubTick; clubTick = function(){ if (ARCH) return; return _clubTick13.apply(this, arguments); };
+var _growth13 = growthTick; growthTick = function(){ if (ARCH) return; return _growth13.apply(this, arguments); };
+var _champ13 = champion; champion = function(){ if (ARCH) return (ARCH.h.champ && ARCH.h.champ.length) ? ARCH.h.champ : null; return _champ13.apply(this, arguments); };
+var ARCH_ALLOW = { tab:1, goTab:1, lang:1, theme:1, acc:1, copy:1, copyRank:1, shareRes:1, shareRecap:1, shareSched:1, shareAll:1, pcard:1, csv:1, archOpen:1, archClose:1, startMenu:1, wq:1, live:0, ref:0, simple:1, story:0, myCard:1, myWrap:1 };
+var _allowed13 = allowed; allowed = function(name, args){ if (ARCH && !ARCH_ALLOW[name]){ return false; } return _allowed13.apply(this, arguments); };
+var _gate13 = gateActs;
+var _showStart13 = showStart; showStart = function(){ if (ARCH){ S = ARCH.S; UI.scope = ARCH.scope; ARCH = null; RT = null; BG = null; } return _showStart13.apply(this, arguments); };
+var _render13 = render; render = function(){ var x = _render13.apply(this, arguments);
+  if (ARCH && !STARTUP && !LIVEVIEW){ var m = $('main'); if (m){ var d = document.createElement('div'); d.className = 'banner archbar';
+    d.innerHTML = '📚 <b>' + esc(tr('Viewing archived')) + ':</b> <span class="nt">' + esc(ARCH.h.name || '') + '</span> <span class="mut">' + new Date(ARCH.h.date).toLocaleDateString() + ' · ' + esc(tr('read only')) + '</span> ' + btn('✕ ' + tr('Close'), 'A.archClose()', 'sm pri');
+    m.insertBefore(d, m.firstChild); [].slice.call(m.querySelectorAll('[onclick*="A.reopenT"],[onclick*="A.finishT"],[onclick*="A.roundOpen"],[onclick*="A.roundDone"],[onclick*="A.editM"],[onclick*="A.wo("]')).forEach(function(e){ e.remove(); }); } }
+  return x; };
+Object.assign(A, { archOpen:function(id){ archOpen(id); }, archClose:function(){ archClose(); } });
+['archOpen', 'archClose'].forEach(function(k){ SCORE_ALLOW[k] = 1; VIEW_ALLOW[k] = 1; LOCK_ALLOW[k] = 1; });
+wrapActs(A); gateActs(A);
+
 /* ===== boot.js ===== */
 function boot(){ if (window.X3_FRAMED) return;
     loadLocal(); initDB(); clubInit(); applyTheme(); try { loadClubsPub(); applyBrand(); plansLoad(); } catch(e){}
