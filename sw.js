@@ -1,8 +1,8 @@
-/* X3 Padel Club service worker (v9)
+/* X3 Padel Club service worker (v10)
    - pages (index.html, config.js) are network-first so updates reach every phone at once
    - icons and manifest are cache-first
    - only same-origin GET requests with a successful (200) response are cached; Supabase/API calls are never cached */
-const C = 'x3club-v9';
+const C = 'x3club-v10';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ function save(req, res) {
 self.addEventListener('fetch', e => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET' || u.origin !== location.origin) return;
-  const fresh = req.mode === 'navigate' || u.pathname.endsWith('.html') || u.pathname.endsWith('/config.js') || u.pathname.endsWith('/sw.js');
+  const fresh = req.mode === 'navigate' || u.pathname.endsWith('.html') || u.pathname.endsWith('/config.js') || u.pathname.endsWith('/sw.js') || u.pathname.endsWith('.xml') || u.pathname.endsWith('.txt');
   if (fresh) {
     e.respondWith(fetch(req, { cache: 'no-store' }).then(r => save(req, r))
       .catch(() => caches.match(req).then(r => r || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));

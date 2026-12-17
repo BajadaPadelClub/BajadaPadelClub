@@ -1,0 +1,11 @@
+# X3 Padel Club
+# NOTE: search engines only read robots.txt at the ROOT of a host (https://x3padelclub.github.io/robots.txt).
+# This copy inside /x3PadelClub/ documents the intended rules; to make it effective, put the same file in a
+# repository named "x3padelclub.github.io" (or use a custom domain). The sitemap below works either way once
+# it is submitted in Google Search Console.
+User-agent: *
+Allow: /x3PadelClub/
+Disallow: /x3PadelClub/tests/
+Disallow: /x3PadelClub/.github/
+
+Sitemap: https://x3padelclub.github.io/x3PadelClub/sitemap.xml
