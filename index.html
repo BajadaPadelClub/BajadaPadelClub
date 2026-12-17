@@ -208,6 +208,34 @@ nav#nav button.on{color:var(--acc-tx);font-weight:700}
 .help,.dlgmsg{hanging-punctuation:first}
 .x3framed{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:16px system-ui,sans-serif;background:#0a1330;color:#fff;text-align:center;padding:24px}
 .x3framed img{width:96px;height:96px;border-radius:22px}.x3framed a{background:#3b82f6;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:700}
+/* ===== v10 UI ===== */
+.vpage #homeBtn{display:inline-block}
+#logo,header.hd .t1{cursor:pointer}
+.welcome{background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 22%,var(--card)) 0%,color-mix(in srgb,var(--acc) 10%,var(--card)) 45%,var(--card) 100%);border-color:color-mix(in srgb,var(--acc) 40%,var(--bd));position:relative;overflow:hidden}
+.welcome::after{content:"🎾";position:absolute;inset-inline-end:-8px;top:-14px;font-size:84px;opacity:.08;transform:rotate(-18deg);pointer-events:none}
+.wtop{display:flex;align-items:center;gap:10px}.wlogo{width:46px;height:46px;border-radius:12px;flex:none;box-shadow:0 0 14px color-mix(in srgb,var(--acc) 45%,transparent)}
+.wclub{display:flex;flex-direction:column;min-width:0;flex:1}.wclub b{font-size:16px;line-height:1.2}.wclub .mut{font-size:12px;overflow-wrap:anywhere}.wacts{display:flex;gap:4px}
+.whi{font-size:clamp(20px,6vw,26px);font-weight:800;margin:12px 0 2px;line-height:1.2}.wsub{color:var(--mut);font-size:15px}
+.wquote{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;width:100%;text-align:start;margin:12px 0 8px;padding:12px 14px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--acc) 55%,var(--bd));background:color-mix(in srgb,var(--acc) 8%,var(--card));color:var(--tx);font:inherit;font-size:15px;font-style:italic;line-height:1.45;cursor:pointer;animation:fade .4s ease-out both}
+.wquote small{font-style:normal;opacity:.6;flex:none}
+.wmeta{display:flex;flex-wrap:wrap;gap:6px}.wmeta .tag{margin:0;font-size:12px;padding:3px 8px}
+/* side-by-side scoring */
+.lsgrid,.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:ltr}
+.lsgrid .lsrow{flex-direction:column;justify-content:space-between;align-items:center;text-align:center;margin:8px 0;padding:12px 6px;min-height:170px}
+.lsgrid .lst,.rgrid .rn{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:clamp(13px,3.8vw,16px)}
+.lsgrid .lst .amp,.rgrid .rn .amp{display:none}
+.lsgrid .lss{flex-wrap:wrap;justify-content:center;font-size:clamp(18px,6vw,26px)}.lsgrid .lss .p{min-width:52px}
+.rgrid .rteam{min-height:230px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.rgrid .rsc{flex-direction:column;justify-content:center;gap:6px;width:100%}
+.rgrid .rg{font-size:clamp(30px,10vw,46px)}.rgrid .rp{min-width:0;width:100%;font-size:clamp(34px,12vw,54px)}.rgrid .rsets i{font-size:18px;margin:0 4px}
+/* text fits on phones instead of "…" */
+.btn{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2;overflow-wrap:break-word}
+.seg button{white-space:normal;line-height:1.2}
+.qgrid button small{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+nav#nav button>span:last-child{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;font-size:clamp(10px,2.9vw,12px);overflow-wrap:anywhere;text-align:center}
+header.hd .t1{white-space:normal;overflow:visible;text-overflow:clip}header.hd .t2{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}header.hd .btn{white-space:nowrap;flex:none}
+.cpnav button{font-size:clamp(11px,3.4vw,13px);line-height:1.15}
+@media (max-width:420px){.btn{padding:8px 10px;font-size:14px}.btn.sm{padding:6px 8px;font-size:13px}.row.big .btn{font-size:15px}.seg button{font-size:14px;padding:8px 6px}}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -2315,8 +2343,8 @@ function drawRef(){ var ov = $('ovl'); if (!ov) return; if (!REF){ ov.className 
   h += toolsBar(L);
     if (!L.chosen){ h += '<div class="big">' + 'Who serves first?' + '</div>' + [0, 1].map(function(x){ return '<button class="rteam pick" onclick="REF.srv=' + x + ';REF.chosen=1;drawRef()"><div class="rn">🎾 ' + teamH(L.t[x]) + '</div></button>'; }).join(''); }
   else {
-    h += [0, 1].map(function(x){ return '<button class="rteam' + (L.srv === x ? ' srv' : '') + '" onclick="refPoint(' + x + ')"><div class="rn">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div>' +
-      '<div class="rsc"><span class="rsets">' + L.sets.map(function(s){ return '<i>' + (x ? s.b : s.a) + '</i>'; }).join('') + '</span><span class="rg">' + L.g[x] + '</span><span class="rp">' + ptLabel(L, x) + '</span></div></button>'; }).join('');
+    h += '<div class="rgrid">' + [0, 1].map(function(x){ return '<button class="rteam' + (L.srv === x ? ' srv' : '') + '" onclick="refPoint(' + x + ')"><div class="rn">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div>' +
+      '<div class="rsc"><span class="rsets">' + L.sets.map(function(s){ return '<i>' + (x ? s.b : s.a) + '</i>'; }).join('') + '</span><span class="rg">' + L.g[x] + '</span><span class="rp">' + ptLabel(L, x) + '</span></div></button>'; }).join('') + '</div>';
     h += (L.msg ? '<div class="scmsg ctr">' + esc(L.msg) + '</div>' : '') + brkHTML(L) + '<div class="mut ctr">' + (L.done ? '<b>Match finished</b>' : esc(scStatus(L))) + '</div>' +
       '<div class="mut ctr">' + 'Points won' + ' ' + L.pw[0] + '-' + L.pw[1] + ' · ' + 'Break points' + ' ' + L.bpc[0] + '/' + L.bpo[0] + ' – ' + L.bpc[1] + '/' + L.bpo[1] + '</div>' +
               '<div class="row big">' + btn('↶ Undo', 'refUndo()') + '</div>';
@@ -2470,7 +2498,7 @@ function voiceRun(text, ok){ var plan = voiceApply(text); if (!plan.length){ say
   saveS(); render(); toast(plan.length + ' ' + 'results saved'); return plan.length; }
 
 /* ================= viewer pages router ================= */
-function viewerView(){ return viewerView0() + (onlineMode() ? '<div class="ctr"><button class="btn sm ghost" onclick="location.hash=\'\';location.reload()">🔐 ' + 'Sign in' + '</button></div>' : ''); }
+function viewerView(){ return viewerView0() + (onlineMode() ? (SB && SB.signedIn() ? '<div class="ctr">' + signedBtn('sm ghost') + '</div>' : '<div class="ctr"><button class="btn sm ghost" onclick="location.hash=\'\';location.reload()">🔐 ' + 'Sign in' + '</button></div>') : ''); }
   function viewerView0(){ var V = LIVEVIEW; if (V.mode === 'join') return vJoin(V); if (!V.d) return skelCard();
   if (V.mode === 'club') return vClubPage(V); if (V.mode === 'pp') return vPP(V); if (V.mode === 'me') return vMe(V); if (V.mode === 'score') return vScore(V); if (V.mode === 'disp') return vDisplay(V.d); return vLiveView(V.d) + predHtml(V.d) + vVote(V.d); }
 function startViewer(){
@@ -3496,7 +3524,7 @@ var AR = {
 };
 (function(){ var O = {"Setup": "التجهيز", "Matches": "الماتشات", "Log": "السجل", "Board": "الترتيب", "Finals": "النهائي", "History": "الأرشيف", "League": "الدوري", "Insights": "الإحصائيات", "Tools": "الأدوات", "Help": "مساعدة", "Formats": "الأنظمة", "Paste list": "الصق القايمة", "Clean list": "نضّف القايمة", "Clear": "امسح", "Save a player": "احفظ لاعب", "Generate schedule": "اعمل الجدول", "Reshuffle": "اخلط تاني", "Players": "اللاعيبة", "players": "لاعيبة", "Player": "لاعب", "Courts": "الملاعب", "Format": "النظام", "Match ends": "الماتش بيخلص", "By time": "بالوقت", "By score": "بالنتيجة", "Session (min)": "مدة الجلسة (دقيقة)", "Match length": "مدة الماتش", "Changeover": "وقت التبديل", "Rounds": "الجولات", "Round": "جولة", "More settings": "إعدادات تانية", "Session name": "اسم الجلسة", "Venue": "المكان", "Start time": "ميعاد البداية", "Max players (waitlist)": "أقصى عدد (والباقي انتظار)", "No limit": "مفيش حد", "Balance matches by level": "وازن الماتشات بالمستوى", "Points": "النقط", "Win": "فوز", "Draw": "تعادل", "Loss": "خسارة", "Win by tie-break": "فوز بالتاي بريك", "Loss by tie-break": "خسارة بالتاي بريك", "Per game won": "لكل جيم", "Per set won": "لكل سِت", "Tournaments & backup": "البطولات والنسخة الاحتياطية", "New tournament": "بطولة جديدة", "Delete": "امسح", "Export": "صدّر", "Import": "استورد", "New session": "جلسة جديدة", "Attendance": "الحضور", "absent": "غايب", "Update schedule": "حدّث الجدول", "Waitlist": "قايمة الانتظار", "Resting": "بيرتاحوا", "Court": "ملعب", "Top won": "اللي فوق كسب", "Bottom won": "اللي تحت كسب", "Not scored": "لسه متسجلش", "Win chance": "فرصة الكسب", "lopsided": "مش متكافئ", "Live scoring": "تسجيل مباشر", "Referee": "حَكَم", "Announce": "أعلن", "Share schedule": "شارك الجدول", "Change format": "غيّر النظام", "Add a played match": "ضيف ماتش اتلعب", "Team 1": "الفريق الأول", "Team 2": "الفريق التاني", "Before the schedule": "قبل الجدول", "Add match": "ضيف الماتش", "Save changes": "احفظ التعديلات", "Cancel": "إلغاء", "Edit": "عدّل", "Save": "احفظ", "Close": "اقفل", "Copy": "انسخ", "Share": "شارك", "OK": "تمام", "Standings": "الترتيب", "Ranking": "الترتيب", "Copy ranking": "انسخ الترتيب", "No results yet.": "لسه مفيش نتايج.", "No results yet": "لسه مفيش نتايج", "Rank by": "رتّب حسب", "Session points": "نقط الجلسة", "Total games won": "مجموع الجيمات", "Win %": "نسبة الكسب", "Game difference": "فرق الجيمات", "Points per match": "النقط لكل ماتش", "Champion": "البطل", "Champions": "الأبطال", "Best Pair": "أحسن ثنائي", "Best Team": "أحسن فريق", "Best Streak": "أطول سلسلة انتصارات", "Player standings": "ترتيب اللاعيبة", "Pair statistics": "إحصائيات الثنايات", "Share results": "شارك النتايج", "Share results picture": "صورة النتايج", "Live view": "العرض المباشر", "Start": "ابدأ", "Stop": "وقّف", "Copy link": "انسخ الرابط", "Save & sync": "الحفظ والمزامنة", "Archive this session": "أرشف الجلسة دي", "Backup": "نسخة احتياطية", "Restore": "رجّع نسخة", "Period": "الفترة", "All time": "من الأول", "This month": "الشهر ده", "Last 30 days": "آخر 30 يوم", "This year": "السنة دي", "All-time ranking": "الترتيب العام", "Player profile": "صفحة اللاعب", "Choose a player": "اختار لاعب", "Record": "السجل", "Form": "الفورمة", "Best partner": "أحسن شريك", "Toughest opponent": "أصعب منافس", "Head-to-head": "المواجهات", "Hall of fame": "لوحة الشرف", "Titles": "البطولات", "Past sessions": "الجلسات اللي فاتت", "No archived sessions yet.": "لسه مفيش جلسات متأرشفة.", "Season league": "دوري الموسم", "Create a season": "اعمل موسم", "End": "النهاية", "Create season": "اعمل الموسم", "Delete season": "امسح الموسم", "Session story": "حكاية الجلسة", "Closest match": "أقرب ماتش", "Biggest win": "أكبر فوز", "Upset of the night": "مفاجأة الليلة", "Levels": "المستويات", "Now": "دلوقتي", "Unranked": "لسه ملوش مستوى", "Left": "شمال", "Right": "يمين", "Flexible": "أي جهة", "Round timer": "تايمر الجولة", "Pause": "وقّف", "Reset": "من الأول", "Court fee split": "تقسيم الإيجار", "Total cost (EGP)": "الإيجار كله (جنيه)", "Fee for absent players": "المطلوب من الغايب", "Per player": "على كل لاعب", "EGP": "جنيه", "paid": "دفع", "Copy summary": "انسخ الملخص", "Theme": "الشكل", "Light": "فاتح", "Dark": "غامق", "Auto": "تلقائي", "Who serves first?": "مين هيرسل الأول؟", "Match finished": "الماتش خلص", "Undo": "رجوع", "Save result": "احفظ النتيجة", "Latest results": "آخر النتايج", "Updated": "اتحدّث", "Copied": "اتنسخ", "Saved": "اتحفظ", "Archived": "اتأرشفت", "Imported": "اتستورد", "Synced": "اتزامن", "Schedule ready": "الجدول جاهز", "Schedule updated": "الجدول اتحدّث", "Signed in": "دخلت", "Add at least 4 players": "ضيف 4 لاعيبة على الأقل", "Choose 4 players": "اختار 4 لاعيبة", "A player cannot appear twice": "مينفعش اللاعب يتكرر", "Nothing to archive yet": "لسه مفيش حاجة تتأرشف", "Delete this tournament?": "تمسح البطولة دي؟", "Delete this archived session?": "تمسح الجلسة المتأرشفة دي؟", "Tournament name": "اسم البطولة", "Email": "الإيميل", "Password": "الباسورد", "Sign in": "ادخل", "Create account": "اعمل حساب", "Sign out": "اخرج", "Payments": "الفلوس", "Outstanding": "الباقي", "Reminder": "فكّره", "All paid": "دفع كله", "Add tonight to payments": "ضيف الليلة دي للفلوس", "Remove player": "شيل اللاعب", "Remove everyone fully paid": "شيل كل اللي دفعوا خالص", "Story cards (Instagram)": "صور ستوري (إنستجرام)", "Photo": "صورة", "Card": "كارت", "Delete photo": "امسح الصورة", "Photo deleted": "الصورة اتمسحت", "removed": "اتشالوا", "Removed": "اتشال", "End the night": "خلّص الليلة", "One-tap recap": "ملخص بضغطة", "Recap of the last archived night": "ملخص آخر ليلة اتأرشفت", "Archive updated from your other device": "الأرشيف اتحدّث من جهازك التاني", "Choose the Pro features": "اختار مميزات الـ Pro", "Save Pro features": "احفظ مميزات الـ Pro", "Payment matching from messages": "مطابقة الدفع من الرسايل", "Own name, logo & colour": "اسم ولوجو ولون خاصين", "Excel export": "تصدير إكسل", "Ticked features are locked for every club on Free. Set a club to ⭐ Pro (in the list below) after it pays you to unlock them. You always see everything.": "المميزات المعلّم عليها مقفولة لأي نادي على المجاني. حوّل النادي لـ ⭐ Pro (من القايمة تحت) بعد ما يدفعلك عشان تتفتح. انت دايماً بتشوف كل حاجة.", "Welcome": "أهلاً", "Continue tournament": "كمّل البطولة", "View mode": "وضع المشاهدة", "Go straight to": "روح على طول لـ"}; for (var k in O) AR[k] = O[k]; })();
 (function(){ var O = {"Places (total)": "الأماكن (الإجمالي)", "Left places": "أماكن الشمال", "Right places": "أماكن اليمين", "In": "جوه", "Confirmed": "أكّد", "Confirmation on the day": "التأكيد يوم الماتش", "Ask players to confirm": "اطلب من اللاعيبة يأكدوا", "Confirm before": "أكّد قبل", "Send confirmation link": "ابعت رابط التأكيد", "Reset confirmations": "امسح التأكيدات", "At the deadline, players in the list who did not confirm are dropped and the first waitlisted players who confirmed take their places.": "عند الميعاد، اللي في القايمة ومأكدش بيتشال، وأول اللي في الانتظار وأكّدوا بياخدوا مكانهم.", "Dropped (not confirmed)": "اتشالوا (مأكدوش)", "dropped – not confirmed": "اتشالوا – مأكدوش", "Live": "مباشر", "Confirmation closed": "التأكيد اتقفل", "or you lose your place": "وإلا مكانك هيروح", "You are in": "انت جوه", "You are on the waitlist": "انت في قايمة الانتظار", "Confirm I'm coming": "أكّد إني جاي", "sending…": "بيتبعت…", "Confirmed ✅": "اتأكد ✅", "Round closed": "الجولة اتقفلت", "Round finished": "الجولة خلصت", "finished": "خلصت", "Reopen": "افتح تاني", "Finish tournament": "خلّص البطولة", "Tournament finished": "البطولة خلصت", "Tournament finished – archived with all results": "البطولة خلصت – اتأرشفت بكل النتايج", "Finish this tournament? It is archived with all results and rankings, and score entry closes on every device.": "تخلّص البطولة؟ هتتأرشف بكل النتايج والترتيب، وتسجيل النتايج هيتقفل على كل الأجهزة.", "Archived with all results. The ranking, levels and league are updated. Share the night recap now?": "اتأرشفت بكل النتايج. الترتيب والمستويات والدوري اتحدّثوا. تشارك ملخص الليلة دلوقتي؟", "Reopened": "اتفتحت تاني", "Score entries differ": "النتايج المتسجلة مختلفة", "Choose the right one": "اختار الصح", "match(es): the score entries differ – choose the right one": "ماتش: النتايج المتسجلة مختلفة – اختار الصح", "Score entries": "النتايج المتسجلة", "Use this": "استخدم دي", "Clear entries": "امسح المتسجل", "match(es) in this round have no score. Finish the round anyway?": "ماتش في الجولة دي من غير نتيجة. تخلّص الجولة برضه؟", "This round is closed – only the organizer can edit": "الجولة اتقفلت – المنظم بس اللي يعدّل", "Share the picture": "شارك الصورة", "Then send the text": "وبعدين ابعت الكلام"}; for (var k in O) AR[k] = O[k]; })();
-(function(){ var O = {"Americano Teams":"أمريكانو فرق","Am. Teams":"أمريكانو فرق","Teams set":"مجموعة الفرق","Out this set":"قاعد المجموعة دي","Time allows":"الوقت بيسمح بـ","rounds – the last teams set may be cut short":"جولة – آخر مجموعة فرق ممكن متكملش","Show more":"اعرض أكتر","Preparing…":"بيتجهز…","due":"عليه","renew soon":"جدّد قريب","Same side":"نفس الجهة"}; for (var k in O) AR[k] = O[k]; })();
+(function(){ var O = {"Open my app":"افتح التطبيق","Americano Teams":"أمريكانو فرق","Am. Teams":"أمريكانو فرق","Teams set":"مجموعة الفرق","Out this set":"قاعد المجموعة دي","Time allows":"الوقت بيسمح بـ","rounds – the last teams set may be cut short":"جولة – آخر مجموعة فرق ممكن متكملش","Show more":"اعرض أكتر","Preparing…":"بيتجهز…","due":"عليه","renew soon":"جدّد قريب","Same side":"نفس الجهة"}; for (var k in O) AR[k] = O[k]; })();
 var AR_KEYS = null, AR_RE = null;
 function arInit(){ if (AR_RE) return; AR_KEYS = Object.keys(AR).sort(function(a, b){ return b.length - a.length; });
   AR_RE = new RegExp(AR_KEYS.map(function(k){ var e = k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); return (/^\w/.test(k) ? '\\b' : '') + e + (/\w$/.test(k) ? '\\b' : ''); }).join('|'), 'g'); }
@@ -3899,7 +3927,7 @@ function drawScorer(){
   h += toolsBar(L);
     if (!L.chosen){ h += '<p>Who serves first?</p>' + [0, 1].map(function(x){ return btn(L.t[x].join(' & '), 'LSC.srv=' + x + ';LSC.chosen=1;drawScorer()', 'pri wide'); }).join(''); }
   else {
-    h += [0, 1].map(function(x){ return '<div class="lsrow' + (L.srv === x ? ' srv' : '') + '" onclick="scPoint(LSC,' + x + ');buzz();drawScorer()"><div class="lst">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div><div class="lss">' + L.sets.map(function(s){ return '<span>' + (x ? s.b : s.a) + '</span>'; }).join('') + '<span class="g">' + L.g[x] + '</span><span class="p">' + ptLabel(L, x) + '</span></div></div>'; }).join('');
+    h += '<div class="lsgrid">' + [0, 1].map(function(x){ return '<div class="lsrow' + (L.srv === x ? ' srv' : '') + '" onclick="scPoint(LSC,' + x + ');buzz();drawScorer()"><div class="lst">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div><div class="lss">' + L.sets.map(function(s){ return '<span>' + (x ? s.b : s.a) + '</span>'; }).join('') + '<span class="g">' + L.g[x] + '</span><span class="p">' + ptLabel(L, x) + '</span></div></div>'; }).join('') + '</div>';
     h += (L.msg ? '<div class="scmsg">' + esc(L.msg) + '</div>' : '') + brkHTML(L) + '<div class="mut">' + esc(scStatus(L)) + '</div>';
     h += '<div class="mut">Points won ' + L.pw[0] + '-' + L.pw[1] + ' · Break points ' + L.bpc[0] + '/' + L.bpo[0] + ' – ' + L.bpc[1] + '/' + L.bpo[1] + '</div>';
           h += '<div class="row">' + btn('↶ Undo', 'scUndo(LSC);drawScorer()') + btn('💾 Save result', 'saveScorer()', 'pri') + '</div>';
@@ -4175,8 +4203,7 @@ function vStart(){
   var r = role(), h = '<div class="start">';
     if (onlineMode() && (r === 'locked' || (clubOn() && (CLUB.status !== 'active' || CLUB.cst === 'pending')))) return h + vOnline() + '</div>';
     if (!onlineMode() && hasAccounts() && !ME) return h + vLogin() + clubStartHtml() + '</div>';
-    h += clubStartHtml();
-  h += '<div class="card hero"><div class="big">' + (ME ? ROLE_INFO[r][0] + ' ' + '<span class="nt">' + esc(ME.name) + '</span>' : '👋 ' + 'Welcome') + '</div>' + (hasAccounts() ? '<div class="mut">' + ROLE_INFO[r][1] + '</div>' : '') + '</div>';
+    h += welcomeCard(r);
   var hasCur = S.raw.trim() || S.M.length;
   if (r !== 'viewer'){
     if (hasCur) h += '<button class="startbtn pri" onclick="A.startGo(\'cont\')"><span class="ic">▶️</span><span><b>' + (r === 'guest' || r === 'scorer' ? 'Enter scores' : 'Continue tournament') + '</b><small class="nt">' + esc(S.title || 'Padel session') + ' · ' + FMTS[S.fmt] + ' · ' + progressOf(S) + ' ' + 'matches scored' + '</small></span></button>';
@@ -4823,7 +4850,7 @@ function vClubPage(V){
   var d = V.d || {}, evs = (d.ev || []).filter(function(e){ return evTime(e) > Date.now() - 6 * 36e5 || e.date === dayStr(0); }), rk = d.rank || [];
   if (d.ph) PHT_PUB = d.ph;
   var h = '<div class="card hero cphero"><img class="hlogo" decoding="async" src="' + esc(safeImg(LOGO) || DEFAULT_LOGO) + '" alt=""><div class="big nt">' + esc(d.t || 'X3 Padel Club') + '</div><div class="mut">' + rk.length + ' ' + 'players' + ' · ' + evs.length + ' ' + 'upcoming events' + '</div>' +
-    '<div class="row big">' + btn('🎾 Join the next session', 'CP.sec=\'events\';render()', 'pri') + '</div><div class="row cpacts">' + btn(lsGet('pm_follow', 0) ? '🔔 Alerts on' : '🔔 Notify me', 'A.cpFollow()', 'sm ghost') + btn('🤝 Invite a friend', 'A.cpInvite()', 'sm ghost') + btn('🔐 Sign in', 'A.cpGo(\'c\',' + jsq(clubCode()) + ')', 'sm ghost') + '</div></div>';
+    '<div class="row big">' + btn('🎾 Join the next session', 'CP.sec=\'events\';render()', 'pri') + '</div><div class="row cpacts">' + btn(lsGet('pm_follow', 0) ? '🔔 Alerts on' : '🔔 Notify me', 'A.cpFollow()', 'sm ghost') + btn('🤝 Invite a friend', 'A.cpInvite()', 'sm ghost') + (signedBtn() || btn('🔐 Sign in', 'A.cpGo(\'c\',' + jsq(clubCode()) + ')', 'sm ghost')) + '</div></div>';
   var secs = [['home', '🏠', 'Home'], ['events', '🎟', 'Events'], ['rank', '🏆', 'Ranking'], ['ladder', '🪜', 'Ladder'], ['find', '🔎', 'Find a game'], ['book', '📅', 'Book'], ['rate', '⭐', 'Rate'], ['league', '🌐', 'League'], ['new', '🌱', 'New to padel']];
   h += '<div class="seg cpnav">' + secs.map(function(s){ return '<button class="' + (CP.sec === s[0] ? 'on' : '') + '" onclick="CP.sec=\'' + s[0] + '\';render()">' + s[1] + ' ' + s[2] + '</button>'; }).join('') + '</div>';
   var sec = CP.sec;
@@ -6200,6 +6227,60 @@ ROLE_DENY.creator.reopenT = 0;
 ['roundDone', 'roundOpen', 'finishT', 'reopenT', 'scPick', 'scClear', 'suConfSend', 'suConfReset'].forEach(function(k){ SCORE_ALLOW[k] = 0; });
 wrapActs(A); gateActs(A);
 setInterval(function(){ if (document.hidden) return; if (S.suOn && canManage()) suPull(true).then(suDeadline); else suDeadline(); }, 8000);
+
+/* ===== v10.js : logo = home, welcome card with motivation, signed-in club page, side-by-side live scoring ===== */
+function goHome(){
+  try { if (LIVEVIEW || /^#/.test(location.hash || '') && location.hash.length > 1){ location.href = siteBase(); return; } } catch(e){}
+  if (typeof KIOSK !== 'undefined' && KIOSK.on){ A.kioskExit(); return; }
+  A.startMenu();
+}
+(function(){ try { var lg = document.getElementById('logo'), t = document.querySelector('header.hd .t1');
+  [lg, t].forEach(function(el){ if (!el) return; el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0'); el.title = 'Home';
+    el.addEventListener('click', goHome); el.addEventListener('keydown', function(e){ if (e.key === 'Enter') goHome(); }); }); } catch(e){} })();
+/* ---------- welcome card ---------- */
+var WQUOTES = [
+  ['Every great rally starts with one more ball over the net.', 'كل رالي حلو بيبدأ بكورة كمان فوق الشبكة.'],
+  ['Win the point you are playing – the scoreboard takes care of itself.', 'اكسب النقطة اللي بتلعبها، والنتيجة هتظبط نفسها.'],
+  ['The walls are your friends. Use them.', 'الحيطان صحابك.. استخدمها.'],
+  ['Good partners talk, great partners laugh.', 'الشريك الكويس بيتكلم، والشريك الجامد بيضحك.'],
+  ['Patience at the net beats power from the back.', 'الصبر عند الشبكة بيغلب القوة من ورا.'],
+  ['Lobs win games, smiles win friends.', 'اللوب بيكسب جيمات، والضحكة بتكسب أصحاب.'],
+  ['Your best shot today is showing up.', 'أحسن ضربة النهارده إنك جيت.'],
+  ['Move your feet, the ball will follow.', 'حرّك رجلك والكورة هتيجي معاك.'],
+  ['One more session, one step closer to your next level.', 'جلسة كمان = خطوة أقرب للمستوى الجاي.'],
+  ['Lose the point, keep the energy.', 'لو خسرت النقطة، متخسرش الحماس.'],
+  ['The bandeja is patience you can see.', 'البانديخا دي صبر بتشوفه بعينك.'],
+  ['Champions are just players who kept coming back.', 'الأبطال مجرد لاعيبة فضلوا يرجعوا تاني.'],
+  ['Two players, one team, zero excuses.', 'لاعبين، فريق واحد، ومفيش أعذار.'],
+  ['Tonight is a good night for a comeback.', 'الليلة دي حلوة لرجوع قوي.']
+];
+var WQ = Math.floor(Math.random() * WQUOTES.length);
+function welcomeCard(r){
+  var online = typeof onlineMode === 'function' && onlineMode(), inClub = typeof clubOn === 'function' && clubOn();
+  var pre = (!inClub && cfgDB() && !(SB && SB.signedIn())) ? clubStartHtml() : '';
+  var em = SB && SB.signedIn() ? (SB.email() || '') : '';
+  var name = (inClub && CLUB.nm) || (ME && ME.name) || lsGet('pm_me_name', '') || (em ? em.split('@')[0] : '');
+  var hr = new Date().getHours(), greet = hr < 12 ? L10('Good morning', 'صباح الخير') : hr < 17 ? L10('Good afternoon', 'يومك حلو') : L10('Good evening', 'مساء الخير');
+  var club = inClub ? CLUB.name : ((CLUB && CLUB.name) || 'X3 Padel Club'), logo = safeImg(inClub && CLUB.logo) || safeImg(LOGO) || DEFAULT_LOGO, q = WQUOTES[WQ % WQUOTES.length];
+  var roleTxt = (inClub || hasAccounts() || ME) && ROLE_INFO[r] ? '<span class="tag lv">' + ROLE_INFO[r][0] + ' ' + ROLE_INFO[r][1] + '</span>' : '';
+  return pre + '<div class="card welcome">' +
+    '<div class="wtop"><img class="wlogo" decoding="async" src="' + esc(logo) + '" alt=""><div class="wclub"><b class="nt">' + esc(club) + '</b>' +
+      (em ? '<span class="mut nt">' + esc(em) + '</span>' : '') + '</div>' + (inClub ? '<div class="wacts">' + btn('🔄', 'A.clubRefresh()', 'sm ghost') + (r !== 'owner' ? btn('↩', 'A.clubOut()', 'sm ghost') : '') + '</div>' : '') + '</div>' +
+    '<div class="whi">👋 ' + esc(greet) + (name ? ', <span class="nt">' + esc(name) + '</span>' : '') + '!</div>' +
+    '<div class="wsub">' + L10('Welcome to ', 'أهلاً بيك في ') + '<span class="nt">' + esc(club) + '</span> – ' + L10('ready for the next session?', 'جاهز للجلسة الجاية؟') + '</div>' +
+    '<button class="wquote" type="button" onclick="A.wq()" aria-live="polite"><span class="notr">“' + esc(UI.lang === 'ar' ? q[1] : q[0]) + '”</span><small>🔄</small></button>' +
+    '<div class="wmeta">' + roleTxt + (typeof ADMIN !== 'undefined' && ADMIN ? '<span class="tag lv">🌐 ' + 'Platform owner' + '</span>' : '') +
+      (inClub && CLUB.status !== 'active' ? '<span class="tag warn">⏳ ' + 'Waiting for the owner to approve you' + '</span>' : '') + '</div>' +
+    (inClub && typeof clubSwitchOpts === 'function' ? clubSwitchOpts() : '') + '</div>';
+}
+/* ---------- club page: know when the visitor is already signed in ---------- */
+function signedBtn(cls){ if (SB && SB.signedIn()) return btn('🏠 ' + 'Open my app', 'goHome()', cls || 'sm pri'); return ''; }
+Object.assign(A, {
+  wq:function(){ WQ = (WQ + 1) % WQUOTES.length; if (STARTUP) showStart(); else render(); },
+  startMenu:function(){ if (LIVEVIEW){ location.href = siteBase(); return; } kioskOff(); showStart(); }
+});
+['wq', 'startMenu'].forEach(function(k){ LOCK_ALLOW[k] = 1; SCORE_ALLOW[k] = 1; VIEW_ALLOW[k] = 1; });
+wrapActs(A); gateActs(A);
 
 /* ===== boot.js ===== */
 function boot(){ if (window.X3_FRAMED) return;
