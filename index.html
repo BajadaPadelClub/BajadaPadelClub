@@ -236,6 +236,7 @@ nav#nav button>span:last-child{white-space:normal;overflow:visible;text-overflow
 header.hd .t1{white-space:normal;overflow:visible;text-overflow:clip}header.hd .t2{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25}header.hd .btn{white-space:nowrap;flex:none}
 .cpnav button{font-size:clamp(11px,3.4vw,13px);line-height:1.15}
 @media (max-width:420px){.btn{padding:8px 10px;font-size:14px}.btn.sm{padding:6px 8px;font-size:13px}.row.big .btn{font-size:15px}.seg button{font-size:14px;padding:8px 6px}}
+.sidelab{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}.scopebar .seg{margin-bottom:8px}.scopebar select{margin-top:6px}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -1493,7 +1494,7 @@ function vSetup(){
     '<div class="row">' + btn('📆 Add to calendar', 'A.ics()', 'sm') + btn('⭐ Save as template', 'A.tplSave()', 'sm') + btn('🔔 Alerts', 'A.notifyAsk()', 'sm ghost') + '</div>');
   /* more settings */
   var pt = S.points;
-  h += '<details class="card"><summary><b>⚙️ More settings</b></summary><div class="grid2">' + fld('Session name', inp('title', S.title, 'text')) + fld('Venue', inp('venue', S.venue, 'text', 'list="venlist"') + venueList()) +
+  h += '<details class="card"><summary><b>⚙️ More settings</b></summary><div class="grid2">' + fld('Session name', inp('title', S.title, 'text')) + fld('Venue', venueSel('S', S.venue)) +
     fld('Minutes already played', sel('used', S.used || 0, rng(0, 180, 5), 1)) +
     fld('Max players (waitlist)', sel('cap', S.cap || 0, [[0, 'No limit']].concat(rng(4, 32)), 1)) + fld('Balance matches by level', seg('bal', S.bal, [[0, 'Off'], [1, 'On']])) + '</div>' +
     '<h4>🔢 Points</h4><div class="grid3">' + fld('Win', inp('points.pw', pt.pw)) + fld('Win by tie-break', inp('points.pwt', pt.pwt)) + fld('Draw', inp('points.pd', pt.pd)) +
@@ -2341,13 +2342,14 @@ function refUndo(){ if (!REF) return; scUndo(REF); refSave(); drawRef(); }
 function drawRef(){ var ov = $('ovl'); if (!ov) return; if (!REF){ ov.className = ''; ov.innerHTML = ''; return; } var L = REF;
   var h = '<div class="ref"><div class="row" style="justify-content:space-between"><b>🧑‍⚖️ ' + 'Referee mode' + '</b>' + btn('🔒 ' + 'Hand back', 'A.refClose()', 'sm') + '</div>';
   h += toolsBar(L);
-    if (!L.chosen){ h += '<div class="big">' + 'Who serves first?' + '</div>' + [0, 1].map(function(x){ return '<button class="rteam pick" onclick="REF.srv=' + x + ';REF.chosen=1;drawRef()"><div class="rn">🎾 ' + teamH(L.t[x]) + '</div></button>'; }).join(''); }
+    if (!L.sideSet){ h += sidePickH('REF', 'drawRef', L); }
+    else if (!L.chosen){ h += '<div class="big">' + 'Who serves first?' + '</div>' + [0, 1].map(function(x){ return '<button class="rteam pick" onclick="REF.srv=' + x + ';REF.chosen=1;drawRef()"><div class="rn">🎾 ' + teamH(L.t[x]) + '</div></button>'; }).join(''); }
   else {
-    h += '<div class="rgrid">' + [0, 1].map(function(x){ return '<button class="rteam' + (L.srv === x ? ' srv' : '') + '" onclick="refPoint(' + x + ')"><div class="rn">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div>' +
+    h += '<div class="rgrid">' + scOrder(L).map(function(x, ix){ return '<button class="rteam' + (L.srv === x ? ' srv' : '') + '" onclick="refPoint(' + x + ')"><div class="sidelab">' + (ix ? 'Right side ➡' : '⬅ Left side') + '</div><div class="rn">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div>' +
       '<div class="rsc"><span class="rsets">' + L.sets.map(function(s){ return '<i>' + (x ? s.b : s.a) + '</i>'; }).join('') + '</span><span class="rg">' + L.g[x] + '</span><span class="rp">' + ptLabel(L, x) + '</span></div></button>'; }).join('') + '</div>';
     h += (L.msg ? '<div class="scmsg ctr">' + esc(L.msg) + '</div>' : '') + brkHTML(L) + '<div class="mut ctr">' + (L.done ? '<b>Match finished</b>' : esc(scStatus(L))) + '</div>' +
       '<div class="mut ctr">' + 'Points won' + ' ' + L.pw[0] + '-' + L.pw[1] + ' · ' + 'Break points' + ' ' + L.bpc[0] + '/' + L.bpo[0] + ' – ' + L.bpc[1] + '/' + L.bpo[1] + '</div>' +
-              '<div class="row big">' + btn('↶ Undo', 'refUndo()') + '</div>';
+              '<div class="row big">' + btn('↶ Undo', 'refUndo()') + btn('⇄ Swap sides', 'scSwap(REF);refSave();drawRef()', 'ghost') + '</div>';
     }
     h += nextPanel(L.key);
     ov.innerHTML = h + '</div>'; ov.className = 'show full'; trEl(ov); }
@@ -3524,6 +3526,7 @@ var AR = {
 };
 (function(){ var O = {"Setup": "التجهيز", "Matches": "الماتشات", "Log": "السجل", "Board": "الترتيب", "Finals": "النهائي", "History": "الأرشيف", "League": "الدوري", "Insights": "الإحصائيات", "Tools": "الأدوات", "Help": "مساعدة", "Formats": "الأنظمة", "Paste list": "الصق القايمة", "Clean list": "نضّف القايمة", "Clear": "امسح", "Save a player": "احفظ لاعب", "Generate schedule": "اعمل الجدول", "Reshuffle": "اخلط تاني", "Players": "اللاعيبة", "players": "لاعيبة", "Player": "لاعب", "Courts": "الملاعب", "Format": "النظام", "Match ends": "الماتش بيخلص", "By time": "بالوقت", "By score": "بالنتيجة", "Session (min)": "مدة الجلسة (دقيقة)", "Match length": "مدة الماتش", "Changeover": "وقت التبديل", "Rounds": "الجولات", "Round": "جولة", "More settings": "إعدادات تانية", "Session name": "اسم الجلسة", "Venue": "المكان", "Start time": "ميعاد البداية", "Max players (waitlist)": "أقصى عدد (والباقي انتظار)", "No limit": "مفيش حد", "Balance matches by level": "وازن الماتشات بالمستوى", "Points": "النقط", "Win": "فوز", "Draw": "تعادل", "Loss": "خسارة", "Win by tie-break": "فوز بالتاي بريك", "Loss by tie-break": "خسارة بالتاي بريك", "Per game won": "لكل جيم", "Per set won": "لكل سِت", "Tournaments & backup": "البطولات والنسخة الاحتياطية", "New tournament": "بطولة جديدة", "Delete": "امسح", "Export": "صدّر", "Import": "استورد", "New session": "جلسة جديدة", "Attendance": "الحضور", "absent": "غايب", "Update schedule": "حدّث الجدول", "Waitlist": "قايمة الانتظار", "Resting": "بيرتاحوا", "Court": "ملعب", "Top won": "اللي فوق كسب", "Bottom won": "اللي تحت كسب", "Not scored": "لسه متسجلش", "Win chance": "فرصة الكسب", "lopsided": "مش متكافئ", "Live scoring": "تسجيل مباشر", "Referee": "حَكَم", "Announce": "أعلن", "Share schedule": "شارك الجدول", "Change format": "غيّر النظام", "Add a played match": "ضيف ماتش اتلعب", "Team 1": "الفريق الأول", "Team 2": "الفريق التاني", "Before the schedule": "قبل الجدول", "Add match": "ضيف الماتش", "Save changes": "احفظ التعديلات", "Cancel": "إلغاء", "Edit": "عدّل", "Save": "احفظ", "Close": "اقفل", "Copy": "انسخ", "Share": "شارك", "OK": "تمام", "Standings": "الترتيب", "Ranking": "الترتيب", "Copy ranking": "انسخ الترتيب", "No results yet.": "لسه مفيش نتايج.", "No results yet": "لسه مفيش نتايج", "Rank by": "رتّب حسب", "Session points": "نقط الجلسة", "Total games won": "مجموع الجيمات", "Win %": "نسبة الكسب", "Game difference": "فرق الجيمات", "Points per match": "النقط لكل ماتش", "Champion": "البطل", "Champions": "الأبطال", "Best Pair": "أحسن ثنائي", "Best Team": "أحسن فريق", "Best Streak": "أطول سلسلة انتصارات", "Player standings": "ترتيب اللاعيبة", "Pair statistics": "إحصائيات الثنايات", "Share results": "شارك النتايج", "Share results picture": "صورة النتايج", "Live view": "العرض المباشر", "Start": "ابدأ", "Stop": "وقّف", "Copy link": "انسخ الرابط", "Save & sync": "الحفظ والمزامنة", "Archive this session": "أرشف الجلسة دي", "Backup": "نسخة احتياطية", "Restore": "رجّع نسخة", "Period": "الفترة", "All time": "من الأول", "This month": "الشهر ده", "Last 30 days": "آخر 30 يوم", "This year": "السنة دي", "All-time ranking": "الترتيب العام", "Player profile": "صفحة اللاعب", "Choose a player": "اختار لاعب", "Record": "السجل", "Form": "الفورمة", "Best partner": "أحسن شريك", "Toughest opponent": "أصعب منافس", "Head-to-head": "المواجهات", "Hall of fame": "لوحة الشرف", "Titles": "البطولات", "Past sessions": "الجلسات اللي فاتت", "No archived sessions yet.": "لسه مفيش جلسات متأرشفة.", "Season league": "دوري الموسم", "Create a season": "اعمل موسم", "End": "النهاية", "Create season": "اعمل الموسم", "Delete season": "امسح الموسم", "Session story": "حكاية الجلسة", "Closest match": "أقرب ماتش", "Biggest win": "أكبر فوز", "Upset of the night": "مفاجأة الليلة", "Levels": "المستويات", "Now": "دلوقتي", "Unranked": "لسه ملوش مستوى", "Left": "شمال", "Right": "يمين", "Flexible": "أي جهة", "Round timer": "تايمر الجولة", "Pause": "وقّف", "Reset": "من الأول", "Court fee split": "تقسيم الإيجار", "Total cost (EGP)": "الإيجار كله (جنيه)", "Fee for absent players": "المطلوب من الغايب", "Per player": "على كل لاعب", "EGP": "جنيه", "paid": "دفع", "Copy summary": "انسخ الملخص", "Theme": "الشكل", "Light": "فاتح", "Dark": "غامق", "Auto": "تلقائي", "Who serves first?": "مين هيرسل الأول؟", "Match finished": "الماتش خلص", "Undo": "رجوع", "Save result": "احفظ النتيجة", "Latest results": "آخر النتايج", "Updated": "اتحدّث", "Copied": "اتنسخ", "Saved": "اتحفظ", "Archived": "اتأرشفت", "Imported": "اتستورد", "Synced": "اتزامن", "Schedule ready": "الجدول جاهز", "Schedule updated": "الجدول اتحدّث", "Signed in": "دخلت", "Add at least 4 players": "ضيف 4 لاعيبة على الأقل", "Choose 4 players": "اختار 4 لاعيبة", "A player cannot appear twice": "مينفعش اللاعب يتكرر", "Nothing to archive yet": "لسه مفيش حاجة تتأرشف", "Delete this tournament?": "تمسح البطولة دي؟", "Delete this archived session?": "تمسح الجلسة المتأرشفة دي؟", "Tournament name": "اسم البطولة", "Email": "الإيميل", "Password": "الباسورد", "Sign in": "ادخل", "Create account": "اعمل حساب", "Sign out": "اخرج", "Payments": "الفلوس", "Outstanding": "الباقي", "Reminder": "فكّره", "All paid": "دفع كله", "Add tonight to payments": "ضيف الليلة دي للفلوس", "Remove player": "شيل اللاعب", "Remove everyone fully paid": "شيل كل اللي دفعوا خالص", "Story cards (Instagram)": "صور ستوري (إنستجرام)", "Photo": "صورة", "Card": "كارت", "Delete photo": "امسح الصورة", "Photo deleted": "الصورة اتمسحت", "removed": "اتشالوا", "Removed": "اتشال", "End the night": "خلّص الليلة", "One-tap recap": "ملخص بضغطة", "Recap of the last archived night": "ملخص آخر ليلة اتأرشفت", "Archive updated from your other device": "الأرشيف اتحدّث من جهازك التاني", "Choose the Pro features": "اختار مميزات الـ Pro", "Save Pro features": "احفظ مميزات الـ Pro", "Payment matching from messages": "مطابقة الدفع من الرسايل", "Own name, logo & colour": "اسم ولوجو ولون خاصين", "Excel export": "تصدير إكسل", "Ticked features are locked for every club on Free. Set a club to ⭐ Pro (in the list below) after it pays you to unlock them. You always see everything.": "المميزات المعلّم عليها مقفولة لأي نادي على المجاني. حوّل النادي لـ ⭐ Pro (من القايمة تحت) بعد ما يدفعلك عشان تتفتح. انت دايماً بتشوف كل حاجة.", "Welcome": "أهلاً", "Continue tournament": "كمّل البطولة", "View mode": "وضع المشاهدة", "Go straight to": "روح على طول لـ"}; for (var k in O) AR[k] = O[k]; })();
 (function(){ var O = {"Places (total)": "الأماكن (الإجمالي)", "Left places": "أماكن الشمال", "Right places": "أماكن اليمين", "In": "جوه", "Confirmed": "أكّد", "Confirmation on the day": "التأكيد يوم الماتش", "Ask players to confirm": "اطلب من اللاعيبة يأكدوا", "Confirm before": "أكّد قبل", "Send confirmation link": "ابعت رابط التأكيد", "Reset confirmations": "امسح التأكيدات", "At the deadline, players in the list who did not confirm are dropped and the first waitlisted players who confirmed take their places.": "عند الميعاد، اللي في القايمة ومأكدش بيتشال، وأول اللي في الانتظار وأكّدوا بياخدوا مكانهم.", "Dropped (not confirmed)": "اتشالوا (مأكدوش)", "dropped – not confirmed": "اتشالوا – مأكدوش", "Live": "مباشر", "Confirmation closed": "التأكيد اتقفل", "or you lose your place": "وإلا مكانك هيروح", "You are in": "انت جوه", "You are on the waitlist": "انت في قايمة الانتظار", "Confirm I'm coming": "أكّد إني جاي", "sending…": "بيتبعت…", "Confirmed ✅": "اتأكد ✅", "Round closed": "الجولة اتقفلت", "Round finished": "الجولة خلصت", "finished": "خلصت", "Reopen": "افتح تاني", "Finish tournament": "خلّص البطولة", "Tournament finished": "البطولة خلصت", "Tournament finished – archived with all results": "البطولة خلصت – اتأرشفت بكل النتايج", "Finish this tournament? It is archived with all results and rankings, and score entry closes on every device.": "تخلّص البطولة؟ هتتأرشف بكل النتايج والترتيب، وتسجيل النتايج هيتقفل على كل الأجهزة.", "Archived with all results. The ranking, levels and league are updated. Share the night recap now?": "اتأرشفت بكل النتايج. الترتيب والمستويات والدوري اتحدّثوا. تشارك ملخص الليلة دلوقتي؟", "Reopened": "اتفتحت تاني", "Score entries differ": "النتايج المتسجلة مختلفة", "Choose the right one": "اختار الصح", "match(es): the score entries differ – choose the right one": "ماتش: النتايج المتسجلة مختلفة – اختار الصح", "Score entries": "النتايج المتسجلة", "Use this": "استخدم دي", "Clear entries": "امسح المتسجل", "match(es) in this round have no score. Finish the round anyway?": "ماتش في الجولة دي من غير نتيجة. تخلّص الجولة برضه؟", "This round is closed – only the organizer can edit": "الجولة اتقفلت – المنظم بس اللي يعدّل", "Share the picture": "شارك الصورة", "Then send the text": "وبعدين ابعت الكلام"}; for (var k in O) AR[k] = O[k]; })();
+(function(){ var O = {"Which team starts on the LEFT side of the court?": "أنهي فريق بيبدأ في الجهة الشمال من الملعب؟", "Teams change sides at every change of ends (FIP) – swap them on the screen automatically": "الفرق بتبدّل الجهة مع كل تغيير (FIP) – بدّلهم على الشاشة تلقائي", "Swap sides": "بدّل الجهات", "Left side": "الجهة الشمال", "Right side": "الجهة اليمين", "Whole club – all sessions": "النادي كله – كل الجلسات", "This tournament": "البطولة دي", "Finish or archive tournaments to build the club ranking.": "خلّص أو أرشف البطولات عشان يتعمل ترتيب النادي.", "Player of the period": "لاعب الفترة", "Most titles": "أكتر بطولات", "Best win %": "أعلى نسبة فوز", "Latest sessions": "آخر الجلسات", "Club highlights": "أبرز لحظات النادي", "Club insights appear once tournaments are archived.": "إحصائيات النادي بتظهر لما البطولات تتأرشف.", "– No venue –": "– من غير ملعب –", "New venue…": "ملعب جديد…", "New venue": "ملعب جديد"}; for (var k in O) AR[k] = O[k]; })();
 (function(){ var O = {"Open my app":"افتح التطبيق","Americano Teams":"أمريكانو فرق","Am. Teams":"أمريكانو فرق","Teams set":"مجموعة الفرق","Out this set":"قاعد المجموعة دي","Time allows":"الوقت بيسمح بـ","rounds – the last teams set may be cut short":"جولة – آخر مجموعة فرق ممكن متكملش","Show more":"اعرض أكتر","Preparing…":"بيتجهز…","due":"عليه","renew soon":"جدّد قريب","Same side":"نفس الجهة"}; for (var k in O) AR[k] = O[k]; })();
 var AR_KEYS = null, AR_RE = null;
 function arInit(){ if (AR_RE) return; AR_KEYS = Object.keys(AR).sort(function(a, b){ return b.length - a.length; });
@@ -3810,9 +3813,9 @@ function dictate(cb){
 
 /* ---------- live scorer ---------- */
 var LSC = null;
-function scInit(key, t){ var sc = S.scoring, gps = +sc.gps || 6; return { key:key, t:t, srv:0, p:[0, 0], g:[0, 0], sets:[], tb:0, tbT:7, tbs0:0, tbn:0, done:0, stk:[], pw:[0, 0], bpo:[0, 0], bpc:[0, 0], gps:gps, need:(+sc.sets === 2 ? 2 : 1), chosen:0, msg:'',
+function scInit(key, t){ var sc = S.scoring, gps = +sc.gps || 6; return { key:key, t:t, srv:0, p:[0, 0], g:[0, 0], sets:[], tb:0, tbT:7, tbs0:0, tbn:0, done:0, stk:[], pw:[0, 0], bpo:[0, 0], bpc:[0, 0], gps:gps, need:(+sc.sets === 2 ? 2 : 1), chosen:0, sideSet:0, lft:0, autoSw:1, msg:'',
   pen:{ c:[0, 0], t:[0, 0] }, med:{}, ret:0, toss:'', starN:sc.deuce === 'adv' ? 99 : sc.deuce === 'star' ? Math.max(1, +sc.starN || 2) : 0, tbAt:sc.tbAt || 'fip', dec:decTB(sc) }; }
-function scSnap(L){ return JSON.stringify({ pen:L.pen, med:L.med, ret:L.ret, toss:L.toss, srv:L.srv, p:L.p, g:L.g, sets:L.sets, tb:L.tb, tbT:L.tbT, tbs0:L.tbs0, tbn:L.tbn, done:L.done, pw:L.pw, bpo:L.bpo, bpc:L.bpc, msg:L.msg }); }
+function scSnap(L){ return JSON.stringify({ lft:L.lft, pen:L.pen, med:L.med, ret:L.ret, toss:L.toss, srv:L.srv, p:L.p, g:L.g, sets:L.sets, tb:L.tb, tbT:L.tbT, tbs0:L.tbs0, tbn:L.tbn, done:L.done, pw:L.pw, bpo:L.bpo, bpc:L.bpc, msg:L.msg }); }
 /* game won after this point? (a = winner's points after the point, b = other) */
 function gameWon(L, a, b){ if (a < 4) return false; if (a - b >= 2) return true; return a - b === 1 && (b - 2) > L.starN; }
 function deuceNo(L){ var a = L.p[0], b = L.p[1]; return a >= 3 && a === b ? a - 2 : 0; }
@@ -3831,6 +3834,7 @@ function scPoint(L, x){
 var BRK = { h:null, end:0 };
 function setBrk(L, kind, chg){
   var secs = kind === 'first' ? 0 : kind === 'odd' ? 90 : kind === 'tb' ? 20 : kind === 'set' ? 120 : 0;
+  if ((kind !== 'set' || chg) && L.autoSw !== 0) L.lft = 1 - (L.lft || 0);
   var label = kind === 'first' ? '↔ Change ends – no rest after the 1st game' : kind === 'odd' ? '↔ Change ends – 90 seconds' : kind === 'tb' ? '↔ Change ends (tie-break) – 20 seconds' : (chg ? 'Set finished · ↔ Change ends – 2 minutes' : 'Set finished – 2 minutes');
   L.msg = label; L.brk = { s:secs, end:secs ? Date.now() + secs * 1000 : 0 };
   if (kind !== 'set' || chg){ buzz([120, 80, 120]); speak(UI.lang === 'ar' ? 'غيّروا الجهة' : 'Change ends'); }
@@ -3925,12 +3929,13 @@ function drawScorer(){
   var L = LSC, ov = $('ovl'); if (!ov) return; if (!L){ ov.className = ''; ov.innerHTML = ''; return; }
   var h = '<div class="ovc"><div class="row" style="justify-content:space-between"><b>🎾 Live scoring</b>' + btn('✕', 'brkStop();LSC=null;drawScorer()', 'sm ghost') + '</div>';
   h += toolsBar(L);
-    if (!L.chosen){ h += '<p>Who serves first?</p>' + [0, 1].map(function(x){ return btn(L.t[x].join(' & '), 'LSC.srv=' + x + ';LSC.chosen=1;drawScorer()', 'pri wide'); }).join(''); }
+    if (!L.sideSet){ h += sidePickH('LSC', 'drawScorer', L); }
+    else if (!L.chosen){ h += '<p>Who serves first?</p>' + [0, 1].map(function(x){ return btn(L.t[x].join(' & '), 'LSC.srv=' + x + ';LSC.chosen=1;drawScorer()', 'pri wide'); }).join(''); }
   else {
-    h += '<div class="lsgrid">' + [0, 1].map(function(x){ return '<div class="lsrow' + (L.srv === x ? ' srv' : '') + '" onclick="scPoint(LSC,' + x + ');buzz();drawScorer()"><div class="lst">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div><div class="lss">' + L.sets.map(function(s){ return '<span>' + (x ? s.b : s.a) + '</span>'; }).join('') + '<span class="g">' + L.g[x] + '</span><span class="p">' + ptLabel(L, x) + '</span></div></div>'; }).join('') + '</div>';
+    h += '<div class="lsgrid">' + scOrder(L).map(function(x, ix){ return '<div class="lsrow' + (L.srv === x ? ' srv' : '') + '" onclick="scPoint(LSC,' + x + ');buzz();drawScorer()"><div class="sidelab">' + (ix ? 'Right side ➡' : '⬅ Left side') + '</div><div class="lst">' + (L.srv === x ? '🎾 ' : '') + teamH(L.t[x]) + '</div><div class="lss">' + L.sets.map(function(s){ return '<span>' + (x ? s.b : s.a) + '</span>'; }).join('') + '<span class="g">' + L.g[x] + '</span><span class="p">' + ptLabel(L, x) + '</span></div></div>'; }).join('') + '</div>';
     h += (L.msg ? '<div class="scmsg">' + esc(L.msg) + '</div>' : '') + brkHTML(L) + '<div class="mut">' + esc(scStatus(L)) + '</div>';
     h += '<div class="mut">Points won ' + L.pw[0] + '-' + L.pw[1] + ' · Break points ' + L.bpc[0] + '/' + L.bpo[0] + ' – ' + L.bpc[1] + '/' + L.bpo[1] + '</div>';
-          h += '<div class="row">' + btn('↶ Undo', 'scUndo(LSC);drawScorer()') + btn('💾 Save result', 'saveScorer()', 'pri') + '</div>';
+          h += '<div class="row">' + btn('↶ Undo', 'scUndo(LSC);drawScorer()') + btn('⇄ Swap sides', 'scSwap(LSC);drawScorer()', 'ghost') + btn('💾 Save result', 'saveScorer()', 'pri') + '</div>';
     }
     if (!LIVEVIEW) h += nextPanel(L.key); ov.innerHTML = h + '</div>'; ov.className = 'show'; trEl(ov);
 }
@@ -4758,7 +4763,7 @@ function regRow(e, g){ var st = { 'in':'✅', wl:'⏳', pend:'❔' }[g.st] || ''
 function evAdmin(){ if (!proOK('ev')) return proCard('🎟 ' + 'Events & registration');
   var f = '<details class="sub"' + (X.ev.length ? '' : ' open') + '><summary>➕ ' + 'New event' + '</summary><div class="grid2">' +
     fld('Title', '<input id="ev_t" type="text" dir="auto" value="' + esc(L10('Friday Americano', 'أمريكانو الجمعة')) + '">') + fld('Date', '<input id="ev_d" type="date" value="' + nextDate(5) + '">') +
-    fld('Start time', '<input id="ev_s" type="time" value="21:00">') + fld('Venue', '<input id="ev_v" type="text" dir="auto" list="venlist" value="' + esc(S.venue || '') + '">' + venueList()) +
+    fld('Start time', '<input id="ev_s" type="time" value="21:00">') + fld('Venue', '<input id="ev_v" type="hidden" value="' + esc(S.venue || '') + '">' + venueSel('ev', S.venue)) +
     fld('Places', '<input id="ev_c" type="number" inputmode="numeric" value="16">') + fld('Format', '<select id="ev_f">' + Object.keys(FMTS).map(function(k){ return '<option value="' + k + '">' + FMTS[k] + '</option>'; }).join('') + '</select>') + '</div>' +
     '<label class="cb"><input type="checkbox" id="ev_b"> 🌱 ' + 'Beginners\' night' + '</label><label class="cb"><input type="checkbox" id="ev_r"> 🔁 ' + 'Repeat every week' + '</label><label class="cb"><input type="checkbox" id="ev_k"> 🏆 ' + 'Big event: knockout bracket' + '</label>' + fld('Entry fee (EGP, optional)', '<input id="ev_fee" type="number" inputmode="numeric" value="0">') + fld('Note (price, level, what to bring)', '<input id="ev_n" type="text" dir="auto">') + '<div class="row">' + btn('Create event', 'A.evNew()', 'pri') + '</div></details>';
   var list = X.ev.slice().sort(function(a, b){ return evTime(b) - evTime(a); }).map(function(e){
@@ -6280,6 +6285,84 @@ Object.assign(A, {
   startMenu:function(){ if (LIVEVIEW){ location.href = siteBase(); return; } kioskOff(); showStart(); }
 });
 ['wq', 'startMenu'].forEach(function(k){ LOCK_ALLOW[k] = 1; SCORE_ALLOW[k] = 1; VIEW_ALLOW[k] = 1; });
+wrapActs(A); gateActs(A);
+
+/* ===== v11.js : court sides in live scoring, club-wide Board & Insights, venue dropdown ===== */
+/* ---------- court sides ---------- */
+function scOrder(L){ var l = L.lft || 0; return [l, 1 - l]; }
+function scSwap(L){ L.lft = 1 - (L.lft || 0); }
+function sidePickH(obj, redraw, L){
+  return '<div class="big">⬅ ' + 'Which team starts on the LEFT side of the court?' + '</div>' +
+    [0, 1].map(function(x){ return '<button class="btn wide" onclick="' + obj + '.lft=' + x + ';' + obj + '.sideSet=1;' + redraw + '()">⬅ ' + teamH(L.t[x]) + '</button>'; }).join('') +
+    '<label class="cb"><input type="checkbox"' + (L.autoSw !== 0 ? ' checked' : '') + ' onchange="' + obj + '.autoSw=this.checked?1:0"> ⇄ ' + 'Teams change sides at every change of ends (FIP) – swap them on the screen automatically' + '</label>';
+}
+/* ---------- club-wide Board & Insights ---------- */
+function curScope(){ if (UI.scope === 'club' || UI.scope === 'cur') return UI.scope; return games().length ? 'cur' : 'club'; }
+function clubNm(){ return (typeof CLUB !== 'undefined' && CLUB && clubOn() && CLUB.name) || 'X3 Padel Club'; }
+function scopeBar(sc){
+  var sw = typeof clubSwitchOpts === 'function' ? clubSwitchOpts() : '';
+  return '<div class="card scopebar"><div class="seg">' +
+    '<button class="' + (sc === 'club' ? 'on' : '') + '" onclick="UI.scope=\'club\';saveUI();render()">🏟 ' + 'Whole club – all sessions' + '</button>' +
+    '<button class="' + (sc === 'cur' ? 'on' : '') + '" onclick="UI.scope=\'cur\';saveUI();render()">🎾 ' + 'This tournament' + '</button></div>' +
+    (sc === 'club' ? (sw ? fld('Club', sw) : '') + perBar() : '<div class="mut nt">' + esc(S.title || 'Padel session') + ' · ' + FMTS[S.fmt] + '</div>') + '</div>';
+}
+function perBar(){
+  return '<div class="grid2"><select onchange="HV.per=this.value;render()">' + [['all', 'All time'], ['month', 'This month'], ['30', 'Last 30 days'], ['year', 'This year']].map(function(o){ return '<option value="' + o[0] + '"' + (HV.per === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' +
+    '<select onchange="HV.ven=this.value;render()"><option value="">' + '🌍 All venues' + '</option>' + venuesAll().map(function(v){ return '<option value="' + esc(v) + '"' + (HV.ven === v ? ' selected' : '') + '>📍 ' + esc(v) + '</option>'; }).join('') + '</select></div>';
+}
+function clubGames(hist){ var gl = []; hist.forEach(function(h){ (h.ms || []).forEach(function(m){ if (m.f) return; var o = out(m.r, h.sc); if (o) gl.push({ t:[m.a, m.b], o:o, r:norm(m.r), g:m.g || null }); }); }); return gl; }
+function vClubBoard(){
+  var hist = HIST.filter(periodOK), at = allTime(hist).sort(function(a, b){ return (b.pts - a.pts) || (b.w - a.w) || (b.gd - a.gd); });
+  var mt = sum(hist.map(function(h){ return (h.ms || []).filter(function(m){ return !m.f; }).length; }));
+  var h = crd('🏟 <span class="nt">' + esc(clubNm()) + '</span>', '<div class="kp"><div><b>' + hist.length + '</b><span>' + 'Sessions' + '</span></div><div><b>' + at.length + '</b><span>' + 'Players' + '</span></div><div><b>' + mt + '</b><span>' + 'Matches' + '</span></div></div>');
+  if (!at.length) return h + crd('', '<p class="mut">' + 'No archived sessions in this period.' + '</p><p class="mut">' + 'Finish or archive tournaments to build the club ranking.' + '</p>');
+  var ttl = at.slice().sort(function(a, b){ return (b.titles - a.titles) || (b.pts - a.pts); })[0], iron = at.slice().sort(function(a, b){ return b.s - a.s; })[0], wp = at.filter(function(r){ return r.m >= 5; }).sort(function(a, b){ return b.wp - a.wp; })[0];
+  var aw = [['🌟', 'Player of the period', at[0].n]]; if (ttl && ttl.titles) aw.push(['👑', 'Most titles', ttl.n + ' (' + ttl.titles + ')']); if (iron) aw.push(['🛡', 'Iron player', iron.n + ' (' + iron.s + ')']); if (wp) aw.push(['🎯', 'Best win %', wp.n + ' (' + Math.round(wp.wp * 100) + '%)']);
+  h += crd('🏅 ' + 'Awards', '<div class="awards">' + aw.map(function(x){ return '<div class="aw"><div class="ai">' + x[0] + '</div><div><div class="mut">' + x[1] + '</div><b class="nt">' + esc(x[2]) + '</b></div></div>'; }).join('') + '</div>');
+  var P = pgSlice('cb', at.map(function(r){ return Object.assign({ tbw:0, tbl:0, pen:0 }, r); }), 30);
+  h += crd('🏆 ' + 'Club ranking', standTable(P.items) + pgMore('cb', P.more) + '<div class="row">' + btn('🖼 All-time ranking card', 'A.shareAll()') + btn('📚 History', 'A.tab(\'history\')', 'ghost') + '</div>');
+  var last = hist.slice().sort(function(a, b){ return b.date - a.date; }).slice(0, 6);
+  h += crd('🕐 ' + 'Latest sessions', last.map(function(s){ return '<div class="pre"><b class="nt">' + esc(s.name) + '</b> <span class="mut">' + new Date(s.date).toLocaleDateString() + (s.venue ? ' · <span class="nt">' + esc(s.venue) + '</span>' : '') + ' · ' + (s.ps || []).length + ' ' + 'players' + '</span>' + (s.champ ? ' · 👑 <span class="nt">' + esc(s.champ.join(' & ')) + '</span>' : '') + '</div>'; }).join(''));
+  h += crd('🏛 ' + 'Hall of fame', hof());
+  return h;
+}
+function vClubInsights(){
+  var hist = HIST.filter(periodOK), gl = clubGames(hist), h = '';
+  var tail = improveCard() + whenWhereCard() + rivalCard() + partnerCard() + attendCard() + vBadgesCard();
+  if (!gl.length) return crd('', '<p class="mut">' + 'Club insights appear once tournaments are archived.' + '</p>') + tail;
+  var st = stand(gl, { noPen:1, eqm:'all', names:null }), P = st.slice(0, 12).map(function(r){ return r.n; }), pc = {}, vs = {};
+  h += crd('📖 ' + 'Club highlights', story(gl).filter(function(x){ return x[0] !== '📈' && x[0] !== '📉'; }).map(function(x){ return '<div class="aw"><div class="ai">' + x[0] + '</div><div><div class="mut">' + x[1] + '</div><b>' + esc(x[2]) + '</b></div></div>'; }).join(''));
+  gl.forEach(function(G){ [0, 1].forEach(function(x){ var won = G.o.w === x + 1, t = G.t[x]; if (t.length === 2){ [[t[0], t[1]], [t[1], t[0]]].forEach(function(z){ var k = z[0] + '|' + z[1], r = pc[k] || (pc[k] = { m:0, w:0 }); r.m++; if (won) r.w++; }); }
+    t.forEach(function(a){ G.t[1 - x].forEach(function(b){ var k = a + '|' + b, r = vs[k] || (vs[k] = { m:0, w:0 }); r.m++; if (won) r.w++; }); }); }); });
+  h += crd('💞 ' + 'Partner chemistry (win % as partners)' + ' <span class="mut">· top 12</span>', heat(P, P, function(a, b){ return pc[a + '|' + b]; }));
+  h += crd('⚔️ ' + 'Who beats whom (row v column)' + ' <span class="mut">· top 12</span>', heat(P, P, function(a, b){ return vs[a + '|' + b]; }));
+  var cc = st.slice(0, 15).map(function(r){ var mg = [], cm = 0, cw = 0; gl.forEach(function(G){ var x = G.t[0].indexOf(r.n) >= 0 ? 0 : G.t[1].indexOf(r.n) >= 0 ? 1 : -1; if (x < 0) return; mg.push(x ? G.o.gb - G.o.ga : G.o.ga - G.o.gb); if (Math.abs(G.o.ga - G.o.gb) <= 1 || G.o.ta + G.o.tb){ cm++; if (G.o.w === x + 1) cw++; } });
+    return '<tr><td class="l">' + pn(r.n) + '</td><td>' + r.m + '</td><td>' + Math.round(r.wp * 100) + '%</td><td>' + (mg.length ? (sum(mg) / mg.length).toFixed(1) : '–') + '</td><td>' + (cm ? Math.round(100 * cw / cm) + '%' : '–') + '</td></tr>'; }).join('');
+  h += crd('🧊 ' + 'Clutch & consistency', '<div class="tw"><table class="st"><thead><tr><th class="l">Name</th><th>M</th><th>Win %</th><th>Avg margin</th><th>Clutch %</th></tr></thead><tbody>' + cc + '</tbody></table></div>');
+  var bySide = { L:{ m:0, w:0 }, R:{ m:0, w:0 }, F:{ m:0, w:0 } }; gl.forEach(function(G){ [0, 1].forEach(function(x){ G.t[x].forEach(function(n){ var s = bySide[(R[n] && R[n].s) || 'F'] || bySide.F; s.m++; if (G.o.w === x + 1) s.w++; }); }); });
+  h += crd('↔️ ' + 'Win % by side', '<div class="kp">' + ['L', 'R', 'F'].map(function(k){ var s = bySide[k]; return '<div><b>' + (s.m ? Math.round(100 * s.w / s.m) + '%' : '–') + '</b><span>' + { L:'Left', R:'Right', F:'Flexible' }[k] + ' (' + s.m + ')</span></div>'; }).join('') + '</div>');
+  return h + tail;
+}
+var _vBoardC = VIEWS.board, _vInsC = VIEWS.insights;
+VIEWS.board = function(){ var sc = curScope(); return scopeBar(sc) + (sc === 'club' ? vClubBoard() : _vBoardC()); };
+VIEWS.insights = function(){ var sc = curScope(); return scopeBar(sc) + (sc === 'club' ? vClubInsights() : _vInsC()); };
+/* ---------- venue dropdown (the old typing list only showed names matching what was already typed) ---------- */
+function venueSel(tgt, cur){
+  var L = venuesAll().slice(); if (cur && !L.some(function(v){ return normName(v) === normName(cur); })) L.unshift(cur);
+  return '<select class="vsel" onchange="venuePick(this,\'' + tgt + '\')"><option value="">' + '– No venue –' + '</option>' +
+    L.map(function(v){ return '<option value="' + esc(v) + '"' + (cur && normName(v) === normName(cur) ? ' selected' : '') + '>📍 ' + esc(v) + '</option>'; }).join('') +
+    '<option value="__new">➕ ' + 'New venue…' + '</option></select>';
+}
+function venuePick(sel, tgt){
+  var apply = function(v){ if (tgt === 'S') A.f('venue', v, 'text', 1); else { var hh = $('ev_v'); if (hh) hh.value = v; } };
+  if (sel.value !== '__new') return apply(sel.value);
+  dlgShow({ title:'📍 ' + tr('New venue'), input:{ type:'text', ph:'Padel Street' }, onCancel:function(){ render(); }, onOk:function(n){ n = String(n || '').trim().slice(0, 60); if (!n){ render(); return; }
+    X.venues = X.venues || []; if (!X.venues.some(function(x){ return normName(x) === normName(n); })) X.venues.push(n); saveX();
+    try { var o = document.createElement('option'); o.value = n; o.textContent = '📍 ' + n; sel.insertBefore(o, sel.lastChild); sel.value = n; } catch(e){}
+    apply(n); toast('Saved'); } });
+}
+A.goTab = function(t){ if (t === 'board' || t === 'insights') UI.scope = 'club'; UI.tab = t; saveUI(); leaveStart(); try { scrollTo(0, 0); } catch(e){} };
+var _startGo11 = A.startGo; A.startGo = function(w){ if (w === 'cont' || w === 'new' || w === 'slot') { UI.scope = 'cur'; saveUI(); } return _startGo11.apply(A, arguments); };
 wrapActs(A); gateActs(A);
 
 /* ===== boot.js ===== */
