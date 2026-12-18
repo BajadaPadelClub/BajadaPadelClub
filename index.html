@@ -367,6 +367,9 @@ tr.mer td{background:color-mix(in srgb,var(--acc) 16%,transparent);font-weight:7
 b.me{color:var(--acc)}
 .lookm .seg button{flex:1 1 auto}
 #plk{flex:1 1 160px;min-width:0}
+.qgrid small.qsub{display:block;font-size:10.5px;opacity:.7;line-height:1.25;margin-top:2px}
+.qgrid.qg5{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qgrid.qg5 button:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -7565,6 +7568,15 @@ var NAV_GROUPS = [
 TABS.push(['look', '\uD83C\uDFA8', 'Appearance']);
 SIMPLE_TABS.look = 1; Object.keys(ROLE_TABS).forEach(function(r){ if (ROLE_TABS[r]) ROLE_TABS[r].look = 1; });
 function tabLabel(k){ var t = TABS.filter(function(x){ return x[0] === k; })[0]; return t ? t : [k, '', k]; }
+var _vStartOld = vStart;
+vStart = function(){ var h = _vStartOld.apply(this, arguments); if (typeof h !== 'string') return h;
+  var a = h.indexOf('<div class="card"><h4>\u26A1 Go straight to'); if (a < 0) return h;
+  var b = h.indexOf('</div></div>', a); if (b < 0) return h; b += 12;
+  var gs = navGroups(); if (!gs.length) return h.slice(0, a) + h.slice(b);
+  var g2 = gs.map(function(g){ var go = (UI.last && UI.last[g[0]] && g[3].indexOf(UI.last[g[0]]) >= 0) ? UI.last[g[0]] : g[3][0];
+    var sub = g[3].map(function(k){ return tr(tabLabel(k)[2]); }).join(' \u00B7 ');
+    return '<button onclick="A.goTab(\'' + go + '\')"><span>' + g[1] + '</span><small><b>' + esc(tr(g[2])) + '</b></small><small class="qsub">' + esc(sub) + '</small></button>'; }).join('');
+  return h.slice(0, a) + '<div class="card"><h4>\u26A1 Go straight to</h4><div class="qgrid qg5">' + g2 + '</div></div>' + h.slice(b); };
 function groupOf(k){ for (var i = 0; i < NAV_GROUPS.length; i++) if (NAV_GROUPS[i][3].indexOf(k) >= 0) return NAV_GROUPS[i]; return null; }
 function navGroups(){ var ok = {}; navTabs().forEach(function(t){ ok[t[0]] = 1; });
   return NAV_GROUPS.map(function(g){ return [g[0], g[1], g[2], g[3].filter(function(k){ return ok[k]; })]; }).filter(function(g){ return g[3].length; }); }
