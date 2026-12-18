@@ -288,6 +288,8 @@ main .card,main section{overflow-wrap:anywhere;min-width:0}
 main .pre{overflow-wrap:anywhere}
 @media (max-width:360px){main .grid3{grid-template-columns:1fr 1fr}}
 .sp{margin:8px 0}.spsel{width:100%;max-width:100%;font-size:15px;min-height:42px}.spq{width:100%;max-width:100%;margin:6px 0;min-height:40px}.spl{max-height:260px;overflow-y:auto;overscroll-behavior:contain}
+.tpls{margin:6px 0}.nowc{border:1px solid var(--acc);border-radius:14px;padding:10px 12px;margin:8px 0;background:color-mix(in srgb,var(--acc) 8%,var(--card))}.nwh{font-weight:800;margin-bottom:4px}.nwh.nx{margin-top:10px;opacity:.85}.nwl{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--bd);min-width:0;flex-wrap:wrap}.nwc{font-weight:700;min-width:62px;color:var(--acc)}.nwt{flex:1 1 200px;min-width:0;font-size:16px;overflow-wrap:anywhere}.nwt i{opacity:.6;font-style:normal}.nwr{margin-top:6px}.me{color:var(--acc);text-decoration:underline}
+.pushc .row{align-items:center}.pushc select{max-width:100%}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -317,7 +319,7 @@ var LS = (function(){ try { return window.localStorage; } catch(e){ return null;
 function lsGet(k, d){ try { var v = LS && LS.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
 function lsSet(k, v){ try { LS && LS.setItem(k, JSON.stringify(v)); } catch(e){} }
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function clone(o){ return o === undefined ? undefined : JSON.parse(JSON.stringify(o)); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function jsq(s){ return esc(JSON.stringify(String(s))); }
 function rngOf(seed){ var a = (seed * 2654435761) >>> 0 || 1; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -696,6 +698,12 @@ function amtNeed(n, C){ var k = Math.floor(n / 2); return (n % 2 ? n : n - 1) * 
    with an odd number one player sits out per set, each player once. Several labelings are tried to keep Left+Right teams. */
 function amtFactors(names, rnd){
   function side(n){ var p = act().filter(function(x){ return x.n === n; })[0]; return p ? (p.side || 'F') : 'F'; }
+  if (sidesOn()){ /* Left + Right: build every left–right team set directly (no same-side teams) */
+    var Ls = [], Rs = [], Fx = []; names.forEach(function(n){ var s0 = side(n); (s0 === 'L' ? Ls : s0 === 'R' ? Rs : Fx).push(n); });
+    Fx = shuffle(Fx, rnd); while (Fx.length){ (Ls.length <= Rs.length ? Ls : Rs).push(Fx.pop()); }
+    if (Ls.length === Rs.length && Ls.length >= 2){ Ls = shuffle(Ls, rnd); Rs = shuffle(Rs, rnd); var m0 = Ls.length, FF = [];
+      for (var r0 = 0; r0 < m0; r0++){ var pr0 = []; for (var j0 = 0; j0 < m0; j0++) pr0.push(lrOrder([Ls[j0], Rs[(j0 + r0) % m0]])); FF.push({ p:pr0, out:null, cl:0 }); }
+      return FF; } }
   var best = null, bs = Infinity, tries = sidesOn() ? 80 : 1;
   for (var t = 0; t < tries; t++){
     var L = shuffle(names, rnd); if (L.length % 2) L.push(null); var m = L.length, F = [];
@@ -724,7 +732,7 @@ function amtEngine(names, maxRounds, startR, kept, rnd){
     var rest = names.filter(function(x){ return !inU[x]; }), F = rest.length >= 2 ? amtFactors(rest, rnd) : [{ p:[], out:rest[0] || null, cl:0 }];
     F.forEach(function(f){ f.p = f.p.concat(un.map(function(u){ return lrOrder(u.slice()); })); f.bad = f.p.filter(function(q){ return PR.no[pk(q[0], q[1])]; }).length; f.rep = f.p.filter(function(q){ return T.pc[pk(q[0], q[1])] && PR.mate[q[0]] !== q[1]; }).length; });
     var good = F.filter(function(f){ return !f.bad; }); if (good.length) F = good;
-    F.sort(function(x, y){ return (x.bad - y.bad) || (x.rep - y.rep) || (x.cl - y.cl); }); queue = F; }
+    F.sort(function(x, y){ return (x.bad - y.bad) || (sidesOn() ? (x.cl - y.cl) || (x.rep - y.rep) : (x.rep - y.rep) || (x.cl - y.cl)); }); queue = F; }
   refill(); var firstPass = true;
   while (r - startR < limit){
     if (!queue.length){ if (maxRounds <= 0) break; refill(); firstPass = false; }
@@ -800,6 +808,7 @@ function makePlan(kept, startR){ startR = startR || 0;
           info.push('Fits ' + Rf + ' rounds in your session time (about ' + Ls + ' min per match)'); Rn = Rf; } } }
     plan.slots = Rn; plan.L = Ls; plan.rec = plan.L; plan.end = (+S.used || 0) + loggedMin(Ls) + (startR + plan.slots) * (plan.L + chg);
     info.push('Estimated total time: ' + plan.end + ' min' + (timeKnown() ? ' of ' + sessMin() : ''));
+    if ((S.fmt === 'fx' || S.fmt === 'box') && timeKnown() && plan.end > sessMin() + 5) warn.push('Every team playing every team needs about ' + hm(plan.end) + ' but the session is ' + hm(sessMin()) + ' – play by time, add courts, or use Box league / Americano');
   }
   if ((S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'mex') && per && n > per && plan.slots){
     var tot = plan.slots * per, hi = Math.ceil(tot / n), lo = Math.floor(tot / n), x = tot - lo * n;
@@ -812,6 +821,9 @@ function makePlan(kept, startR){ startR = startR || 0;
     if (S.fmt !== 'fx' && S.fmt !== 'box'){ var cL = 0, cR = 0, cF = 0; act().forEach(function(p){ if (p.side === 'L') cL++; else if (p.side === 'R') cR++; else cF++; });
       if (!sidesOn()) info.push('Sides ignored: anyone can partner anyone');
       else { info.push('Sides: ' + cL + ' Left, ' + cR + ' Right, ' + cF + ' Flexible'); var gap = Math.abs(cL - cR) - cF; if (gap > 0) warn.push('More ' + (cL > cR ? 'Left' : 'Right') + ' players: some teams will have two ' + (cL > cR ? 'Left' : 'Right') + ' players (kept as few as possible)'); } }
+  if (S.fmt === 'amt' && n % 2) warn.push('Odd number: one player sits out each whole teams set – Americano (anyone with anyone) is fairer for ' + n + ' players');
+  if (S.fmt === 'box' && n % 4) warn.push((n % 4) + ' player(s) are not in a group of 4 and will not play – add or remove players, or use Americano');
+  if ((S.fmt === 'amt' || S.fmt === 'fx' || S.fmt === 'box') && act().some(function(p){ return (S.arr || {})[p.n] || (S.dep || {})[p.n]; })) warn.push('Arrival / leaving times are planned automatically in Americano, Mixed and Mexicano. In this format mark the player Absent and press Update schedule when he arrives or leaves');
   if (S.fmt === 'mx'){ var mm = act().filter(function(p){ return p.g === 'M'; }).length, ww = act().filter(function(p){ return p.g === 'W'; }).length;
     if (mm + ww < n) warn.push('Mixed needs M or W on every name'); else if (mm !== ww) warn.push('Uneven gender counts: ' + mm + ' men, ' + ww + ' women'); }
   if (S.fmt === 'kotc' && (C < 2 || n < 8)) warn.push('King of the Court needs at least 2 courts and 8 players');
@@ -901,13 +913,13 @@ function amEngine(names, rounds, startR, hist, rnd, opt){
       var kk = Math.min(k * 2, men.length, wom.length); sel = men.slice(0, kk).concat(wom.slice(0, kk));
       order.forEach(function(n){ if (sel.length < k * 4 && sel.indexOf(n) < 0) sel.push(n); }); }
     else sel = amPick(av, k * 4, sc, units, rnd);
-    var uIn = units.filter(function(u){ return sel.indexOf(u[0]) >= 0 && sel.indexOf(u[1]) >= 0; }), tries = uIn.length ? 600 : 250;
+    var uIn = units.filter(function(u){ return sel.indexOf(u[0]) >= 0 && sel.indexOf(u[1]) >= 0; }), tries = (uIn.length ? 600 : 250) / (k >= 4 ? 3 : 1);
     var costOf = function(s){ var c = 0; for (var q = 0; q < k; q++){ var a = s.slice(q * 4, q * 4 + 4); c += pairCost([a[0], a[1]], [a[2], a[3]], T, mixed); }
       uIn.forEach(function(u){ if (Math.floor(s.indexOf(u[0]) / 2) !== Math.floor(s.indexOf(u[1]) / 2)) c += 5000; }); return c; };
     var best = null, bc = Infinity;
     for (var t = 0; t < tries; t++){ var s = shuffle(sel, rnd), c = costOf(s); if (c < bc){ bc = c; best = s; if (c === 0) break; } }
     /* local improvement: swap two players between teams while it does not get worse */
-    for (var it = 0, itN = bc > 0 ? 40 * sel.length : 0; it < itN; it++){ var i1 = Math.floor(rnd() * best.length), i2 = Math.floor(rnd() * best.length); if (Math.floor(i1 / 2) === Math.floor(i2 / 2)) continue;
+    for (var it = 0, itN = bc > 0 ? Math.min(40 * sel.length, 700) : 0; it < itN; it++){ var i1 = Math.floor(rnd() * best.length), i2 = Math.floor(rnd() * best.length); if (Math.floor(i1 / 2) === Math.floor(i2 / 2)) continue;
       var tmp = best[i1]; best[i1] = best[i2]; best[i2] = tmp; var c2 = costOf(best); if (c2 <= bc) bc = c2; else { best[i2] = best[i1]; best[i1] = tmp; } if (bc === 0) break; }
     var rt = [], on = {};
     for (var q2 = 0; q2 < k; q2++){
@@ -942,7 +954,7 @@ function schedQuality(kept, fresh, names, L, PR){
   var dev = names.map(function(n){ return g[n] - e[n]; }), spread = dev.length ? Math.max.apply(null, dev) - Math.min.apply(null, dev) : 0, P = 0;
   var sdOn = sidesOn() && S.fmt !== 'fx';
   var dg = {}; names.forEach(function(n){ dg[n] = 0; });
-  for (var i = 0; i < names.length; i++) for (var j = i + 1; j < names.length; j++){ var a = names[i], b = names[j]; if (!PR.no[pk(a, b)] && !PR.mate[a] && !PR.mate[b] && !(sdOn && sideClash([a, b]))){ P++; dg[a]++; dg[b]++; } }
+  for (var i = 0; i < names.length; i++) for (var j = i + 1; j < names.length; j++){ var a = names[i], b = names[j]; if (!PR.no[pk(a, b)] && !PR.mate[a] && !PR.mate[b] && !(sdOn && sideClash([a, b])) && !(S.fmt === 'mx' && playerOf(a).g && playerOf(a).g === playerOf(b).g)){ P++; dg[a]++; dg[b]++; } }
   var pg = {}; Object.keys(pc).forEach(function(k){ k.split('|').forEach(function(n){ pg[n] = (pg[n] || 0) + pc[k]; }); });
   var perP = 0; names.forEach(function(n){ if (!PR.mate[n]) perP += Math.max(0, (pg[n] || 0) - dg[n]); });
   var rep = 0; Object.keys(pc).forEach(function(k){ rep += Math.max(0, pc[k] - 1); });
@@ -960,7 +972,8 @@ function pickSchedule(eng, kept, names, opts, seedB){
   if (retry) N = Math.max(N, 24);
   var cur = retry ? S.M.filter(function(m){ return kept.indexOf(m) < 0; }) : [], curH = retry ? schedHash(cur) : '';
   var base = seedB + (retry ? (G0.n || 1) * 1000003 : 0), C = [];
-  for (var i = 0; i < N; i++){ var m = eng(rngOf(base + i * 7907), i); C.push({ m:m, q:schedQuality(kept, m, names, L, PRULES), h:schedHash(m) }); }
+  var tB = Date.now(), budget = retry ? 2200 : 1600;   /* keeps phones responsive with 40–64 players */
+  for (var i = 0; i < N; i++){ var m = eng(rngOf(base + i * 7907), i); C.push({ m:m, q:schedQuality(kept, m, names, L, PRULES), h:schedHash(m) }); if (i >= 2 && Date.now() - tB > budget) break; }
   var minRot = Math.min.apply(null, C.map(function(c){ return c.q.rot; }));
   if (retry){
     var seen = {}; (G0.seen || []).concat([curH]).forEach(function(h){ seen[h] = 1; });
@@ -1062,7 +1075,12 @@ function kotcRound(names, rIdx, hist){
 }
 
 /* ---------- Box league ---------- */
-function boxes(){ var n = act().map(function(p){ return p.n; }), b = []; for (var i = 0; i + 4 <= n.length; i += 4) b.push(n.slice(i, i + 4)); return b; }
+function boxes(){ var n = act().map(function(p){ return p.n; }), b = []; for (var i = 0; i + 4 <= n.length; i += 4) b.push(n.slice(i, i + 4));
+  /* "never partners" go to different groups (swap with the same place in the next group) */
+  var NO = ((S.pairs || {}).no || []); if (NO.length && b.length > 1) for (var g = 0; g < b.length; g++) NO.forEach(function(p){ var x = b[g], i0 = x.indexOf(p[0]), i1 = x.indexOf(p[1]); if (i0 < 0 || i1 < 0) return;
+    for (var h = 1; h < b.length; h++){ var y = b[(g + h) % b.length], j = 0; for (; j < 4; j++){ var c = y[j], ok = NO.every(function(q){ var o = q[0] === c ? q[1] : q[1] === c ? q[0] : null; return !o || x.indexOf(o) < 0 || o === p[1]; }) && NO.every(function(q){ var o = q[0] === p[1] ? q[1] : q[1] === p[1] ? q[0] : null; return !o || y.indexOf(o) < 0; }); if (ok) break; }
+      if (j < 4){ var t = y[j]; y[j] = p[1]; x[i1] = t; return; } } });
+  return b; }
 function boxGen(startR){ startR = startR || 0;
   var B = boxes(), C = Math.max(1, +S.courts), res = [], per = Math.ceil(B.length / C);
   var splits = [[0, 1, 2, 3], [0, 2, 1, 3], [0, 3, 1, 2]];
@@ -1147,7 +1165,7 @@ function fxSchedule(E, F, startR, kept, rnd, maxSlots){
   var rem = F.slice(), r = startR, guard = 0;
   while (rem.length && guard++ < 400 && (maxSlots == null || r - startR < maxSlots)){
     var best = null, bsc = -Infinity;
-          for (var tr = 0; tr < (fxSchedule.tries || 240); tr++){
+          for (var tr = 0, trN = Math.min(fxSchedule.tries || 240, Math.max(6, Math.floor(8000 / Math.max(1, rem.length)))); tr < trN; tr++){
         var ord = rem.slice(); if (tr) ord = shuffle(ord, rnd);
         ord.sort(function(x, y){ return (Math.max(fk(x[0].n), fk(x[1].n)) + Math.min(fk(x[0].n), fk(x[1].n)) / 2) - (Math.max(fk(y[0].n), fk(y[1].n)) + Math.min(fk(y[0].n), fk(y[1].n)) / 2); });
       if (tr) ord = ord.map(function(f, i){ return [f, i + rnd() * 3]; }).sort(function(a, b){ return a[1] - b[1]; }).map(function(z){ return z[0]; });
@@ -1158,7 +1176,8 @@ function fxSchedule(E, F, startR, kept, rnd, maxSlots){
         var cand = E.filter(function(e){ return !e.fl && !busy[e.n] && e.n !== opp.n && (S.stage !== 'grp' || true); });
         if (!cand.length) return;
         var gs = []; cand.forEach(function(e){ e.m.forEach(function(p){ gs.push({ p:p, e:e }); }); });
-        var fs = sideOf(fl.n); gs.sort(function(a, b){ var sa = sideOf(a.p), sb = sideOf(b.p);
+        var noP = function(p){ return ((S.pairs || {}).no || []).some(function(q){ return (q[0] === fl.n && q[1] === p) || (q[1] === fl.n && q[0] === p); }) ? 1 : 0; };
+        var fs = sideOf(fl.n); gs.sort(function(a, b){ var sa = sideOf(a.p), sb = sideOf(b.p); if (noP(a.p) !== noP(b.p)) return noP(a.p) - noP(b.p);
           var oa = (fs !== 'F' && sa !== 'F' && sa === fs) ? 1 : 0, ob = (fs !== 'F' && sb !== 'F' && sb === fs) ? 1 : 0;
           return (oa - ob) || ((guestUse[a.p] || 0) - (guestUse[b.p] || 0)) || (a.p < b.p ? -1 : 1); });
         var gsel = gs[0]; busy[f[0].n] = busy[f[1].n] = busy[gsel.e.n] = 1; ch.push({ f:f, g:gsel.p, gt:gsel.e.n }); });
@@ -1240,8 +1259,8 @@ function fxBest(E, F, startR, kept, rnd){
       plan.forEach(function(ch, ri){ ch.forEach(function(f, ci){ var t = f.map(function(e){ return trioPick(e, pcnt); }); t[0].concat(t[1]).forEach(function(n){ pcnt[n] = (pcnt[n] || 0) + 1; }); res.push(canon({ r:startR + ri, c:ci, t:t, e:[f[0].n, f[1].n] })); }); });
       return { m:res, left:0 }; } }
   if (F.length < 3) return fxSchedule(E, F, startR, kept, rnd);
-  var best = null, bs = Infinity, N = F.length > 30 ? 16 : 30; fxSchedule.tries = 50;
-  for (var i = 0; i < N; i++){ var sch = fxSchedule(E, F, startR, kept, i ? rngOf(Math.floor(rnd() * 1e9) + i) : rnd), q = fxRhythm(E, sch.m, kept, startR);
+  var best = null, bs = Infinity, N = F.length > 30 ? 16 : 30, tF = Date.now(); fxSchedule.tries = F.length > 150 ? 10 : F.length > 60 ? 20 : 50;
+  for (var i = 0; i < N; i++){ if (i >= 1 && Date.now() - tF > 1500) break; var sch = fxSchedule(E, F, startR, kept, i ? rngOf(Math.floor(rnd() * 1e9) + i) : rnd), q = fxRhythm(E, sch.m, kept, startR);
     var sc = sch.left * 1e6 + q.R * 50 + q.ex * 400 + q.run * 5 + q.rest * 5; if (sc < bs){ bs = sc; best = sch; } }
   fxSchedule.tries = 0; return best;
 }
@@ -1832,6 +1851,7 @@ function vMatches(){
   if (S.phases.length) h += '<details class="card"><summary><b>📚 Earlier stages</b> <span class="mut">' + S.phases.map(function(p, i){ return esc(stageName(i)); }).join(' → ') + '</span></summary>' +
     S.phases.map(function(p, i){ return '<h4>' + esc(stageName(i)) + '</h4>' + S.pre.filter(function(x){ return x.ph === i; }).map(function(x){ return '<div class="pre">' + (x.rd != null ? '<span class="tag">R' + (x.rd + 1) + '</span>' : '') + teamH(x.t[0]) + ' <b>' + esc(scoreText(x.r)) + '</b> ' + teamH(x.t[1]) + (x.f ? ' <span class="tag">final</span>' : '') + '</div>'; }).join(''); }).join('') + '</details>';
   var wl = waitlist(), nAbs = Object.keys(S.abs).filter(function(k){ return S.abs[k]; }).length;
+  h += nowCard();
   if (canManage()) h += attCard();
   var before = S.pre.map(function(p, i){ return [p, i]; }).filter(function(x){ return x[0].rd == null && (x[0].ph == null || x[0].ph === ph); });
   if (before.length) h += crd('📝 Played before the schedule', before.map(function(x){ return '<div class="pre">' + teamH(x[0].t[0]) + ' <b>' + esc(scoreText(x[0].r)) + '</b> ' + teamH(x[0].t[1]) + '</div>'; }).join(''));
@@ -2507,9 +2527,9 @@ function fairCheck(){
   var lop = anyRated ? future.filter(function(m){ var w = winChance(m.t[0], m.t[1]); return w >= 0.7 || w <= 0.3; }).length : 0;
   var same = sidesOn() && S.fmt !== 'fx' ? future.filter(function(m){ return m.t.some(function(t){ return t.length === 2 && sideClash(t); }); }).length : 0;
   var rotOn = S.fmt !== 'fx' && S.fmt !== 'box', part = rotOn && S.fmt !== 'amt' ? q.repEx : 0, timed = names.some(function(n){ return (S.arr || {})[n] || (S.dep || {})[n] || (S.joinR || {})[n] > 0 || ((S.away || {})[n] || []).length; });
-  var score = Math.max(0, Math.min(100, Math.round(100 - 15 * q.spreadPen - (rotOn ? Math.min(20, 5 * q.rOver) : 0) - (part ? Math.min(15, 2 + Math.round(40 * part / Math.max(1, q.slots || 1))) : 0) - 5 * lop - 2 * same - 20 * q.nv - 20 * q.us)));
+  var score = Math.max(0, Math.min(100, Math.round(100 - 15 * q.spreadPen - (rotOn && S.fmt !== 'amt' ? Math.min(20, 5 * q.rOver) : 0) - (part ? Math.min(15, 2 + Math.round(40 * part / Math.max(1, q.slots || 1))) : 0) - 5 * lop - 2 * same - 20 * q.nv - 20 * q.us)));
   items.push([q.spreadPen === 0, q.spreadPen === 0 ? 'Equal games' + (timed ? ' (fair share of the time each player is there)' : '') : 'Games are unequal – difference of ' + Math.round(q.spread * 10) / 10 + (timed ? ' (after time present)' : '')]);
-  if (rotOn && rest > 0) items.push([q.rOver === 0, 'Longest rest: ' + q.mRest + ' round(s) in a row · Longest on court: ' + q.mRun + ' round(s) in a row']);
+  if (rotOn && rest > 0) items.push([S.fmt === 'amt' || q.rOver === 0, 'Longest rest: ' + q.mRest + ' round(s) in a row · Longest on court: ' + q.mRun + ' round(s) in a row']);
   if (rotOn && S.fmt !== 'amt') items.push([q.repEx === 0, q.repEx === 0 ? 'Partners: no avoidable repeats' + (q.minRep ? ' (' + q.minRep + ' repeats are unavoidable with ' + names.length + ' players and this many matches)' : '') : 'Repeated partners: ' + q.repEx + ' more than the minimum (' + q.rep + ' repeats in ' + q.slots + ' pairings)']);
   if (q.nv || q.us) items.push([false, (q.nv ? 'Never-partners paired: ' + q.nv : '') + (q.nv && q.us ? ' · ' : '') + (q.us ? 'Always-partners split: ' + q.us : '')]);
   if (anyRated) items.push([lop === 0, 'Lopsided matches (≥70%): ' + lop]);
@@ -4672,7 +4692,9 @@ function pushScore(mid){
     .then(function(a){ if (a && a[0] && a[0].updated_at) S.resAt[mid] = Date.parse(a[0].updated_at); lsSet('pm_S', S); })
     .catch(function(){ delete S.resAt[mid]; toast('Score not sent – check the internet'); });
 }
+var CT_N = 0;
 function clubTick(){
+  CT_N++; var rtOn = typeof rtLive === 'function' && CLUB && rtLive('c:' + CLUB.id); if (CT_N % (rtOn ? 12 : (UI.tab === 'matches' || UI.tab === 'board' || UI.tab === 'log' || UI.tab === 'finals') ? 1 : 6)) return;   /* live updates on: safety check every 60 s; otherwise every 5 s on live screens, 30 s elsewhere */
   if (!clubOn() || CT_BUSY) return; CT_BUSY = 1;
   var d = DB, man = canManage(), me = SB.uid(), reload = false;
   (man ? Promise.resolve(S.tid) : d.get('cur')).then(function(cur){
@@ -4769,7 +4791,7 @@ function clubInit(){
   if (!DB && BUILD === 'web'){ var c = lsGet('pm_supa', null); if (c && c.url && c.key && (c.sess || sessGet())) DB = supaDB({ url:c.url, key:c.key, sess:c.sess || sessGet() }); }
   SB = DB && DB.kind === 'supabase' ? DB : null; clubActivate();
   if (SB && SB.signedIn()) clubLoad().then(function(){ if (STARTUP) showStart(); else if (!LIVEVIEW) render(); });
-    setInterval(function(){ if (!document.hidden) clubTick(); }, 5000); setInterval(function(){ if (SB && SB.signedIn() && !document.hidden) clubLoad(); }, 30000);
+    setInterval(function(){ if (!document.hidden) clubTick(); }, 5000); setInterval(function(){ if (SB && SB.signedIn() && !document.hidden) clubLoad(); }, 120000);
   if (PEND_CODE && !(SB && SB.signedIn())) setTimeout(function(){ if (!LIVEVIEW) clubAuthDlg(); }, 600);
 }
 
@@ -7099,6 +7121,8 @@ wrapActs(A); gateActs(A);
 "That name is already used – choose another one.":"الاسم ده مستخدم – اختار اسم تاني.",
 "No new names found":"ملقيتش أسامي جديدة","Tick what to reset":"علّم على اللي عايز تمسحه",
 "Same players as before":"نفس اللاعيبة اللي قبل كده",
+"Odd number: one player sits out each whole teams set – Americano (anyone with anyone) is fairer for":"عدد فردي: لاعب بيقعد طول كل مجموعة فرق – الأمريكانو (أي حد مع أي حد) أعدل لـ","player(s) are not in a group of 4 and will not play – add or remove players, or use Americano":"لاعب مش في مجموعة من 4 ومش هيلعب – زوّد أو قلّل لاعيبة، أو استخدم أمريكانو","Arrival / leaving times are planned automatically in Americano, Mixed and Mexicano. In this format mark the player Absent and press Update schedule when he arrives or leaves":"مواعيد الوصول والمشي بتتظبط لوحدها في الأمريكانو والمختلط والمكسيكانو. في النظام ده علّم اللاعب غايب ودوس حدّث الجدول لما يوصل أو يمشي",
+"Every team playing every team needs about":"إن كل فريق يلعب مع كل فريق محتاج حوالي","but the session is":"والجلسة","– play by time, add courts, or use Box league / Americano":"– العب بالوقت، أو زوّد ملاعب، أو استخدم دوري المجموعات / أمريكانو",
 "(fair share of the time each player is there)":"(حسب الوقت اللي كل لاعب موجود فيه)",
 "Games are unequal – difference of":"الماتشات مش متساوية – الفرق","(after time present)":"(بعد حساب وقت الوجود)",
 "round(s) in a row":"جولة ورا بعض","Longest on court:":"أطول لعب متواصل:",
@@ -7206,6 +7230,254 @@ function savedPick(inc, chips){
 function spFilter(el){ var q = normName(el.value || ''), box = el.parentNode.querySelector('.spl'); if (!box) return;
   [].forEach.call(box.children, function(c){ c.style.display = !q || normName(c.textContent).indexOf(q) >= 0 ? '' : 'none'; }); }
 (function(){ var O = { "Add a saved player":"ضيف لاعب محفوظ", "All saved players":"كل اللاعيبة المحفوظين" }; for (var k in O) if (!AR[k]) AR[k] = O[k]; if (!AR['Search']) AR['Search'] = 'دوّر'; AR_RE = null; })();
+/* ===== v15: match templates, "now / next" panel, unpaid reminder ===== */
+['et', 'sideMode', 'feeMode', 'fpp', 'feeTime', 'rnd'].forEach(function(k){ if (TPL_KEYS.indexOf(k) < 0) TPL_KEYS.push(k); });
+var TPL_PRESETS = [
+  { id:'p_am4', name:'Americano · first to 4 games', cfg:{ fmt:'am', sc:{ mode:'sc', gps:4, sets:1 } } },
+  { id:'p_am6', name:'Americano · first to 6 games', cfg:{ fmt:'am', sc:{ mode:'sc', gps:6, sets:1 } } },
+  { id:'p_am20', name:'Americano · 20 min matches', cfg:{ fmt:'am', ovr:20, sc:{ mode:'tm' } } },
+  { id:'p_amt6', name:'Americano Teams · first to 6 games', cfg:{ fmt:'amt', sc:{ mode:'sc', gps:6, sets:1 } } },
+  { id:'p_mex6', name:'Mexicano · first to 6 games', cfg:{ fmt:'mex', sc:{ mode:'sc', gps:6, sets:1 } } },
+  { id:'p_kotc', name:'King of the Court · 15 min', cfg:{ fmt:'kotc', ovr:15, sc:{ mode:'tm' } } }
+];
+function tplFind(id){ return X.tpl.filter(function(t){ return t.id === id; })[0] || TPL_PRESETS.filter(function(t){ return t.id === id; })[0]; }
+function tplSummary(c){ if (!c) return ''; var sc = c.scoring || c.sc || {}, out = [];
+  if (c.fmt && FMTS[c.fmt]) out.push(FMTS[c.fmt]);
+  if (sc.mode === 'sc') out.push(L10('first to ', 'لحد ') + (sc.gps || 6) + (+sc.sets === 2 ? L10(' (2 sets)', ' (2 سِت)') : '')); else if (sc.mode === 'tm') out.push((+c.ovr ? c.ovr + ' ' + L10('min', 'دقيقة') : L10('by time', 'بالوقت')));
+  if (c.courts) out.push(c.courts + ' ' + (c.courts > 1 ? L10('courts', 'ملاعب') : L10('court', 'ملعب')));
+  if (c.st) out.push(c.st + (c.et ? '–' + c.et : '')); if (c.venue) out.push(c.venue);
+  if (c.feeMode === 'pp' && +c.fpp) out.push(c.fpp + ' EGP'); else if (+c.cost) out.push(c.cost + ' EGP');
+  return out.join(' · '); }
+function tplCard(){
+  var sel = UI.tplSel && tplFind(UI.tplSel) ? UI.tplSel : '', t = sel ? tplFind(sel) : null, mine = !!(t && t.id.indexOf('p_') !== 0), keep = UI.tplKeep !== 0;
+  var opt = function(x){ return '<option value="' + esc(x.id) + '"' + (x.id === sel ? ' selected' : '') + '>' + esc(x.id.indexOf('p_') === 0 ? tr(x.name) : x.name) + '</option>'; };
+  var h = '<select class="spsel" aria-label="' + esc(tr('Choose a template')) + '" onchange="UI.tplSel=this.value;render()"><option value="">' + esc(tr('Choose a template')) + ' (' + (X.tpl.length + TPL_PRESETS.length) + ')</option>' +
+    (X.tpl.length ? '<optgroup label="' + esc(tr('My templates')) + '">' + X.tpl.map(opt).join('') + '</optgroup>' : '') +
+    '<optgroup label="' + esc(tr('Ready-made')) + '">' + TPL_PRESETS.map(opt).join('') + '</optgroup></select>';
+  if (t) h += '<div class="mut tpls">' + esc(tplSummary(t.cfg)) + '</div>';
+  h += '<label class="cb"><input type="checkbox"' + (keep ? ' checked' : '') + ' onchange="UI.tplKeep=this.checked?1:0"> ' + tr('Keep the players already in the list') + '</label>' +
+    '<div class="row">' + (t ? btn('\uD83D\uDCE5 ' + tr('Load template'), 'A.tplLoad()', 'pri') : '') + btn('\uD83D\uDCBE ' + tr('Save current settings as template'), 'A.tplNew()', 'sm') +
+    (mine ? btn('\u270F\uFE0F ' + tr('Update with current settings'), 'A.tplUpd()', 'sm') + btn('\uD83D\uDDD1 ' + tr('Delete'), 'A.tplDel(' + jsq(t.id) + ')', 'sm ghost') : '') + '</div>' +
+    '<p class="mut">' + tr('A template keeps format, scoring (points, by score / by time, golden point…), courts, times, venue and fees. Load it, then just add the players.') + '</p>';
+  return '<details class="card"' + (UI.tplOpen || (!S.raw.trim() && !S.M.length) ? ' open' : '') + ' ontoggle="UI.tplOpen=this.open"><summary><b>\uD83D\uDCCB ' + tr('Templates') + '</b>' + (t ? ' <span class="mut">' + esc(t.id.indexOf('p_') === 0 ? tr(t.name) : t.name) + '</span>' : '') + '</summary>' + h + '</details>';
+}
+tplBar = function(){ return tplCard(); };
+function tplApply(t, keep){
+  var raw = S.raw, arr = S.arr, dep = S.dep, pairs = S.pairs, hasM = S.M.length > 0;
+  saveS(); S = fixS(defS());
+  if (t.id.indexOf('p_') === 0){ var c = t.cfg; S.fmt = c.fmt; if (c.ovr) S.ovr = c.ovr; if (c.sc) Object.keys(c.sc).forEach(function(k){ S.scoring[k] = c.sc[k]; }); S.date = ymd(new Date()); S.title = tr(t.name); }
+  else { TPL_KEYS.forEach(function(k){ if (t.cfg[k] !== undefined) S[k] = clone(t.cfg[k]); }); S.date = nextDate(t.cfg.wd); S.title = t.name.split(',')[0] + ' – ' + dstr(S.date + 'T12:00'); }
+  if (timeKnown()) S.dur = sessMin();
+  if (keep && raw && raw.trim()){ S.raw = raw; S.P = parseP(raw); S.arr = arr || {}; S.dep = dep || {}; S.pairs = pairs || { yes:[], no:[] }; }
+  saveS(); return hasM; }
+Object.assign(A, {
+  tplLoad:function(){ var t = tplFind(UI.tplSel); if (!t) return; if (S.M.length && !ask(tr('This starts a new session with the template (the current one stays saved in Tournaments). Continue?'))) return;
+    tplApply(t, UI.tplKeep !== 0); UI.tab = 'setup'; UI.tplOpen = 0; render(); toast(tr('Template loaded – add players')); },
+  tplNew:function(){ var n = promptT('Template name', tplDefaultName()); if (n == null || !String(n).trim()) return; var t = tplSave(String(n).trim().slice(0, 60)); UI.tplSel = t.id; render(); toast(tr('Template saved')); },
+  tplUpd:function(){ var t = X.tpl.filter(function(x){ return x.id === UI.tplSel; })[0]; if (!t) return; if (!ask(tr('Replace the settings of this template with the current ones?'))) return;
+    var cfg = {}; TPL_KEYS.forEach(function(k){ cfg[k] = clone(S[k]); }); cfg.wd = S.date ? new Date(S.date + 'T12:00').getDay() : new Date().getDay(); t.cfg = cfg; saveX(); render(); toast(tr('Template updated')); },
+  tplDel:function(id){ if (String(id).indexOf('p_') === 0) return; if (!ask('Delete this template?')) return; X.tpl = X.tpl.filter(function(t){ return t.id !== id; }); if (UI.tplSel === id) UI.tplSel = ''; saveX(); render(); }
+});
+
+/* ---------- Matches: "Now playing / Next" panel at the top ---------- */
+function nowCard(){
+  if (!S.M.length) return '';
+  var r = currentRound(); if (r == null || r < 0) return '';
+  var now = S.M.filter(function(m){ return m.r === r && !hasScore(S.res[m.id]); }).sort(function(a, b){ return a.c - b.c; });
+  var nxt = S.M.filter(function(m){ return m.r === r + 1; }).sort(function(a, b){ return a.c - b.c; });
+  if (!now.length && !nxt.length) return '';
+  var me = lsGet('pm_me_name', ''), meK = me ? normName(me) : '', hi = function(n){ return meK && normName(n) === meK ? '<b class="me">' + esc(n) + '</b>' : nm(n); };
+  var line = function(m){ return '<div class="nwl"><span class="nwc">' + (+S.courts > 1 ? tr('Court') + ' ' + (m.c + 1) : '\uD83C\uDFBE') + '</span><span class="nwt">' + m.t[0].map(hi).join(' & ') + ' <i>v</i> ' + m.t[1].map(hi).join(' & ') + '</span></div>'; };
+  var on = {}; S.M.filter(function(m){ return m.r === r; }).forEach(function(m){ m.t[0].concat(m.t[1]).forEach(function(n){ on[n] = 1; }); });
+  var rest = act().map(function(p){ return p.n; }).filter(function(n){ return !on[n] && availAt(n, r); });
+  var tm = S.st ? ' · ~' + fmtMin(rStart(r)) : '';
+  var h = '<div class="nowc"><div class="nwh">\u25B6\uFE0F ' + tr('Now') + ' · ' + tr('Round') + ' ' + (r + 1) + tm + '</div>' + (now.length ? now.map(line).join('') : '<div class="mut">' + tr('Round finished') + '</div>') +
+    (rest.length ? '<div class="mut nwr">\uD83E\uDE91 ' + tr('Resting') + ': ' + rest.map(hi).join(', ') + '</div>' : '') +
+    (nxt.length ? '<div class="nwh nx">\u23ED ' + tr('Next up') + ' · ' + tr('Round') + ' ' + (r + 2) + (S.st ? ' · ~' + fmtMin(rStart(r + 1)) : '') + '</div>' + nxt.map(line).join('') : '') + '</div>';
+  /* alert on this phone when "my" name is in the next round */
+  if (meK && nxt.some(function(m){ return m.t[0].concat(m.t[1]).some(function(n){ return normName(n) === meK; }); })){ var key = S.tid + ':' + (r + 1), seen = lsGet('pm_up_seen', '');
+    if (seen !== key){ lsSet('pm_up_seen', key); try { notify(L10('You are up next – round ', 'عليك الدور الجاي – جولة ') + (r + 2)); } catch(e){} } }
+  return h; }
+
+/* ---------- Fees: one message to everyone who has not paid ---------- */
+function unpaidText(){ var F = feeShares(), un = F.rows.filter(function(r){ return r.a > 0 && !S.paid[r.n]; }); if (!un.length) return '';
+  var ar = UI.lang === 'ar', L = [(ar ? '\uD83D\uDCB5 ' + (S.title || 'الجلسة') + ' – لسه مدفعوش:' : '\uD83D\uDCB5 ' + (S.title || 'Session') + ' – still to pay:')];
+  un.forEach(function(r){ L.push('• ' + r.n + ' – ' + r.a + (ar ? ' جنيه' : ' EGP')); }); if (X.payNote) L.push('', X.payNote); return L.join('\n'); }
+A.remindUnpaid = function(){ var t = unpaidText(); if (!t){ toast(tr('Everyone has paid')); return; } waShare(t); };
+(function(){ var _fc = feeCard; feeCard = function(open){ var h = _fc(open), n = feeShares().rows.filter(function(r){ return r.a > 0 && !S.paid[r.n]; }).length;
+  if (!n || !canManage()) return h; return h.replace('<div class="row">' + btn('\uD83D\uDCCB ' + tr('Copy summary'), 'A.copyFee()'), '<div class="row">' + btn('\uD83D\uDCE3 ' + tr('Remind who has not paid') + ' (' + n + ')', 'A.remindUnpaid()', 'pri') + btn('\uD83D\uDCCB ' + tr('Copy summary'), 'A.copyFee()')); }; })();
+
+(function(){ var O = {
+"Templates":"القوالب","Choose a template":"اختار قالب","My templates":"قوالبي","Ready-made":"جاهزة",
+"Keep the players already in the list":"خلّي اللاعيبة اللي في القايمة","Load template":"حمّل القالب",
+"Save current settings as template":"احفظ الإعدادات دي كقالب","Update with current settings":"حدّثه بالإعدادات الحالية",
+"A template keeps format, scoring (points, by score / by time, golden point…), courts, times, venue and fees. Load it, then just add the players.":"القالب بيحفظ النظام وطريقة العد (النقط، بالنتيجة / بالوقت، الجولدن بوينت…) والملاعب والمواعيد والمكان والفلوس. حمّله وضيف اللاعيبة بس.",
+"This starts a new session with the template (the current one stays saved in Tournaments). Continue?":"ده هيبدأ جلسة جديدة بالقالب (الحالية بتفضل محفوظة في البطولات). تكمّل؟",
+"Template loaded – add players":"القالب اتحمّل – ضيف اللاعيبة","Template saved":"القالب اتحفظ","Template updated":"القالب اتحدّث",
+"Replace the settings of this template with the current ones?":"تبدّل إعدادات القالب ده بالإعدادات الحالية؟","Template name":"اسم القالب",
+"Americano · first to 4 games":"أمريكانو · لحد 4 جيمات","Americano · first to 6 games":"أمريكانو · لحد 6 جيمات","Americano · 20 min matches":"أمريكانو · ماتشات 20 دقيقة",
+"Americano Teams · first to 6 games":"أمريكانو فرق · لحد 6 جيمات","Mexicano · first to 6 games":"مكسيكانو · لحد 6 جيمات","King of the Court · 15 min":"ملك الملعب · 15 دقيقة",
+"Next up":"اللي عليهم الدور","Remind who has not paid":"فكّر اللي لسه مدفعش","Everyone has paid":"الكل دفع"
+}; for (var k in O) if (!AR[k]) AR[k] = O[k]; AR_RE = null; })();
+wrapActs(A); gateActs(A);
+
+/* ===== v16: live updates (Supabase Realtime broadcast) + push alerts ("you're up next") ===== */
+var RTC = { ws:null, ok:false, ref:0, jr:{}, topics:{}, joined:{}, cfg:null, hb:null, retry:0, dirty:{}, cache:{}, pt:{}, kt:{} };
+function rtCfg(){ var c = RTC.cfg || (typeof cfgDB === 'function' ? cfgDB() : null); return c && c.url && c.key ? c : null; }
+function rtSend(topic, event, payload){ var ws = RTC.ws; if (!ws || ws.readyState !== 1) return; RTC.ref++;
+  var m = { topic:topic, event:event, payload:payload || {}, ref:String(RTC.ref) }; if (RTC.jr[topic]) m.join_ref = RTC.jr[topic]; try { ws.send(JSON.stringify(m)); } catch(e){} }
+function rtJoin(t){ var ws = RTC.ws; if (!ws || ws.readyState !== 1) return; RTC.ref++; var tp = 'realtime:' + t; RTC.jr[tp] = String(RTC.ref);
+  try { ws.send(JSON.stringify({ topic:tp, event:'phx_join', ref:String(RTC.ref), join_ref:String(RTC.ref), payload:{ config:{ broadcast:{ self:false, ack:false }, presence:{ key:'' }, postgres_changes:[], private:false } } })); } catch(e){} }
+function rtConnect(){
+  if (RTC.ws || typeof WebSocket === 'undefined' || RTC.off) return; var c = rtCfg(); if (!c) return; var ws;
+  try { ws = new WebSocket(String(c.url).replace(/\/+$/, '').replace(/^http/, 'ws') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(c.key) + '&vsn=1.0.0'); } catch(e){ return; }
+  RTC.ws = ws;
+  ws.onopen = function(){ RTC.retry = 0; Object.keys(RTC.topics).forEach(rtJoin); clearInterval(RTC.hb); RTC.hb = setInterval(function(){ rtSend('phoenix', 'heartbeat', {}); }, 25000); };
+  ws.onmessage = function(ev){ var m; try { m = JSON.parse(ev.data); } catch(e){ return; } if (!m || !m.topic) return; var t = String(m.topic).replace(/^realtime:/, '');
+    if (m.event === 'phx_reply' && RTC.topics[t] && m.payload){ if (m.payload.status === 'ok'){ RTC.joined[t] = 1; RTC.ok = true; } else delete RTC.joined[t]; }
+    else if (m.event === 'broadcast' && RTC.topics[t]) rtOnPing(t);
+    else if (m.event === 'phx_error' || m.event === 'phx_close'){ delete RTC.joined[t]; if (RTC.topics[t]) setTimeout(function(){ rtJoin(t); }, 3000); } };
+  ws.onclose = function(){ RTC.ws = null; RTC.ok = false; RTC.joined = {}; clearInterval(RTC.hb); var d = Math.min(60000, 2000 * Math.pow(2, RTC.retry++)); setTimeout(rtConnect, d); };
+  ws.onerror = function(){ try { ws.close(); } catch(e){} };
+}
+function rtSub(t){ if (!t || RTC.topics[t]) return; RTC.topics[t] = 1; if (RTC.ws && RTC.ws.readyState === 1) rtJoin(t); else rtConnect(); }
+function rtLive(t){ return !!(RTC.ok && RTC.joined[t] && RTC.ws && RTC.ws.readyState === 1); }
+/* tell everyone watching this topic that something changed (only a tiny "ping" – no data is sent) */
+function rtPing(t){ var c = rtCfg(); if (!c || !t || typeof fetch === 'undefined') return; clearTimeout(RTC.pt[t]);
+  RTC.pt[t] = setTimeout(function(){ fetch(String(c.url).replace(/\/+$/, '') + '/realtime/v1/api/broadcast', { method:'POST', headers:{ apikey:c.key, Authorization:'Bearer ' + c.key, 'Content-Type':'application/json' },
+    body:JSON.stringify({ messages:[{ topic:t, event:'ping', payload:{ at:Date.now() } }] }) }).catch(function(){}); }, 350); }
+function rtOnPing(t){ RTC.dirty[t] = 1; clearTimeout(RTC.kt[t]);
+  RTC.kt[t] = setTimeout(function(){ try {
+    if (t.indexOf('c:') === 0){ if (typeof clubOn === 'function' && clubOn() && CLUB.id === t.slice(2)){ CT_N = -1; clubTick(); } return; }
+    if (LIVEVIEW && LIVEVIEW._kick){ LIVEVIEW._kick(); return; }
+    if (t.indexOf('i:') === 0 && canManage()){ var code = t.slice(2);
+      if (S.suOn && S.su === code) Promise.resolve(suPull(true)).then(function(){ render(); }).catch(function(){});
+      if (S.scOn && code === liveCode()) Promise.resolve(scPull(true)).then(function(){ render(); }).catch(function(){}); }
+  } catch(e){} }, 250); }
+/* hook the online adapters: reads subscribe, writes ping; while live updates work, repeated reads are served from memory */
+function rtWrap(a){
+  if (!a || a._rt || a.kind !== 'supabase') return a; a._rt = 1;
+  var lg = a.liveGet, ls = a.liveSet, lm = a.liveSetMany, il = a.ibList, ia = a.ibAdd, q = a.q;
+  if (lg) a.liveGet = function(code){ var t = 'l:' + code; rtSub(t); var c = RTC.cache[t];
+    if (rtLive(t) && !RTC.dirty[t] && c && Date.now() - c.at < 20000) return Promise.resolve(c.d);
+    RTC.dirty[t] = 0; return Promise.resolve(lg.apply(a, arguments)).then(function(d){ RTC.cache[t] = { d:d, at:Date.now() }; return d; }); };
+  if (ls) a.liveSet = function(code){ var r = ls.apply(a, arguments); Promise.resolve(r).then(function(){ rtPing('l:' + code); }); return r; };
+  if (lm) a.liveSetMany = function(list){ var r = lm.apply(a, arguments); Promise.resolve(r).then(function(){ (list || []).forEach(function(x){ rtPing('l:' + x.code); }); }); return r; };
+  if (il) a.ibList = function(code, kind){ var t = 'i:' + code, ck = t + '|' + kind; rtSub(t); var c = RTC.cache[ck];
+    if (rtLive(t) && !RTC.dirty[t] && c && Date.now() - c.at < 20000) return Promise.resolve(c.d);
+    return Promise.resolve(il.apply(a, arguments)).then(function(d){ RTC.cache[ck] = { d:d, at:Date.now() }; setTimeout(function(){ RTC.dirty[t] = 0; }, 0); return d; }); };
+  if (ia) a.ibAdd = function(code){ var r = ia.apply(a, arguments); Promise.resolve(r).then(function(){ rtPing('i:' + code); }); return r; };
+  if (q) a.q = function(m, p){ var r = q.apply(a, arguments); if (m !== 'GET' && /^club_(kv|scores)\b/.test(String(p || ''))) Promise.resolve(r).then(function(){ if (typeof CLUB !== 'undefined' && CLUB && CLUB.id) rtPing('c:' + CLUB.id); }, function(){}); return r; };
+  return a; }
+(function(){ var _sd = supaDB; supaDB = function(cfg){ var a = _sd.apply(this, arguments); if (cfg && cfg.url && cfg.key && !cfg.fetch && !RTC.cfg) RTC.cfg = { url:cfg.url, key:cfg.key }; return rtWrap(a); }; })();
+setInterval(function(){ try {
+  if (typeof clubOn === 'function' && clubOn()) rtSub('c:' + CLUB.id);
+  if (!LIVEVIEW && canManage()){ if (S.suOn && S.su) rtSub('i:' + S.su); if (S.scOn) rtSub('i:' + liveCode()); }
+} catch(e){} }, 4000);
+try { document.addEventListener('visibilitychange', function(){ if (!document.hidden && !RTC.ws) rtConnect(); }); } catch(e){}
+
+/* ---------- push alerts ---------- */
+var PUSHC = { pub:null, tried:0 };
+function b64u(buf){ var s = '', b = new Uint8Array(buf); for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function u8b64u(s){ s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var r = atob(s), o = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) o[i] = r.charCodeAt(i); return o; }
+function pushName(n){ return String(n || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 80); }
+function pushOK(){ return typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof window.PushManager !== 'undefined' && typeof Notification !== 'undefined' && location.protocol === 'https:'; }
+function pushLoad(){ if (PUSHC.tried) return; PUSHC.tried = 1; var c = rtCfg(); if (!c) return;
+  supaDB({ url:c.url, key:c.key }).q('GET', 'app_cfg?k=eq.push&select=v').then(function(a){ var v = a && a[0] && a[0].v; if (v && v.pub){ PUSHC.pub = v.pub; render(); } }).catch(function(){}); }
+function pushSubscribe(code, name){
+  if (!pushOK()) return Promise.reject(new Error('unsupported'));
+  if (!PUSHC.pub) return Promise.reject(new Error('nokey'));
+  return navigator.serviceWorker.register('sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(reg){
+    return Notification.requestPermission().then(function(p){ if (p !== 'granted') throw new Error('denied');
+      return reg.pushManager.getSubscription().then(function(s){ return s || reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:u8b64u(PUSHC.pub) }); }); }); })
+  .then(function(sub){ var j = sub.toJSON(), c = rtCfg();
+    return supaDB({ url:c.url, key:c.key }).rpc('push_sub', { e:j.endpoint, k:j.keys.p256dh, a:j.keys.auth, c:String(code), n:pushName(name), del:false }).then(function(){ lsSet('pm_push', { c:String(code), n:name }); return true; }); }); }
+function pushUnsub(){ var c = rtCfg(); if (!pushOK()) { lsSet('pm_push', null); return Promise.resolve(); }
+  return navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(s){ if (!s) return;
+    var e = s.endpoint; return s.unsubscribe().then(function(){ if (c) return supaDB({ url:c.url, key:c.key }).rpc('push_sub', { e:e, k:'', a:'', c:'', n:'', del:true }).catch(function(){}); }); })
+  .then(function(){ lsSet('pm_push', null); }); }
+function pushErr(e){ var m = String(e && e.message || e);
+  if (m === 'unsupported') say(L10('This phone/browser cannot get alerts from websites. On iPhone: open the link in Safari → Share → Add to Home Screen, open the app from the home screen, then tap 🔔 again (iOS 16.4 or newer).', 'الموبايل/المتصفح ده مش بيستقبل تنبيهات من المواقع. على الآيفون: افتح اللينك في سفاري ← مشاركة ← إضافة إلى الشاشة الرئيسية، افتح التطبيق من الشاشة الرئيسية ودوس 🔔 تاني (iOS 16.4 أو أحدث).'));
+  else if (m === 'denied') say(L10('Alerts are blocked for this site. Allow notifications in the browser settings, then try again.', 'التنبيهات مقفولة للموقع ده. اسمح بالإشعارات من إعدادات المتصفح وجرّب تاني.'));
+  else if (m === 'nokey') say(L10('Alerts are not set up yet – ask the organizer.', 'التنبيهات لسه متظبطتش – اسأل المنظم.'));
+  else say(L10('Could not turn on alerts: ', 'معرفناش نشغّل التنبيهات: ') + m); }
+/* viewer (live link / "my matches" link): sign this phone up for alerts */
+function viewerNames(d){ var o = {}; Object.keys((d && d.r) || {}).forEach(function(k){ (d.r[k] || []).forEach(function(m){ [m[1], m[2]].forEach(function(t){ String(t || '').split(' & ').forEach(function(n){ n = n.trim(); if (n) o[n] = 1; }); }); }); });
+  return Object.keys(o).sort(function(a, b){ return a.toLowerCase() < b.toLowerCase() ? -1 : 1; }); }
+function pushViewerCard(){
+  if (!LIVEVIEW || !(LIVEVIEW.mode === 'live' || LIVEVIEW.mode === 'me') || !LIVEVIEW.d) return ''; pushLoad(); if (!PUSHC.pub) return '';
+  var code = LIVEVIEW.d.vc || LIVEVIEW.code; if (!code) return ''; var cur = lsGet('pm_push', null), on = cur && cur.c === String(code);
+  var meN = LIVEVIEW.mode === 'me' && LIVEVIEW.p ? LIVEVIEW.p.n : '', names = viewerNames(LIVEVIEW.d);
+  if (on) return '<div class="card pushc">\uD83D\uDD14 ' + tr('Alerts on for') + ' <b class="nt">' + esc(cur.n) + '</b> – ' + tr('you get a notification when you are up, even with the app closed.') + ' ' + btn('\uD83D\uDD15 ' + tr('Stop alerts'), 'A.pushOff()', 'sm ghost') + '</div>';
+  return '<div class="card pushc"><b>\uD83D\uDD14 ' + tr('Get an alert when you are up') + '</b><div class="mut">' + tr('Works even when the app is closed.') + '</div><div class="row">' +
+    (meN ? '<input type="hidden" id="pu_n" value="' + esc(meN) + '"><span class="nt">' + esc(meN) + '</span>' : '<select id="pu_n"><option value="">' + tr('Choose your name') + '</option>' + names.map(function(n){ return '<option' + (pushName(n) === pushName(lsGet('pm_me_name', '')) ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>') +
+    btn('\uD83D\uDD14 ' + tr('Turn on alerts'), 'A.pushMe(' + jsq(String(code)) + ')', 'pri') + '</div></div>'; }
+(function(){ var _vv = viewerView; viewerView = function(){ return _vv.apply(this, arguments) + pushViewerCard(); }; })();
+
+/* organizer: send alerts when a round is about to start */
+function pushTick(){
+  try { if (!S.pushOn || !S.liveOn || !canManage() || !SB || !SB.signedIn() || !S.M.length || !PUSHC.pub) return;
+    var r = currentRound(); if (r == null || r < 0) return; S.pushSent = S.pushSent || {};
+    var mk = function(rr, kind){ var ms = S.M.filter(function(m){ return m.r === rr; }); if (!ms.length) return null;
+      var key = S.tid + ':' + kind + ':' + rr + ':' + ms.map(sigOf).join(','); if (S.pushSent[kind] === key) return null; return { key:key, ms:ms }; };
+    var now = S.M.some(function(m){ return m.r === r && hasScore(S.res[m.id]); }) ? null : mk(r, 'now'), nx = mk(r + 1, 'next'), items = [], tm = function(rr){ return S.st ? ' (~' + fmtMin(rStart(rr)) + ')' : ''; };
+    var add = function(x, rr, label){ if (!x) return; x.ms.forEach(function(m){ var txt = L10('Round ', 'جولة ') + (rr + 1) + tm(rr) + (+S.courts > 1 ? ' · ' + L10('Court ', 'ملعب ') + (m.c + 1) : '') + ': ' + m.t[0].join(' & ') + ' v ' + m.t[1].join(' & ');
+      m.t[0].concat(m.t[1]).forEach(function(n){ items.push({ name:pushName(n), title:label, body:txt }); }); }); };
+    add(now, r, L10('🎾 You are on now', '🎾 دورك دلوقتي')); add(nx, r + 1, L10('⏭ You are up next', '⏭ عليك الدور الجاي'));
+    if (!items.length) return; if (now) S.pushSent.now = now.key; if (nx) S.pushSent.next = nx.key; lsSet('pm_S', S);
+    pushCall({ code:liveCode(), items:items.slice(0, 400), url:location.href.split('#')[0] }).catch(function(){});
+  } catch(e){} }
+function pushCall(body){ var c = rtCfg(); if (!c || !SB) return Promise.reject(new Error('offline'));
+  return Promise.resolve(SB.refresh && SB.refresh()).catch(function(){}).then(function(){ var s = sessGet(); if (!s || !s.access_token) throw new Error('Sign in first');
+    return fetch(String(c.url).replace(/\/+$/, '') + '/functions/v1/notify', { method:'POST', headers:{ apikey:c.key, Authorization:'Bearer ' + s.access_token, 'Content-Type':'application/json' }, body:JSON.stringify(body) }); })
+  .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j; }); }); }
+(function(){ var _ss = saveS, pT = null; saveS = function(){ var r = _ss.apply(this, arguments); if (S && S.pushOn){ clearTimeout(pT); pT = setTimeout(pushTick, 1500); } return r; }; })();
+function pushOrgCard(){ if (!canManage() || BUILD !== 'web') return ''; pushLoad();
+  var ready = !!PUSHC.pub, h = '<label class="cb"><input type="checkbox"' + (S.pushOn ? ' checked' : '') + (ready ? '' : ' disabled') + ' onchange="A.f(\'pushOn\',this.checked?1:0,\'s\',1)"> ' + tr('Send “you are up next” alerts to players’ phones') + '</label>';
+  if (!ready) h += '<div class="mut">' + tr('The platform owner needs to finish the alert setup first (Tools → Alerts setup).') + '</div>';
+  else h += '<p class="mut">' + tr('Players turn alerts on from the live link (Matches → Share → Live view) by choosing their name. Live view must be on.') + (S.pushOn && !S.liveOn ? '</p><div class="warn">' + tr('Turn on Live view so players can sign up and get alerts.') + '</div>' : '</p>');
+  h += '<div class="mut">' + (rtLive('c:' + (CLUB && CLUB.id)) || Object.keys(RTC.joined).length ? '\uD83D\uDFE2 ' + tr('Live updates connected') : '\u26AA ' + tr('Live updates not connected – the app checks every few seconds instead')) + '</div>';
+  return crd('\uD83D\uDD14 ' + tr('Player alerts & live updates'), h); }
+function pushSetupCard(){ if (!ADMIN || BUILD !== 'web') return ''; pushLoad();
+  var h = '<p class="mut">' + tr('One-time setup for alerts when the app is closed. Follow the steps in SETUP-ALERTS.md (in the upload package).') + '</p>' +
+    '<div>' + (PUSHC.pub ? '\u2705 ' + tr('Public key saved') + ' <code class="nt">' + esc(PUSHC.pub.slice(0, 18)) + '…</code>' : '\u26AA ' + tr('No keys yet') ) + '</div>' +
+    '<div class="row">' + btn('\uD83D\uDD11 ' + (PUSHC.pub ? tr('Make new keys') : tr('Make alert keys')), 'A.pushKeys()', PUSHC.pub ? 'sm ghost' : 'pri') + (PUSHC.pub ? btn('\uD83E\uDDEA ' + tr('Send a test alert to this phone'), 'A.pushTest()', 'sm') : '') + '</div>';
+  return crd('\uD83D\uDD14 ' + tr('Alerts setup (platform owner)'), h); }
+(function(){ var _vt = vTools; vTools = function(){ return pushOrgCard() + _vt.apply(this, arguments) + pushSetupCard(); }; if (typeof VIEWS !== 'undefined') VIEWS.tools = vTools; })();
+Object.assign(A, {
+  pushMe:function(code){ var el = $('pu_n'), n = el ? el.value : ''; if (!n){ say(tr('Choose your name')); return; } lsSet('pm_me_name', n);
+    pushSubscribe(code, n).then(function(){ toast(tr('Alerts on')); render(); }).catch(pushErr); },
+  pushOff:function(){ pushUnsub().then(function(){ toast(tr('Alerts off')); render(); }); },
+  pushKeys:function(){ if (!ADMIN) return; if (PUSHC.pub && !ask(tr('New keys stop alerts on every phone that already signed up (they must turn alerts on again). Continue?'))) return;
+    if (!window.crypto || !crypto.subtle){ say('This browser cannot make keys'); return; }
+    crypto.subtle.generateKey({ name:'ECDSA', namedCurve:'P-256' }, true, ['sign', 'verify']).then(function(kp){ return Promise.all([crypto.subtle.exportKey('raw', kp.publicKey), crypto.subtle.exportKey('jwk', kp.privateKey)]); })
+    .then(function(x){ var pub = b64u(x[0]), priv = x[1].d;
+      return SB.q('POST', 'app_cfg?on_conflict=k', [{ k:'push', v:{ pub:pub, at:Date.now() } }], { Prefer:'resolution=merge-duplicates,return=minimal' }).then(function(){ PUSHC.pub = pub; render();
+        var txt = 'VAPID_PUBLIC=' + pub + '\nVAPID_PRIVATE=' + priv + '\nVAPID_SUBJECT=mailto:' + ((SB.email && SB.email()) || 'you@example.com');
+        dlgShow({ title:'\uD83D\uDD11 ' + tr('Alert keys'), html:'<p>' + esc(L10('Add these 3 secrets in Supabase → Edge Functions → Secrets now. The private key is shown only once – do not send it to anyone.', 'ضيف الـ 3 secrets دول في Supabase ← Edge Functions ← Secrets دلوقتي. المفتاح الخاص بيظهر مرة واحدة بس – متبعتوش لحد.')) + '</p><textarea readonly rows="6" dir="ltr" style="width:100%;font-family:monospace;font-size:12px">' + esc(txt) + '</textarea>',
+          ok:tr('Copy'), cancel:tr('Close'), onOk:function(){ copyText(txt); toast(tr('Copied')); } }); }); })
+    .catch(function(e){ say('Could not save the key: ' + (e && e.message || e)); }); },
+  pushTest:function(){ var uidv = SB && SB.uid && SB.uid(); if (!uidv){ say('Sign in first'); return; }
+    pushSubscribe('test_' + uidv, '__test__').then(function(){ return pushCall({ test:1 }); }).then(function(j){ toast(j && j.sent ? tr('Test alert sent') : tr('Nothing sent – check the function logs')); }).catch(function(e){ if (/unsupported|denied|nokey/.test(String(e && e.message))) pushErr(e); else say(L10('Test failed: ', 'التجربة فشلت: ') + (e && e.message || e)); }); }
+});
+(function(){ var O = {
+"Alerts on for":"التنبيهات شغالة لـ","you get a notification when you are up, even with the app closed.":"هيجيلك إشعار لما دورك ييجي، حتى والتطبيق مقفول.","Stop alerts":"وقّف التنبيهات",
+"Get an alert when you are up":"خلّي الموبايل ينبهك لما دورك ييجي","Works even when the app is closed.":"بتشتغل حتى والتطبيق مقفول.","Choose your name":"اختار اسمك","Turn on alerts":"شغّل التنبيهات",
+"Alerts on":"التنبيهات اشتغلت","Alerts off":"التنبيهات اتقفلت",
+"Send “you are up next” alerts to players’ phones":"ابعت تنبيه «عليك الدور» على موبايلات اللاعيبة",
+"The platform owner needs to finish the alert setup first (Tools → Alerts setup).":"صاحب المنصة لازم يخلّص ضبط التنبيهات الأول (الأدوات ← ضبط التنبيهات).",
+"Players turn alerts on from the live link (Matches → Share → Live view) by choosing their name. Live view must be on.":"اللاعيبة بيشغّلوا التنبيهات من لينك العرض المباشر باختيار اسمهم. لازم العرض المباشر يكون شغال.",
+"Turn on Live view so players can sign up and get alerts.":"شغّل العرض المباشر عشان اللاعيبة يقدروا يشتركوا ويجيلهم تنبيهات.",
+"Live updates connected":"التحديث المباشر شغال","Live updates not connected – the app checks every few seconds instead":"التحديث المباشر مش متوصل – التطبيق بيشيّك كل كام ثانية بدل كده",
+"Player alerts & live updates":"تنبيهات اللاعيبة والتحديث المباشر",
+"One-time setup for alerts when the app is closed. Follow the steps in SETUP-ALERTS.md (in the upload package).":"ضبط لمرة واحدة للتنبيهات والتطبيق مقفول. اتبع الخطوات في SETUP-ALERTS.md (في ملف الرفع).",
+"Public key saved":"المفتاح العام اتحفظ","No keys yet":"لسه مفيش مفاتيح","Make new keys":"اعمل مفاتيح جديدة","Make alert keys":"اعمل مفاتيح التنبيهات",
+"Send a test alert to this phone":"ابعت تنبيه تجربة للموبايل ده","Alerts setup (platform owner)":"ضبط التنبيهات (صاحب المنصة)",
+"New keys stop alerts on every phone that already signed up (they must turn alerts on again). Continue?":"المفاتيح الجديدة بتوقف التنبيهات على كل الموبايلات المشتركة (لازم يشغلوها تاني). تكمّل؟",
+"Test alert sent":"تنبيه التجربة اتبعت","Alert keys":"مفاتيح التنبيهات","Nothing sent – check the function logs":"متبعتش حاجة – شوف سجل الـ function"
+}; for (var k in O) if (!AR[k]) AR[k] = O[k]; AR_RE = null; })();
+wrapActs(A); gateActs(A);
+
 /* ===== boot.js ===== */
 function boot(){ if (window.X3_FRAMED) return;
     loadLocal(); initDB(); clubInit(); applyTheme(); try { loadClubsPub(); applyBrand(); plansLoad(); } catch(e){}
