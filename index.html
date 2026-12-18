@@ -11,11 +11,11 @@
 <meta name="theme-color" content="#0a1330" media="(prefers-color-scheme: dark)">
 <title>Contra Pared Club · Session Manager</title>
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://contraparedclub.github.io/">
+<link rel="canonical" href="https://contra-pared-padel-dub.github.io/Contra-Pared-Padel-Club/">
 <!-- SEARCH CONSOLE: paste your verification tag here (Search Console → Add property → URL prefix → HTML tag), e.g.
 <meta name="google-site-verification" content="PASTE-YOUR-TOKEN-HERE"> -->
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Contra Pared Club","url":"https://contraparedclub.github.io/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","inLanguage":["en","ar"],"description":"Run padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"image":"https://contraparedclub.github.io/icons/icon-512.png"},{"@type":"SportsOrganization","name":"Contra Pared Club","sport":"Padel","url":"https://contraparedclub.github.io/","logo":"https://contraparedclub.github.io/icons/icon-512.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Contra Pared Club","url":"https://contra-pared-padel-dub.github.io/Contra-Pared-Padel-Club/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","inLanguage":["en","ar"],"description":"Run padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"image":"https://contra-pared-padel-dub.github.io/Contra-Pared-Padel-Club/icons/icon-512.png"},{"@type":"SportsOrganization","name":"Contra Pared Club","sport":"Padel","url":"https://contra-pared-padel-dub.github.io/Contra-Pared-Padel-Club/","logo":"https://contra-pared-padel-dub.github.io/Contra-Pared-Padel-Club/icons/icon-512.png"}]}</script>
 <meta name="description" content="Run padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages – in English and Arabic.">
 <meta name="application-name" content="Contra Pared Club">
 <meta name="apple-mobile-web-app-title" content="Contra Pared">
@@ -23,8 +23,8 @@
 <meta property="og:site_name" content="Contra Pared Club">
 <meta property="og:title" content="Contra Pared Club · Session Manager">
 <meta property="og:description" content="Fair padel schedules, live scores, rankings and club pages.">
-<meta property="og:url" content="https://contraparedclub.github.io/">
-<meta property="og:image" content="https://contraparedclub.github.io/icons/icon-512.png">
+<meta property="og:url" content="https://contra-pared-padel-dub.github.io/Contra-Pared-Padel-Club/">
+<meta property="og:image" content="https://contra-pared-padel-dub.github.io/Contra-Pared-Padel-Club/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Contra Pared Club logo">
@@ -287,6 +287,7 @@ main .fld,main .grid2>*,main .grid3>*{min-width:0}
 main .card,main section{overflow-wrap:anywhere;min-width:0}
 main .pre{overflow-wrap:anywhere}
 @media (max-width:360px){main .grid3{grid-template-columns:1fr 1fr}}
+.sp{margin:8px 0}.spsel{width:100%;max-width:100%;font-size:15px;min-height:42px}.spq{width:100%;max-width:100%;margin:6px 0;min-height:40px}.spl{max-height:260px;overflow-y:auto;overscroll-behavior:contain}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -1727,7 +1728,7 @@ function vSetup(){
     return '<span class="chip' + (inc[normName(n)] ? ' on' : '') + '"><b onclick="A.chip(' + jsq(n) + ')">' + av(n) + nm(n) + (r.lv ? ' <small>' + esc(r.lv) + '</small>' : '') + '</b><i onclick="A.rmR(' + jsq(n) + ')">✕</i></span>'; }).join('');
   h += crd('👥 Players · ' + S.P.length, '<div class="row">' + btn('📋 Paste list', 'A.pasteList()', 'pri') + btn('🧹 Clean list', 'A.cleanRaw()') + btn('🗑 Clear', 'A.clearRaw()', 'ghost') + '</div>' +
     '<textarea id="raw" rows="7" dir="auto" placeholder="Ahmed, L&#10;Omar, R&#10;Sara, F, W" oninput="A.raw(this.value)" onchange="A.raw(this.value,1)">' + esc(S.raw) + '</textarea>' +
-    attendSuggest() + idCard() + (chips ? '<div class="chips">' + chips + '</div>' : '') + (UI.simple ? '' : suCard()) +
+    attendSuggest() + idCard() + savedPick(inc, chips) + (UI.simple ? '' : suCard()) +
     '<details class="sub"><summary>➕ Save a player</summary><div class="row addp"><input id="np_n" type="text" placeholder="Name"><select id="np_s"><option value="F">Flexible</option><option value="L">Left</option><option value="R">Right</option></select><select id="np_g"><option value="">–</option><option value="M">M</option><option value="W">W</option></select>' +
     '<select id="np_l"><option value="">Level</option>' + LVL_OPTS.map(function(v){ return '<option>' + v + '</option>'; }).join('') + '</select>' + btn('Add', 'A.addR()', 'pri') + '</div></details>');
   /* format */
@@ -7181,6 +7182,30 @@ function timesCard(){
 }; for (var k in O) AR[k] = O[k]; AR_RE = null; })();
 wrapActs(A); gateActs(A);
 
+/* one-time rename: clubs still called "X3 Padel Club" become "Contra Pared Club" */
+(function(){ var _cl = clubLoad, NEWN = 'Contra Pared Club', OLD = /^\s*x3\s*padel(\s*club)?\s*$/i;
+  clubLoad = function(){ return _cl.apply(this, arguments).then(function(r){
+    try { if (CLUB && CLUB.id && OLD.test(CLUB.name || '') && (CLUB.role === 'owner' || ADMIN) && SB && SB.signedIn()){
+      CLUB.name = NEWN; saveClub(); if (typeof applyBrand === 'function') applyBrand(); if (typeof render === 'function') render();
+      SB.q('PATCH', 'clubs?id=eq.' + CLUB.id, { name:NEWN }, { Prefer:'return=minimal' }).then(function(){ if (typeof pubPush === 'function') pubPush(1); }).catch(function(){}); }
+      else if (CLUB && OLD.test(CLUB.name || '')){ CLUB.name = NEWN; saveClub(); }
+    } catch(e){} return r; }); };
+  try { var c = lsGet('pm_club', null); if (c && OLD.test(c.name || '')){ c.name = NEWN; lsSet('pm_club', c); if (typeof CLUB !== 'undefined' && CLUB) CLUB.name = NEWN; } } catch(e){}
+})();
+
+/* saved players: a dropdown to add one, and the full list folded away with a search box (works with hundreds of players) */
+function savedPick(inc, chips){
+  var all = Object.keys(R); if (!all.length) return '';
+  var out = all.filter(function(n){ return !inc[normName(n)]; }).sort(function(a, b){ return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  var sel = '<select class="spsel" aria-label="' + esc(tr('Add a saved player')) + '" onchange="if(this.value){A.chip(this.value);}"><option value="">➕ ' + esc(tr('Add a saved player')) + ' (' + out.length + ')</option>' +
+    out.map(function(n){ var r = R[n]; return '<option value="' + esc(n) + '">' + esc(n) + (r && r.lv ? ' · ' + esc(r.lv) : '') + '</option>'; }).join('') + '</select>';
+  return '<div class="sp">' + sel + '<details class="sub"' + (UI.spOpen ? ' open' : '') + ' ontoggle="UI.spOpen=this.open"><summary>\uD83D\uDCC7 ' + tr('All saved players') + ' (' + all.length + ')</summary>' +
+    '<input type="search" class="spq" dir="auto" placeholder="\uD83D\uDD0D ' + esc(tr('Search')) + '" oninput="spFilter(this)">' +
+    '<div class="chips spl">' + chips + '</div></details></div>';
+}
+function spFilter(el){ var q = normName(el.value || ''), box = el.parentNode.querySelector('.spl'); if (!box) return;
+  [].forEach.call(box.children, function(c){ c.style.display = !q || normName(c.textContent).indexOf(q) >= 0 ? '' : 'none'; }); }
+(function(){ var O = { "Add a saved player":"ضيف لاعب محفوظ", "All saved players":"كل اللاعيبة المحفوظين" }; for (var k in O) if (!AR[k]) AR[k] = O[k]; if (!AR['Search']) AR['Search'] = 'دوّر'; AR_RE = null; })();
 /* ===== boot.js ===== */
 function boot(){ if (window.X3_FRAMED) return;
     loadLocal(); initDB(); clubInit(); applyTheme(); try { loadClubsPub(); applyBrand(); plansLoad(); } catch(e){}
