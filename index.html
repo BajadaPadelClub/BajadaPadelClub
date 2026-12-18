@@ -290,6 +290,83 @@ main .pre{overflow-wrap:anywhere}
 .sp{margin:8px 0}.spsel{width:100%;max-width:100%;font-size:15px;min-height:42px}.spq{width:100%;max-width:100%;margin:6px 0;min-height:40px}.spl{max-height:260px;overflow-y:auto;overscroll-behavior:contain}
 .tpls{margin:6px 0}.nowc{border:1px solid var(--acc);border-radius:14px;padding:10px 12px;margin:8px 0;background:color-mix(in srgb,var(--acc) 8%,var(--card))}.nwh{font-weight:800;margin-bottom:4px}.nwh.nx{margin-top:10px;opacity:.85}.nwl{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-top:1px solid var(--bd);min-width:0;flex-wrap:wrap}.nwc{font-weight:700;min-width:62px;color:var(--acc)}.nwt{flex:1 1 200px;min-width:0;font-size:16px;overflow-wrap:anywhere}.nwt i{opacity:.6;font-style:normal}.nwr{margin-top:6px}.me{color:var(--acc);text-decoration:underline}
 .pushc .row{align-items:center}.pushc select{max-width:100%}
+/* ===== v17 ===== */
+body.nav5 nav#nav{flex-wrap:nowrap;overflow:hidden}
+body.nav5 nav#nav button{flex:1 1 0;min-width:0;font-size:11.5px;padding:8px 2px 9px}
+body.nav5 nav#nav button .ic{font-size:21px;line-height:1.2}
+body.nav5 nav#nav button span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding:4px;background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:var(--sh);position:sticky;top:6px;z-index:15}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:1 0 auto;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;min-height:38px}
+.subnav button.on{background:var(--acc);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--acc) 40%,transparent)}
+.subnav button:focus-visible,nav#nav button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:2px}
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:30px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"\25BE";margin-inline-start:auto;color:var(--mut);transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(180deg)}
+details.fold[open]>summary{margin-bottom:10px}
+.thgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.thb{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:10px;border-radius:14px;border:2px solid var(--bd);background:var(--in);color:var(--tx);font:inherit;font-size:14px;cursor:pointer;text-align:start}
+.thb.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,transparent)}
+.thp{display:flex;gap:4px}.thp i{width:22px;height:22px;border-radius:6px;border:1px solid rgba(127,127,127,.35)}
+.th-auto .thp i:nth-child(1){background:#f3f6f9}.th-auto .thp i:nth-child(2){background:#0a1330}.th-auto .thp i:nth-child(3){background:var(--acc)}
+.th-light .thp i:nth-child(1){background:#f3f6f9}.th-light .thp i:nth-child(2){background:#fff}.th-light .thp i:nth-child(3){background:var(--acc)}
+.th-dark .thp i:nth-child(1){background:#0a1330}.th-dark .thp i:nth-child(2){background:#122046}.th-dark .thp i:nth-child(3){background:var(--acc)}
+.th-oled .thp i:nth-child(1){background:#000}.th-oled .thp i:nth-child(2){background:#111}.th-oled .thp i:nth-child(3){background:var(--acc)}
+.th-sand .thp i:nth-child(1){background:#f6efe3}.th-sand .thp i:nth-child(2){background:#fffaf2}.th-sand .thp i:nth-child(3){background:var(--acc)}
+.th-court .thp i:nth-child(1){background:#062a1f}.th-court .thp i:nth-child(2){background:#0b3b2c}.th-court .thp i:nth-child(3){background:var(--acc)}
+.th-clay .thp i:nth-child(1){background:#2a1410}.th-clay .thp i:nth-child(2){background:#3b1f18}.th-clay .thp i:nth-child(3){background:var(--acc)}
+.swrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.swrow .sw{width:38px;height:38px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd);cursor:pointer}
+.swrow .sw.on{box-shadow:0 0 0 3px var(--tx)}
+.swc{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);cursor:pointer}
+.swc input{width:38px;height:38px;border:0;padding:0;background:none;cursor:pointer}
+.wrapseg{flex-wrap:wrap}
+:root[data-theme=oled]{--bg:#000;--card:#0d0d0f;--tx:#f1f5f9;--mut:#9aa4b2;--bd:#1f2430;--in:#050507;--sh:none}
+:root[data-theme=sand]{--bg:#f6efe3;--card:#fffaf2;--tx:#2b2118;--mut:#7a6a58;--bd:#e8dcc8;--in:#fbf5ea;--sh:0 4px 18px rgba(80,60,30,.10)}
+:root[data-theme=court]{--bg:#062a1f;--card:#0b3b2c;--tx:#e7f5ee;--mut:#9cc4b2;--bd:#155240;--in:#07301f;--sh:0 4px 18px rgba(0,0,0,.35)}
+:root[data-theme=clay]{--bg:#2a1410;--card:#3b1f18;--tx:#fbe9e2;--mut:#d3ab9d;--bd:#5a3127;--in:#2f1712;--sh:0 4px 18px rgba(0,0,0,.35)}
+:root[data-hc="1"]{--mut:var(--tx);--bd:color-mix(in srgb,var(--tx) 45%,transparent)}
+:root[data-hc="1"] .btn{border-width:2px}
+:root[data-bgfx=off] body{background-image:none}
+:root[data-motion=off] *{animation:none!important;transition:none!important}
+:root[data-size=s] main{zoom:.92}:root[data-size=l] main{zoom:1.1}:root[data-size=xl] main{zoom:1.22}
+:root[data-dens=compact] .card{padding:10px;margin-bottom:8px}:root[data-dens=compact] .row{gap:6px}
+:root[data-shape=soft] .card,:root[data-shape=soft] .btn,:root[data-shape=soft] input,:root[data-shape=soft] select,:root[data-shape=soft] textarea{border-radius:8px}
+:root[data-shape=sharp] .card,:root[data-shape=sharp] .btn,:root[data-shape=sharp] input,:root[data-shape=sharp] select,:root[data-shape=sharp] textarea,:root[data-shape=sharp] .chip,:root[data-shape=sharp] .subnav,:root[data-shape=sharp] .subnav button{border-radius:3px}
+@media (prefers-reduced-motion:reduce){:root:not([data-motion=on]) *{animation:none!important}}
+.rdone{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:0 0 8px;padding:8px 10px}
+.rdone>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px}
+.rdone>summary::-webkit-details-marker{display:none}
+.rdone>summary::after{content:"\25BE";margin-inline-start:auto;color:var(--mut)}
+.rdone[open]>summary::after{transform:rotate(180deg)}
+.rdone[open]>summary{margin-bottom:8px}
+.rsl{color:var(--mut);min-width:0;overflow-wrap:anywhere}.rsl b{color:var(--tx)}.rss{font-weight:800;color:var(--acc);margin:0 2px}
+details.idc>summary{cursor:pointer;list-style:none}details.idc>summary::-webkit-details-marker{display:none}
+details.scr{margin-top:10px}details.scr>summary{font-weight:700}
+@media (max-width:420px){.subnav button{padding:8px 9px;font-size:13px}}
+.btn.pri,.badge,.lss .p,.seg button.on,.rb.plus,.rp,.subnav button.on,#micFab{color:var(--onacc,#fff)!important}
+header.hd>div:nth-child(2){min-width:0;flex:1 1 auto}
+header.hd .t1{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+header.hd .t2{overflow:hidden;text-overflow:ellipsis}
+header.hd .sp{display:none}
+@media (max-width:400px){header.hd{gap:8px;padding:10px}header.hd img{width:42px;height:42px}header.hd .btn.sm{padding:5px 7px}}
+.gs .gsh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.gs .gsh .btn{margin-inline-start:auto}
+.gsr{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--bd)}.gsr>span:nth-child(2){flex:1 1 auto;min-width:0}.gsr .mut{flex:0 1 auto;font-size:13px;text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40%}
+.gsi{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--bd);font-size:13px;flex:0 0 24px}
+.gsr.ok .gsi{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}.gsr.ok>span:nth-child(2){opacity:.7}
+.card.empty{text-align:center;padding:28px 16px}.card.empty .eic{font-size:44px;margin-bottom:6px}.card.empty .row{justify-content:center}
+.lvh h2{margin:6px 0 2px}.livedot{color:#ef4444;font-weight:800;font-size:13px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.sm2{font-size:12px;margin-top:4px}
+.follow select{flex:1 1 200px;min-width:0}
+.lvm{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--bd);font-size:15px;min-width:0;overflow-wrap:anywhere}
+.lvm .lsc{color:var(--acc);font-weight:900;min-width:28px;text-align:center}.lvm .wn{font-weight:800}.lvm.done{opacity:.85}
+.lvnow{border:2px solid var(--acc)}.lvr{margin:10px 0}
+tr.mer td{background:color-mix(in srgb,var(--acc) 16%,transparent);font-weight:700}
+b.me{color:var(--acc)}
+.lookm .seg button{flex:1 1 auto}
+#plk{flex:1 1 160px;min-width:0}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -1772,9 +1849,8 @@ function vSetup(){
   h += '<div class="row big">' + btn('⚡ Generate schedule', 'A.gen()', 'pri') + btn('🔀 Reshuffle', 'A.gen(1)') + '</div>';
   if (UI.simple) return h + fairCard();
   h += planCard() + fairCard();
-  h += crd('📅 Date & booking', '<div class="grid2">' + fld('Date', inp('date', S.date, 'date')) + fld('Start time', inp('st', S.st, 'time')) + '</div>' +
-    fld('Court booked', seg('booked', S.booked, [[0, '⏳ Not yet'], [1, '✅ Booked']])) +
-    '<div class="row">' + btn('📆 Add to calendar', 'A.ics()', 'sm') + btn('⭐ Save as template', 'A.tplSave()', 'sm') + btn('🔔 Alerts', 'A.notifyAsk()', 'sm ghost') + '</div>');
+  h += crd('📅 Date & booking', '<div class="grid2">' + fld('Date', inp('date', S.date, 'date')) + fld('Court booked', seg('booked', S.booked, [[0, '⏳ Not yet'], [1, '✅ Booked']])) + '</div>' +
+    '<div class="row">' + btn('📆 Add to calendar', 'A.ics()', 'sm') + '</div>');
   if (canManage()) h += feeCard(0);
   /* more settings */
   var pt = S.points;
@@ -1860,7 +1936,7 @@ function vMatches(){
   S.pre.forEach(function(p, i){ if (p.rd != null && (p.ph == null || p.ph === ph) && !p.f) (logR[p.rd] = logR[p.rd] || []).push([p, i]); });
   var rs = Object.keys(byR).concat(Object.keys(logR)).map(Number).filter(function(v, i, a){ return a.indexOf(v) === i; }).sort(function(a, b){ return a - b; });
   if (!rs.length) h += crd('', '<p class="mut">No schedule yet. Go to Setup and press Generate schedule.</p>');
-  rs.forEach(function(r){
+  rs.forEach(function(r){ var h0 = h; h = '';
     var ms = (byR[r] || []).sort(function(a, b){ return a.c - b.c; }), lg = logR[r] || [], playing = {};
     ms.forEach(function(m){ m.t[0].concat(m.t[1]).forEach(function(n){ playing[n] = 1; }); }); lg.forEach(function(x){ x[0].t[0].concat(x[0].t[1]).forEach(function(n){ playing[n] = 1; }); });
     var rest = act().map(function(p){ return p.n; }).filter(function(n){ return !playing[n] && (r < openRound() || availAt(n, r)); });
@@ -1871,9 +1947,10 @@ function vMatches(){
       var sc = hasScore(S.res[m.id]); return mcard(m.id, m.t, { court:(+S.courts > 1 ? 'Court ' + (m.c + 1) : ''), fl:m.fl, del:(sc || !canManage()) ? '' : btn('✎', 'A.editM(' + jsq(m.id) + ')', 'sm ghost') }); }).join('') +
       lg.map(function(x){ return logCard(x[0], x[1]); }).join('') + '</div>';
     h += roundBar(r); if (r === currentRound()) h += nextUpLine(r);
+    h = h0 + rndWrap(r, ms, h);
   });
       h += '<div class="row big">' + (isOnDemand() && S.M.length ? btn('➕ Next round', 'A.next()', 'pri') : '') + (act().length >= 4 && canManage() ? btn('➕ Add more matches', 'A.moreDlg()', isOnDemand() ? '' : 'pri') : '') + (canManage() ? btn('📝 Add a played match', 'A.tab(\'log\')') : '') + '</div>';
-  h += '<div class="row">' + btn('📢 Announce', 'A.announce()') + btn('📺 Court display', 'A.dispOpen()') + btn('🖼 Share schedule', 'A.shareSched()') + (canManage() ? btn('🔁 Change format', 'A.chgFmt()') : '') + '</div>';
+  h += '<details class="card fold mact"><summary><b>📤 ' + tr('Share & more') + '</b></summary><div class="row">' + btn('📢 Announce', 'A.announce()') + btn('📺 Court display', 'A.dispOpen()') + btn('🖼 Share schedule', 'A.shareSched()') + (canManage() ? btn('🔁 Change format', 'A.chgFmt()') : '') + '</div></details>';
   return h;
 }
 
@@ -1948,7 +2025,7 @@ function vBoard(){
   var ps = pairStats(gl); if (ps.length && S.fmt !== 'fx') h += crd('👯 Pair statistics', '<div class="tw"><table class="st"><thead><tr><th class="l">Pair</th><th>M</th><th>W-L</th><th>Diff</th><th>Pts</th></tr></thead><tbody>' + ps.slice(0, 20).map(function(p){ return '<tr><td class="l">' + nm(p.n) + '</td><td>' + p.m + '</td><td>' + p.w + '-' + p.l + '</td><td>' + (p.gd > 0 ? '+' : '') + p.gd + '</td><td>' + p.pts + '</td></tr>'; }).join('') + '</tbody></table></div>');
   h += scCard();
   if (canManage()) h += crd('📡 Live view & player pages', '<p class="mut">' + (BUILD === 'apk' ? 'Website version only.' : BUILD === 'web' ? 'Needs the online database.' : '') + '</p><div class="row">' + btn(S.liveOn ? '⏹ Stop' : '▶ Start', 'A.liveT()', S.liveOn ? 'danger' : 'pri') + btn('Copy link', 'A.copy(liveLink())') + btn('📺 Display link', 'A.copy(linkFor(\'disp\',{c:liveCode()}))', 'ghost') + '</div>' + (S.liveOn ? '<div id="qr" class="qr">' + qrSvg(liveLink()) + '</div>' +
-    '<details class="sub"><summary>👤 ' + 'Player links' + '</summary>' + act().map(function(p){ return '<div class="pre">' + pn(p.n) + ' <span class="acts">' + btn('🔗', 'A.copy(meLink(' + jsq(p.n) + '))', 'sm ghost') + btn('💬', 'A.sendMe(' + jsq(p.n) + ')', 'sm ghost') + '</span></div>'; }).join('') + '<div class="row">' + btn('📤 Send all links', 'A.sendAllMe()', 'sm') + '</div></details>' : ''));
+    '<details class="sub"><summary>👤 ' + 'Player links' + '</summary><div class="row"><select id="plk">' + act().map(function(p){ return '<option value="' + esc(p.n) + '">' + esc(p.n) + '</option>'; }).join('') + '</select>' + btn('🔗 ' + tr('Copy link'), 'A.copy(meLink($(\'plk\').value))', 'sm') + btn('💬 WhatsApp', 'A.sendMe($(\'plk\').value)', 'sm') + '</div><div class="row">' + btn('📤 Send all links', 'A.sendAllMe()', 'sm') + '</div></details>' : ''));
   h += crd('📤 Share results', '<div class="row">' + btn('🖼 Share results picture', 'A.shareRes()', 'pri') + btn('Copy ranking', 'A.copyRank()') + '</div>');
   return h;
 }
@@ -2146,15 +2223,13 @@ function vInsightsNight(){
 /* ---------- Tools ---------- */
 var TM = { left:600, run:0, min:10, h:null, wl:null };
 function vTools(){
-  var h = vRecapCard() + crd('⏲ Round timer', '<div class="timer" id="tmr">' + tfmt(TM.left) + '</div><div class="row">' + btn(TM.run ? '⏸ Pause' : '▶ Start', 'A.tmr()', 'pri') + btn('↺ Reset', 'A.tmrR()') + '</div><div class="row">' + [[180, '🔥 3:00'], [90, '↔ 1:30'], [120, '☕ 2:00'], [20, '⏸ 0:20']].map(function(p){ return btn(p[1], 'A.tmrP(' + p[0] + ')', 'sm ghost'); }).join('') + '<input type="number" value="' + TM.min + '" style="max-width:90px" onchange="TM.min=+this.value;A.tmrR()"> <span class="mut">min</span></div>');
+  var h = '';
   var pl = act(), n = pl.length, cost = +S.cost || 0, nsf = +S.nsf || 0, absN = S.P.filter(function(p){ return S.abs[p.n]; }).length;
   var per = n ? (cost - nsf * absN) / n : 0;
-  h += feeCard(1);
       h = vPlatform() + vUsers() + vClub() + h; if (role() === 'owner') h += vPayments() + resetCard();
   h += crd('🧩 App', '<div class="row">' + btn(UI.simple ? '🧑‍💼 Full mode' : '🙂 Simple mode', 'A.simple()') + btn('🧭 Guided tour', 'A.tour()') + btn('🔔 Alerts', 'A.notifyAsk()') + '</div>' + fld('Referee PIN (to unlock after hand-back)', '<input type="number" inputmode="numeric" value="' + esc(X.pin) + '" placeholder="none" onchange="X.pin=this.value;saveX()">'));
-  h += crd('🤖 Smart input' + (hasAI() ? '' : ' <span class="tag dim">needs Claude</span>'), '<textarea id="smart" rows="5" dir="auto" placeholder="Ahmed and Omar beat Ali and Hima 6-3"></textarea><div class="row">' + btn('🎙 Dictate', 'A.dict()') + btn('👥 Fill players', 'A.aiPlayers()', 'pri') + btn('📝 Add results to Log', 'A.aiResults()') + '</div><div class="row">' + btn('📣 Match report (English)', 'A.aiReport(\'en\')') + btn('📣 Match report (Egyptian Arabic)', 'A.aiReport(\'ar\')') + '</div><div id="aiOut" class="mut"></div>');
+  if (hasAI()) h += crd('🤖 Smart input' + (hasAI() ? '' : ' <span class="tag dim">needs Claude</span>'), '<textarea id="smart" rows="5" dir="auto" placeholder="Ahmed and Omar beat Ali and Hima 6-3"></textarea><div class="row">' + btn('🎙 Dictate', 'A.dict()') + btn('👥 Fill players', 'A.aiPlayers()', 'pri') + btn('📝 Add results to Log', 'A.aiResults()') + '</div><div class="row">' + btn('📣 Match report (English)', 'A.aiReport(\'en\')') + btn('📣 Match report (Egyptian Arabic)', 'A.aiReport(\'ar\')') + '</div><div id="aiOut" class="mut"></div>');
   h += crd('📤 Export', '<div class="row">' + btn('Copy standings CSV', 'A.csv(0,0)') + btn('Copy matches CSV', 'A.csv(1,0)') + btn('Save standings.csv', 'A.csv(0,1)') + btn('Save matches.csv', 'A.csv(1,1)') + btn('📗 Excel (all data)', 'A.xlsx()', 'pri') + '</div>');
-  h += crd('🎨 Theme', '<div class="row">' + ['auto', 'light', 'dark'].map(function(t){ return btn({ auto:'Auto', light:'Light', dark:'Dark' }[t], 'A.theme(\'' + t + '\')', UI.theme === t ? 'on' : ''); }).join('') + '</div><div class="row">' + ['#3b82f6', '#10b981', '#f97316', '#a855f7', '#ec4899'].map(function(c){ return '<button class="sw' + (UI.acc === c ? ' on' : '') + '" style="background:' + c + '" onclick="A.acc(\'' + c + '\')" aria-label="' + c + '"></button>'; }).join('') + '</div>');
   return h;
 }
 function tfmt(s){ s = Math.max(0, Math.round(s)); return ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
@@ -2177,32 +2252,32 @@ function vLiveView(d){
 
 /* ---------- Help (how to use) ---------- */
 var HELP = {
- en:[['Quick start','1. Setup → 📋 Paste list (copy the names from WhatsApp first) or tap saved players.\n2. Choose the format, courts and how matches end.\n3. ⚡ Generate schedule.\n4. Matches → type the games of each team (or tap Top won / Bottom won).\n5. Board shows the live standings. History → Archive at the end of the night.'],
+ en:[['Where is everything','⚙️ Session: templates, players, format, times, fees and the schedule.\n🎾 Play: matches, attendance, round timer and the match log.\n🏆 Results: standings, awards, finals, live view and score-entry links.\n🏟 Club: club page, history and archive, league and insights.\n☰ More: appearance, tools (users, backup, export, alerts), formats guide and help.'],['Quick start','1. Session → 📋 Paste list (copy the names from WhatsApp first) or tap saved players.\n2. Choose the format, courts and how matches end.\n3. ⚡ Generate schedule.\n4. Play → Matches → type the games of each team (or tap Top won / Bottom won).\n5. Results → Board shows the live standings. Club → History → Archive at the end of the night.'],
   ['Player list','One name per line. Numbers, emojis and hidden WhatsApp marks are removed automatically. Optional after a comma: side L / R / F (flexible) and M / W (only for Mixed). Example: Ahmed, L'],
   ['Fixed teams','Pick 2 players and press ➕ Add team (add a 3rd for a trio). Everyone else is paired automatically. A floater has no fixed partner: he plays every team once with a partner borrowed from a resting team. With an odd number, one player becomes the floater automatically.'],
-  ['Change the format in the middle of a session','Just choose another format in Setup. Played matches are kept as “Stage 1”, their points stay in the standings, and the new schedule continues the rotation: players who played less or rested longer play first. Add or remove players, then ⚡ Generate schedule. Board → Standings lets you see all stages together or each stage alone.'],
-  ['Add a match that was played outside the schedule','Log → choose the 4 players, the score and the round. By default it goes into the next round after the last scored round. All rounds that have scores stay; the rounds after are rebuilt around the new match, so rotation stays fair. Choose an already-played round to put it inside that round.'],
+  ['Change the format in the middle of a session','Just choose another format in Session → Setup. Played matches are kept as “Stage 1”, their points stay in the standings, and the new schedule continues the rotation: players who played less or rested longer play first. Add or remove players, then ⚡ Generate schedule. Board → Standings lets you see all stages together or each stage alone.'],
+  ['Add a match that was played outside the schedule','Play → Log → choose the 4 players, the score and the round. By default it goes into the next round after the last scored round. All rounds that have scores stay; the rounds after are rebuilt around the new match, so rotation stays fair. Choose an already-played round to put it inside that round.'],
   ['Fix a scheduled match','Tap ✎ on any unscored match to swap players or remove it.'],
-  ['Late or absent players','Matches → Attendance: tick absent or choose minutes late, then Update schedule. Played matches stay. Late penalty is set in Setup → More settings.'],
+  ['Late or absent players','Play → Matches → Attendance: tick absent or choose minutes late, then Update schedule. Played matches stay. Late penalty is set in Session → More settings.'],
   ['Scoring','By time: play until the buzzer, enter games, equal games = draw. By score: sets to N games, win by 2. Tie-break (to 7, win by 2) at N-N like FIP (6-6 → 7-6, 4-4 → 5-4 in a 4-game mini set), or at N−1 all for short sets. Best of 3 can end with a full set, a match tie-break to 7 or a super tie-break to 10 (type the tie-break points as the 3rd set, e.g. 10-8). At 40-40: Golden point (next point wins), Star point (FIP: after 2 deuces with advantage the 3rd deuce is a deciding point – you can choose how many), or classic Advantage. 🎾 Live scoring and Referee follow these rules (FIP Rule 5): change ends after the 1st game with no rest, then after every odd game with a 90-second countdown, every 6 tie-break points (20 s) and 2 minutes between sets. 🧰 Match tools in Referee/Live scoring: 🪙 coin toss (Rule 4), ⏱ FIP timers (warm-up 3:00, changeover 1:30, between sets 2:00, between points 0:20), 🚑 3-minute medical time-out once per player or retire, 🟨 penalties (conduct: warning → warning + point loss → disqualification; time: warning → loss of first serve/point). 🚪 W.O. on a match card records a walkover (FIP Rule 2: a pair not ready 10 minutes after the start loses; the present pair wins every set 6-0).'],
   ['Levels','Levels follow the Playtomic 0–7 scale: under 1 Initiation, 1–1.49 Beginner, 1.5–2.49 Initiation Intermediate, 2.5–3.49 Intermediate, 3.5–4.49 Intermediate High, 4.5–5.49 Intermediate Advanced, 5.5+ Competition. A new player starts at the level chosen when registering (or 2.0) and moves after every archived match: the result, the opponents\' average and the partner count. Reliability grows with matches played – at 0% the level moves fast, at 100% only a little. Only the owner can edit a level or lock it (History → Player levels).'],
-  ['Users, sign-in and view mode','1) Tools → 🔐 Users & access → type your name and an owner password → Set owner password. From now on the app opens on a Sign in screen. 2) Add a user: name + password + access (Scorer = enters scores only; Organizer = creates and runs tournaments, you can limit the formats; View only = watches). 3) Hand the phone to someone: 🏠 → Switch user, they sign in with their own password. 4) View mode: 🏠 → 📺 View mode. It shows the current round, scores and standings, refreshes by itself and nothing can be changed. Leaving it needs a password. 5) Forgot the owner password? There is no reset – keep a backup (Setup → Tournaments & backup → Export). The lock works on this device; for other phones use the live / display links.'],
-    ['Score-entry link for players','Board → 📝 Score-entry link → Start → Send on WhatsApp (or show the QR). Players open it on their phones, write their name and enter the games; the standings update for everyone. They can only enter scores – no schedule, attendance, penalties or settings. Add a PIN if the link may be forwarded. Keep the app open on your phone so it collects the scores. Scores you type yourself always win. Needs the website version with the online database.'],
-    ['Club page, events and growth','🏟 Club tab (owner): share one club link for WhatsApp/Instagram. It shows the ranking, upcoming events, latest results, the ladder, find-a-game and a beginners guide – no account needed. Create an event, share it; players register with name, WhatsApp number and a photo; you approve or accept automatically until full; ⚡ Create tournament turns the list into a session. Players open their page from the ranking to share their 🪪 padel card and monthly 🎁 Wrapped. Invite links give the 🧲 Recruiter badge when the friend plays. 🔔 alerts work while the page or installed app is open.'],
-    ['Keep your data safe','Open the app from the same link every time (put the website on Netlify and add it to the home screen). Use Setup → Tournaments & backup → Export before changing phones.']],
- ar:[["بداية سريعة", "1. التجهيز ← 📋 الصق القايمة (انسخ الأسامي من الواتساب الأول) أو دوس على اللاعيبة المحفوظين.\n2. اختار النظام وعدد الملاعب والماتش هيخلص إزاي.\n3. ⚡ اعمل الجدول.\n4. الماتشات ← اكتب جيمات كل فريق (أو دوس \"اللي فوق كسب\" / \"اللي تحت كسب\").\n5. الترتيب بيتحدّث على طول. وفي آخر الليلة: الأدوات ← 🌙 خلّص الليلة."],
+  ['Users, sign-in and view mode','1) More → Tools → 🔐 Users & access → type your name and an owner password → Set owner password. From now on the app opens on a Sign in screen. 2) Add a user: name + password + access (Scorer = enters scores only; Organizer = creates and runs tournaments, you can limit the formats; View only = watches). 3) Hand the phone to someone: 🏠 → Switch user, they sign in with their own password. 4) View mode: 🏠 → 📺 View mode. It shows the current round, scores and standings, refreshes by itself and nothing can be changed. Leaving it needs a password. 5) Forgot the owner password? There is no reset – keep a backup (Setup → Tournaments & backup → Export). The lock works on this device; for other phones use the live / display links.'],
+    ['Score-entry link for players','Results → Board → 📝 Score-entry link → Start → Send on WhatsApp (or show the QR). Players open it on their phones, write their name and enter the games; the standings update for everyone. They can only enter scores – no schedule, attendance, penalties or settings. Add a PIN if the link may be forwarded. Keep the app open on your phone so it collects the scores. Scores you type yourself always win. Needs the website version with the online database.'],
+    ['Club page, events and growth','🏟 Club → Club (owner): share one club link for WhatsApp/Instagram. It shows the ranking, upcoming events, latest results, the ladder, find-a-game and a beginners guide – no account needed. Create an event, share it; players register with name, WhatsApp number and a photo; you approve or accept automatically until full; ⚡ Create tournament turns the list into a session. Players open their page from the ranking to share their 🪪 padel card and monthly 🎁 Wrapped. Invite links give the 🧲 Recruiter badge when the friend plays. 🔔 alerts work while the page or installed app is open.'],
+    ['Keep your data safe','Open the app from the same link every time (add the website to the home screen). Use More → Tools → Tournaments & backup → Export before changing phones.']],
+ ar:[["فين كل حاجة","⚙️ الجلسة: القوالب واللاعيبة والنظام والمواعيد والفلوس والجدول.\n🎾 اللعب: الماتشات والحضور وتايمر الجولة وسجل الماتشات.\n🏆 النتايج: الترتيب والجوايز والنهائي والعرض المباشر ولينكات تسجيل النتايج.\n🏟 النادي: صفحة النادي والأرشيف والدوري والإحصائيات.\n☰ المزيد: الشكل والأدوات (المستخدمين والنسخ الاحتياطي والتصدير والتنبيهات) ودليل الأنظمة والمساعدة."],["بداية سريعة", "1. الجلسة ← 📋 الصق القايمة (انسخ الأسامي من الواتساب الأول) أو دوس على اللاعيبة المحفوظين.\n2. اختار النظام وعدد الملاعب والماتش هيخلص إزاي.\n3. ⚡ اعمل الجدول.\n4. اللعب ← الماتشات ← اكتب جيمات كل فريق (أو دوس \"اللي فوق كسب\" / \"اللي تحت كسب\").\n5. الترتيب بيتحدّث على طول. وفي آخر الليلة: النادي ← الأرشيف ← 🌙 خلّص الليلة."],
     ["قايمة اللاعيبة", "اسم في كل سطر. الأرقام والإيموجي والعلامات المستخبية بتاعة الواتساب بتتشال لوحدها. اختياري بعد فصلة: الجهة L / R / F (أي جهة) و M / W (للمختلط بس). مثال: أحمد, L"],
     ["الفرق الثابتة", "اختار لاعبين ودوس ➕ ضيف فريق (ضيف تالت لو ثلاثي). الباقي بيتقسموا لوحدهم. اللاعب المتنقل ملوش شريك ثابت: بيلعب قصاد كل فريق مرة مع شريك من فريق مستريح. ولو العدد فردي، واحد بيبقى متنقل لوحده."],
     ["تغيير النظام في نص الجلسة", "اختار نظام تاني من التجهيز. الماتشات اللي اتلعبت بتتحفظ كـ \"مرحلة 1\" ونقطها بتفضل في الترتيب، والجدول الجديد بيكمّل الدوران: اللي لعب أقل أو ارتاح أكتر بيلعب الأول. ضيف أو شيل لاعيبة وبعدين ⚡ اعمل الجدول."],
-    ["ضيف ماتش اتلعب برا الجدول", "السجل ← اختار الـ 4 لاعيبة والنتيجة والجولة. افتراضياً بيدخل في الجولة اللي بعد آخر جولة متسجلة، والجولات اللي بعدها بتتعاد عشان الدوران يفضل عادل."],
+    ["ضيف ماتش اتلعب برا الجدول", "اللعب ← السجل ← اختار الـ 4 لاعيبة والنتيجة والجولة. افتراضياً بيدخل في الجولة اللي بعد آخر جولة متسجلة، والجولات اللي بعدها بتتعاد عشان الدوران يفضل عادل."],
     ["تعديل ماتش في الجدول", "دوس ✎ على أي ماتش لسه متسجلش عشان تبدّل اللاعيبة أو تمسحه."],
-    ["المتأخرين والغايبين", "الماتشات ← الحضور: علّم الغايب أو اكتب دقايق التأخير وبعدين حدّث الجدول. الماتشات اللي اتلعبت بتفضل زي ما هي. خصم التأخير من التجهيز ← إعدادات تانية."],
+    ["المتأخرين والغايبين", "اللعب ← الماتشات ← الحضور: علّم الغايب أو اكتب دقايق التأخير وبعدين حدّث الجدول. الماتشات اللي اتلعبت بتفضل زي ما هي. خصم التأخير من الجلسة ← إعدادات تانية."],
     ['النتيجة','بالوقت: العب حتى الصافرة واكتب الجيمات، التساوي = تعادل. بالنتيجة: سِتات إلى N جيم بفارق 2. التاي بريك (لـ 7 بفارق 2) عند N-N زي FIP (6-6 ← 7-6، و4-4 ← 5-4 في الميني سِت)، أو عند N−1 للسِتات القصيرة. أفضل من 3 ممكن يخلص بسِت كامل أو تاي بريك فاصل لـ 7 أو سوبر تاي بريك لـ 10 (اكتب نقاط التاي بريك كسِت تالت، مثلاً 10-8). عند 40-40: نقطة ذهبية، أو نقطة النجمة (FIP: بعد ديوسين بأدفانتيج الديوس التالت نقطة فاصلة – وتقدر تختار العدد)، أو أدفانتيج عادي. 🎾 التسجيل المباشر والحَكَم بيمشوا على القواعد دي (قاعدة FIP 5): تغيير الجهة بعد أول جيم من غير راحة، وبعدين بعد كل جيم فردي مع عداد 90 ثانية، وكل 6 نقاط في التاي بريك (20 ثانية)، ودقيقتين بين السِتات. 🧰 أدوات الماتش في الحَكَم/التسجيل المباشر: 🪙 القرعة (قاعدة 4)، ⏱ مؤقتات FIP (إحماء 3:00، تغيير الجهة 1:30، بين السِتات 2:00، بين النقط 0:20)، 🚑 وقت علاج 3 دقايق مرة لكل لاعب أو انسحاب، 🟨 عقوبات (سلوك: إنذار ← إنذار وخصم نقطة ← استبعاد؛ وقت: إنذار ← خسارة الإرسال الأول/نقطة). 🚪 W.O. في كارت الماتش بيسجّل انسحاب (قاعدة FIP 2: الفريق اللي مش جاهز بعد 10 دقايق من البداية بيخسر؛ الفريق الحاضر بيكسب كل سِت 6-0).'],
-  ['المستويات','المستويات على مقياس Playtomic من 0 لـ 7: أقل من 1 بداية، 1–1.49 مبتدئ، 1.5–2.49 متوسط مبتدئ، 2.5–3.49 متوسط، 3.5–4.49 متوسط عالي، 4.5–5.49 متوسط متقدم، 5.5+ منافسات. اللاعب الجديد بيبدأ بالمستوى اللي اختاره وهو بيسجل (أو 2.0) وبيتغير بعد كل ماتش مؤرشف: النتيجة ومتوسط المنافسين والشريك. الموثوقية بتزيد مع عدد الماتشات – عند 0% المستوى بيتحرك بسرعة، وعند 100% بيتحرك قليل. المالك بس يقدر يعدّل المستوى أو يقفله (الأرشيف ← مستويات اللاعيبة).'],
-  ['المستخدمين وتسجيل الدخول ووضع العرض','1) الأدوات ← 🔐 المستخدمين والصلاحيات ← اكتب اسمك وباسورد المالك ← حفظ باسورد المالك. من دلوقتي التطبيق بيفتح على شاشة تسجيل الدخول. 2) إضافة مستخدم: اسم + باسورد + صلاحية (مسجّل نتايج = النتايج بس؛ منظم = يعمل ويدير بطولات وتقدر تحدد الأنظمة؛ مشاهدة بس). 3) لو هتدي الموبايل لحد: 🏠 ← تغيير المستخدم، وهو يدخل بالباسورد بتاعه. 4) وضع العرض: 🏠 ← 📺 وضع العرض. بيعرض الجولة الحالية والنتايج والترتيب وبيتحدث لوحده ومحدش يقدر يغيّر حاجة. الخروج منه محتاج باسورد. 5) نسيت باسورد المالك؟ مفيش استرجاع – خلي معاك نسخة احتياطية (الإعداد ← البطولات والنسخ الاحتياطي ← تصدير). القفل شغال على الجهاز ده؛ للموبايلات التانية استخدم روابط العرض المباشر.'],
-    ['رابط تسجيل النتايج للاعيبة','الترتيب ← 📝 رابط تسجيل النتايج ← ابدأ ← ابعت على واتساب (أو اعرض الـ QR). اللاعيبة يفتحوه على موبايلاتهم ويكتبوا اسمهم والجيمات؛ والترتيب بيتحدث للكل. يقدروا يسجّلوا نتايج بس – مفيش جدول أو حضور أو عقوبات أو إعدادات. ضيف رقم سري لو الرابط ممكن يتبعت لحد تاني. خلي التطبيق مفتوح على موبايلك عشان يجمع النتايج. النتايج اللي انت بتكتبها بنفسك ليها الأولوية. محتاج نسخة الموقع مع قاعدة البيانات أونلاين.'],
+  ['المستويات','المستويات على مقياس Playtomic من 0 لـ 7: أقل من 1 بداية، 1–1.49 مبتدئ، 1.5–2.49 متوسط مبتدئ، 2.5–3.49 متوسط، 3.5–4.49 متوسط عالي، 4.5–5.49 متوسط متقدم، 5.5+ منافسات. اللاعب الجديد بيبدأ بالمستوى اللي اختاره وهو بيسجل (أو 2.0) وبيتغير بعد كل ماتش مؤرشف: النتيجة ومتوسط المنافسين والشريك. الموثوقية بتزيد مع عدد الماتشات – عند 0% المستوى بيتحرك بسرعة، وعند 100% بيتحرك قليل. المالك بس يقدر يعدّل المستوى أو يقفله (النادي ← الأرشيف ← مستويات اللاعيبة).'],
+  ['المستخدمين وتسجيل الدخول ووضع العرض','1) المزيد ← الأدوات ← 🔐 المستخدمين والصلاحيات ← اكتب اسمك وباسورد المالك ← حفظ باسورد المالك. من دلوقتي التطبيق بيفتح على شاشة تسجيل الدخول. 2) إضافة مستخدم: اسم + باسورد + صلاحية (مسجّل نتايج = النتايج بس؛ منظم = يعمل ويدير بطولات وتقدر تحدد الأنظمة؛ مشاهدة بس). 3) لو هتدي الموبايل لحد: 🏠 ← تغيير المستخدم، وهو يدخل بالباسورد بتاعه. 4) وضع العرض: 🏠 ← 📺 وضع العرض. بيعرض الجولة الحالية والنتايج والترتيب وبيتحدث لوحده ومحدش يقدر يغيّر حاجة. الخروج منه محتاج باسورد. 5) نسيت باسورد المالك؟ مفيش استرجاع – خلي معاك نسخة احتياطية (المزيد ← الأدوات ← البطولات والنسخ الاحتياطي ← تصدير). القفل شغال على الجهاز ده؛ للموبايلات التانية استخدم روابط العرض المباشر.'],
+    ['رابط تسجيل النتايج للاعيبة','النتايج ← الترتيب ← 📝 رابط تسجيل النتايج ← ابدأ ← ابعت على واتساب (أو اعرض الـ QR). اللاعيبة يفتحوه على موبايلاتهم ويكتبوا اسمهم والجيمات؛ والترتيب بيتحدث للكل. يقدروا يسجّلوا نتايج بس – مفيش جدول أو حضور أو عقوبات أو إعدادات. ضيف رقم سري لو الرابط ممكن يتبعت لحد تاني. خلي التطبيق مفتوح على موبايلك عشان يجمع النتايج. النتايج اللي انت بتكتبها بنفسك ليها الأولوية. محتاج نسخة الموقع مع قاعدة البيانات أونلاين.'],
     ['صفحة النادي والأحداث والنمو','🏟 تبويب النادي (المالك): شارك رابط واحد للنادي على واتساب وإنستجرام. فيه الترتيب والأحداث الجاية وآخر النتايج والسلم و"دوّر على ماتش" ودليل المبتدئين – من غير حساب. اعمل حدث وشاركه؛ اللاعيبة بيسجلوا بالاسم ورقم الواتساب وصورة؛ وانت توافق أو تقبل تلقائي لحد ما يكمل؛ و⚡ إنشاء بطولة بيحوّل القائمة لجلسة. اللاعيبة يفتحوا صفحتهم من الترتيب ويشاركوا 🪪 بطاقتهم و🎁 ملخص الشهر. روابط الدعوة بتدّي وسام 🧲 لما الصاحب يلعب. التنبيهات 🔔 شغالة طول ما الصفحة أو التطبيق مفتوح.'],
-    ['حافظ على بياناتك','افتح التطبيق من نفس الرابط كل مرة (ارفع الموقع على Netlify وأضفه للشاشة الرئيسية). استخدم الإعداد ← البطولات والنسخ الاحتياطي ← تصدير قبل تغيير الهاتف.']]
+    ['حافظ على بياناتك','افتح التطبيق من نفس الرابط كل مرة (ارفع الموقع على Netlify وأضفه للشاشة الرئيسية). استخدم المزيد ← الأدوات ← البطولات والنسخ الاحتياطي ← تصدير قبل تغيير الهاتف.']]
 };
 function vHelp(){ var L = HELP[UI.lang === 'ar' ? 'ar' : 'en']; return '<div class="notr">' + L.map(function(x, i){ return '<details class="card"' + (i === 0 ? ' open' : '') + '><summary><b>' + esc(x[0]) + '</b></summary><p class="help">' + esc(x[1]).replace(/\n/g, '<br>') + '</p></details>'; }).join('') + '</div>'; }
 
@@ -6444,7 +6519,7 @@ function rLocked(key){ if (S.done) return true; var r = mRound(key); return r !=
 function roundBar(r){ var ms = S.M.filter(function(m){ return m.r === r; }); if (!ms.length) return ''; var done = (S.rdone || {})[r];
   if (!canManage()) return done ? '<div class="mut">🔒 ' + 'Round closed' + '</div>' : '';
   if (S.done) return '';
-  return '<div class="row">' + (done ? '<span class="tag lv">✅ ' + 'Round finished' + '</span>' + btn('🔓 ' + 'Reopen', 'A.roundOpen(' + r + ')', 'sm ghost') : btn('✅ ' + 'Round' + ' ' + (r + 1) + ' ' + 'finished', 'A.roundDone(' + r + ')', 'sm pri')) + '</div>'; }
+  return '<div class="row">' + (done ? '<span class="tag lv">✅ ' + tr('Round closed') + '</span>' + btn('🔓 ' + 'Reopen', 'A.roundOpen(' + r + ')', 'sm ghost') : btn('🔒 ' + tr('Close round') + ' ' + (r + 1), 'A.roundDone(' + r + ')', 'sm pri')) + '</div>'; }
 function autoRound(){ if (S.scAuto === 0) return 0; var rs = {}, n = 0; S.rdone = S.rdone || {}; S.M.forEach(function(m){ rs[m.r] = 1; });
   Object.keys(rs).map(Number).forEach(function(r){ if (S.rdone[r] || !roundComplete(r)) return; if (S.M.some(function(m){ return m.r === r && (S.scConf || {})[m.id]; })) return; S.rdone[r] = 1; n++; });
   if (isOnDemand() && S.M.length && S.rdone[lastRound()]){ var nr = nextRound(); if (nr && nr.ok){ n++; toast('Next round ready'); } }
@@ -6846,8 +6921,8 @@ function knownTxt(e){ if (!e) return ''; var s = e.s ? e.s + ' ' + (e.s === 1 ? 
 function idPending(){ var ok = S.idOk || {}; return parseP(S.raw).map(function(p){ return p.n; }).filter(function(n){ return !ok[normName(n)] && knownInfo(n); }); }
 function idCard(){
   var L = idPending(); if (!L.length || !canManage()) return '';
-  return '<div class="idc"><div class="idh"><b>👥 ' + tr('Same players as before?') + '</b><span class="mut">' + tr('Tap “New player” if someone only has the same name.') + '</span>' + (L.length > 1 ? btn('✓ ' + tr('All the same'), 'A.idAll()', 'sm') : '') + '</div>' +
-    L.map(function(n){ var e = knownInfo(n); return '<div class="idr">' + pn(n) + '<span class="mut">' + esc(knownTxt(e)) + '</span><span class="acts">' + btn('✓ ' + L10('Same','نفس الشخص'), 'A.idSame(' + jsq(n) + ')', 'sm') + btn('🆕 ' + tr('New player'), 'A.idNew(' + jsq(n) + ')', 'sm ghost') + '</span></div>'; }).join('') + '</div>';
+  return '<details class="idc"' + (UI.idOpen ? ' open' : '') + ' ontoggle="UI.idOpen=this.open"><summary class="idh"><b>👥 ' + tr('Same players as before?') + ' (' + L.length + ')</b><span class="mut">' + tr('Tap “New player” if someone only has the same name.') + '</span>' + (L.length > 1 ? btn('✓ ' + tr('All the same'), 'A.idAll()', 'sm') : '') + '</summary>' +
+    L.map(function(n){ var e = knownInfo(n); return '<div class="idr">' + pn(n) + '<span class="mut">' + esc(knownTxt(e)) + '</span><span class="acts">' + btn('✓ ' + L10('Same','نفس الشخص'), 'A.idSame(' + jsq(n) + ')', 'sm') + btn('🆕 ' + tr('New player'), 'A.idNew(' + jsq(n) + ')', 'sm ghost') + '</span></div>'; }).join('') + '</details>';
 }
 function uniqName(n){ var ex = {}; Object.keys(R).concat(parseP(S.raw).map(function(p){ return p.n; })).forEach(function(x){ ex[normName(x)] = 1; }); var i = 2; while (ex[normName(n + ' ' + i)]) i++; return n + ' ' + i; }
 function renameLine(oldN, newN){ var done = false; S.raw = S.raw.split(/\r?\n/).map(function(l){ if (done) return l; var parts = l.split(/\s*[,،;|]\s*/); if (normName(cleanName(parts[0])) !== normName(oldN)) return l; done = true; parts[0] = newN; return parts.join(', '); }).join('\n'); S.P = parseP(S.raw); return done; }
@@ -7121,6 +7196,7 @@ wrapActs(A); gateActs(A);
 "That name is already used – choose another one.":"الاسم ده مستخدم – اختار اسم تاني.",
 "No new names found":"ملقيتش أسامي جديدة","Tick what to reset":"علّم على اللي عايز تمسحه",
 "Same players as before":"نفس اللاعيبة اللي قبل كده",
+"Scoring rules":"قواعد العد","Ranking settings":"إعدادات الترتيب","Share & more":"مشاركة وأكتر",
 "Odd number: one player sits out each whole teams set – Americano (anyone with anyone) is fairer for":"عدد فردي: لاعب بيقعد طول كل مجموعة فرق – الأمريكانو (أي حد مع أي حد) أعدل لـ","player(s) are not in a group of 4 and will not play – add or remove players, or use Americano":"لاعب مش في مجموعة من 4 ومش هيلعب – زوّد أو قلّل لاعيبة، أو استخدم أمريكانو","Arrival / leaving times are planned automatically in Americano, Mixed and Mexicano. In this format mark the player Absent and press Update schedule when he arrives or leaves":"مواعيد الوصول والمشي بتتظبط لوحدها في الأمريكانو والمختلط والمكسيكانو. في النظام ده علّم اللاعب غايب ودوس حدّث الجدول لما يوصل أو يمشي",
 "Every team playing every team needs about":"إن كل فريق يلعب مع كل فريق محتاج حوالي","but the session is":"والجلسة","– play by time, add courts, or use Box league / Americano":"– العب بالوقت، أو زوّد ملاعب، أو استخدم دوري المجموعات / أمريكانو",
 "(fair share of the time each player is there)":"(حسب الوقت اللي كل لاعب موجود فيه)",
@@ -7259,7 +7335,7 @@ function tplCard(){
     '<div class="row">' + (t ? btn('\uD83D\uDCE5 ' + tr('Load template'), 'A.tplLoad()', 'pri') : '') + btn('\uD83D\uDCBE ' + tr('Save current settings as template'), 'A.tplNew()', 'sm') +
     (mine ? btn('\u270F\uFE0F ' + tr('Update with current settings'), 'A.tplUpd()', 'sm') + btn('\uD83D\uDDD1 ' + tr('Delete'), 'A.tplDel(' + jsq(t.id) + ')', 'sm ghost') : '') + '</div>' +
     '<p class="mut">' + tr('A template keeps format, scoring (points, by score / by time, golden point…), courts, times, venue and fees. Load it, then just add the players.') + '</p>';
-  return '<details class="card"' + (UI.tplOpen || (!S.raw.trim() && !S.M.length) ? ' open' : '') + ' ontoggle="UI.tplOpen=this.open"><summary><b>\uD83D\uDCCB ' + tr('Templates') + '</b>' + (t ? ' <span class="mut">' + esc(t.id.indexOf('p_') === 0 ? tr(t.name) : t.name) + '</span>' : '') + '</summary>' + h + '</details>';
+  return '<details class="card"' + (UI.tplOpen || (!S.raw.trim() && !S.M.length) ? ' open' : '') + '><summary onclick="UI.tplOpen=this.parentNode.open?0:1"><b>\uD83D\uDCCB ' + tr('Templates') + '</b>' + (t ? ' <span class="mut">' + esc(t.id.indexOf('p_') === 0 ? tr(t.name) : t.name) + '</span>' : '') + '</summary>' + h + '</details>';
 }
 tplBar = function(){ return tplCard(); };
 function tplApply(t, keep){
@@ -7283,7 +7359,7 @@ Object.assign(A, {
 function nowCard(){
   if (!S.M.length) return '';
   var r = currentRound(); if (r == null || r < 0) return '';
-  var now = S.M.filter(function(m){ return m.r === r && !hasScore(S.res[m.id]); }).sort(function(a, b){ return a.c - b.c; });
+  var now = S.M.filter(function(m){ return m.r === r && !out(S.res[m.id]); }).sort(function(a, b){ return a.c - b.c; });
   var nxt = S.M.filter(function(m){ return m.r === r + 1; }).sort(function(a, b){ return a.c - b.c; });
   if (!now.length && !nxt.length) return '';
   var me = lsGet('pm_me_name', ''), meK = me ? normName(me) : '', hi = function(n){ return meK && normName(n) === meK ? '<b class="me">' + esc(n) + '</b>' : nm(n); };
@@ -7435,7 +7511,7 @@ function pushCall(body){ var c = rtCfg(); if (!c || !SB) return Promise.reject(n
 function pushOrgCard(){ if (!canManage() || BUILD !== 'web') return ''; pushLoad();
   var ready = !!PUSHC.pub, h = '<label class="cb"><input type="checkbox"' + (S.pushOn ? ' checked' : '') + (ready ? '' : ' disabled') + ' onchange="A.f(\'pushOn\',this.checked?1:0,\'s\',1)"> ' + tr('Send “you are up next” alerts to players’ phones') + '</label>';
   if (!ready) h += '<div class="mut">' + tr('The platform owner needs to finish the alert setup first (Tools → Alerts setup).') + '</div>';
-  else h += '<p class="mut">' + tr('Players turn alerts on from the live link (Matches → Share → Live view) by choosing their name. Live view must be on.') + (S.pushOn && !S.liveOn ? '</p><div class="warn">' + tr('Turn on Live view so players can sign up and get alerts.') + '</div>' : '</p>');
+  else h += '<p class="mut">' + tr('Players turn alerts on from the live link (Results → Board → Live view & player pages) by choosing their name. Live view must be on.') + (S.pushOn && !S.liveOn ? '</p><div class="warn">' + tr('Turn on Live view so players can sign up and get alerts.') + '</div>' : '</p>');
   h += '<div class="mut">' + (rtLive('c:' + (CLUB && CLUB.id)) || Object.keys(RTC.joined).length ? '\uD83D\uDFE2 ' + tr('Live updates connected') : '\u26AA ' + tr('Live updates not connected – the app checks every few seconds instead')) + '</div>';
   return crd('\uD83D\uDD14 ' + tr('Player alerts & live updates'), h); }
 function pushSetupCard(){ if (!ADMIN || BUILD !== 'web') return ''; pushLoad();
@@ -7466,7 +7542,7 @@ Object.assign(A, {
 "Alerts on":"التنبيهات اشتغلت","Alerts off":"التنبيهات اتقفلت",
 "Send “you are up next” alerts to players’ phones":"ابعت تنبيه «عليك الدور» على موبايلات اللاعيبة",
 "The platform owner needs to finish the alert setup first (Tools → Alerts setup).":"صاحب المنصة لازم يخلّص ضبط التنبيهات الأول (الأدوات ← ضبط التنبيهات).",
-"Players turn alerts on from the live link (Matches → Share → Live view) by choosing their name. Live view must be on.":"اللاعيبة بيشغّلوا التنبيهات من لينك العرض المباشر باختيار اسمهم. لازم العرض المباشر يكون شغال.",
+"Players turn alerts on from the live link (Results → Board → Live view & player pages) by choosing their name. Live view must be on.":"اللاعيبة بيشغّلوا التنبيهات من لينك العرض المباشر (النتايج ← الترتيب ← العرض المباشر وصفحات اللاعيبة) باختيار اسمهم. لازم العرض المباشر يكون شغال.",
 "Turn on Live view so players can sign up and get alerts.":"شغّل العرض المباشر عشان اللاعيبة يقدروا يشتركوا ويجيلهم تنبيهات.",
 "Live updates connected":"التحديث المباشر شغال","Live updates not connected – the app checks every few seconds instead":"التحديث المباشر مش متوصل – التطبيق بيشيّك كل كام ثانية بدل كده",
 "Player alerts & live updates":"تنبيهات اللاعيبة والتحديث المباشر",
@@ -7475,6 +7551,207 @@ Object.assign(A, {
 "Send a test alert to this phone":"ابعت تنبيه تجربة للموبايل ده","Alerts setup (platform owner)":"ضبط التنبيهات (صاحب المنصة)",
 "New keys stop alerts on every phone that already signed up (they must turn alerts on again). Continue?":"المفاتيح الجديدة بتوقف التنبيهات على كل الموبايلات المشتركة (لازم يشغلوها تاني). تكمّل؟",
 "Test alert sent":"تنبيه التجربة اتبعت","Alert keys":"مفاتيح التنبيهات","Nothing sent – check the function logs":"متبعتش حاجة – شوف سجل الـ function"
+}; for (var k in O) if (!AR[k]) AR[k] = O[k]; AR_RE = null; })();
+wrapActs(A); gateActs(A);
+
+/* ===== v17: tidy navigation (5 sections), collapsible tools, appearance & personalisation ===== */
+var NAV_GROUPS = [
+  ['session', '\u2699\uFE0F', 'Session', ['setup']],
+  ['play', '\uD83C\uDFBE', 'Play', ['matches', 'log']],
+  ['results', '\uD83C\uDFC6', 'Results', ['board', 'finals']],
+  ['clubg', '\uD83C\uDFDF', 'Club', ['club', 'history', 'league', 'insights']],
+  ['more', '\u2630', 'More', ['look', 'tools', 'formats', 'help']]
+];
+TABS.push(['look', '\uD83C\uDFA8', 'Appearance']);
+SIMPLE_TABS.look = 1; Object.keys(ROLE_TABS).forEach(function(r){ if (ROLE_TABS[r]) ROLE_TABS[r].look = 1; });
+function tabLabel(k){ var t = TABS.filter(function(x){ return x[0] === k; })[0]; return t ? t : [k, '', k]; }
+function groupOf(k){ for (var i = 0; i < NAV_GROUPS.length; i++) if (NAV_GROUPS[i][3].indexOf(k) >= 0) return NAV_GROUPS[i]; return null; }
+function navGroups(){ var ok = {}; navTabs().forEach(function(t){ ok[t[0]] = 1; });
+  return NAV_GROUPS.map(function(g){ return [g[0], g[1], g[2], g[3].filter(function(k){ return ok[k]; })]; }).filter(function(g){ return g[3].length; }); }
+renderNav = function(){ var n = $('nav'); if (!n) return; var gs = navGroups(); if (!gs.length) return;
+  var all = []; gs.forEach(function(g){ all = all.concat(g[3]); }); if (all.indexOf(UI.tab) < 0) UI.tab = all[0];
+  var cur = groupOf(UI.tab); UI.last = UI.last || {}; if (cur) UI.last[cur[0]] = UI.tab;
+  n.innerHTML = gs.map(function(g){ var on = cur && cur[0] === g[0], go = UI.last[g[0]] && g[3].indexOf(UI.last[g[0]]) >= 0 ? UI.last[g[0]] : g[3][0];
+    return '<button type="button" class="' + (on ? 'on' : '') + '" aria-current="' + (on ? 'page' : 'false') + '" onclick="A.tab(\'' + go + '\')"><span class="ic">' + g[1] + '</span><span>' + esc(tr(g[2])) + '</span></button>'; }).join('');
+  try { document.body.classList.add('nav5'); } catch(e){} };
+function subNav(k){ var g = groupOf(k); if (!g) return ''; var mine = navGroups().filter(function(x){ return x[0] === g[0]; })[0]; if (!mine || mine[3].length < 2) return '';
+  return '<div class="subnav" role="tablist">' + mine[3].map(function(t){ var L = tabLabel(t); return '<button type="button" role="tab" aria-selected="' + (t === k) + '" class="' + (t === k ? 'on' : '') + '" onclick="A.tab(\'' + t + '\')">' + L[1] + ' ' + esc(tr(L[2])) + '</button>'; }).join('') + '</div>'; }
+/* turn top-level cards into folded sections: titles stay visible, content opens on tap */
+function foldCards(html, key, openFirst, only){
+  if (typeof document === 'undefined') return html; var box = document.createElement('div'); box.innerHTML = html; UI.fold = UI.fold || {}; var i = 0;
+  [].slice.call(box.children).forEach(function(el){ if (el.tagName !== 'SECTION' || !/\bcard\b/.test(el.className)) return; var h3 = el.firstElementChild; if (!h3 || h3.tagName !== 'H3') return; if (only && !only.test((h3.textContent || '').trim())) return;
+    var id = key + ':' + (h3.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), d = document.createElement('details'), s = document.createElement('summary'), b = document.createElement('b');
+    d.className = el.className + ' fold'; if (el.id) d.id = el.id; b.innerHTML = h3.innerHTML; s.appendChild(b); d.appendChild(s); el.removeChild(h3);
+    while (el.firstChild) d.appendChild(el.firstChild);
+    var open = UI.fold[id] != null ? !!UI.fold[id] : (openFirst && i === 0); if (open) d.setAttribute('open', '');
+    d.setAttribute('data-fid', id); d.setAttribute('ontoggle', 'UI.fold=UI.fold||{};UI.fold[this.dataset.fid]=this.open?1:0;saveUI()'); el.parentNode.replaceChild(d, el); i++; });
+  return box.innerHTML; }
+function timerCard(){ return '<details class="card fold"' + (TM.run || UI.tmOpenP ? ' open' : '') + '><summary onclick="UI.tmOpenP=this.parentNode.open?0:1"><b>\u23F2 ' + tr('Round timer') + '</b> <span class="mut" id="tmrS">' + (TM.run ? tfmt(TM.left) : '') + '</span></summary>' +
+  '<div class="timer" id="tmr">' + tfmt(TM.left) + '</div><div class="row">' + btn(TM.run ? '\u23F8 Pause' : '\u25B6 Start', 'A.tmr()', 'pri') + btn('\u21BA Reset', 'A.tmrR()') + '</div><div class="row">' +
+  [[180, '\uD83D\uDD25 3:00'], [90, '\u2194 1:30'], [120, '\u2615 2:00'], [20, '\u23F8 0:20']].map(function(p){ return btn(p[1], 'A.tmrP(' + p[0] + ')', 'sm ghost'); }).join('') +
+  '<input type="number" value="' + TM.min + '" style="max-width:90px" onchange="TM.min=+this.value;A.tmrR()"> <span class="mut">min</span></div></details>'; }
+
+/* ---------- Appearance ---------- */
+var THEMES = [['auto', '\uD83C\uDF13', 'Auto'], ['light', '\u2600\uFE0F', 'Light'], ['dark', '\uD83C\uDF19', 'Dark'], ['oled', '\u26AB', 'Black (OLED)'], ['sand', '\uD83C\uDFD6', 'Sand'], ['court', '\uD83C\uDF3F', 'Court green'], ['clay', '\uD83E\uDDF1', 'Clay']];
+var ACCENTS = [['#3b82f6', 'Blue'], ['#c4ff36', 'Padel lime'], ['#10b981', 'Green'], ['#14b8a6', 'Teal'], ['#06b6d4', 'Cyan'], ['#6366f1', 'Indigo'], ['#a855f7', 'Purple'], ['#ec4899', 'Pink'], ['#ef4444', 'Red'], ['#f97316', 'Orange'], ['#eab308', 'Gold'], ['#64748b', 'Slate']];
+function uiPref(k, d){ return UI[k] != null ? UI[k] : d; }
+function applyPrefs(){ try { var r = document.documentElement;
+  r.setAttribute('data-size', uiPref('fs', 'm')); r.setAttribute('data-dens', uiPref('dens', 'cozy')); r.setAttribute('data-shape', uiPref('shape', 'round'));
+  try { var lum = function(c){ var m = /^#?([0-9a-f]{6})$/i.exec(String(c).trim()); if (!m) return null; var n = parseInt(m[1], 16), f = function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255); };
+    var cs = getComputedStyle(r), acc = r.style.getPropertyValue('--acc').trim() || cs.getPropertyValue('--acc').trim(), bgL = lum(cs.getPropertyValue('--card').trim()), aL = lum(acc);
+    if (aL != null && bgL != null && bgL > 0.5 && aL > 0.45){ var m2 = /^#?([0-9a-f]{6})$/i.exec(acc), n2 = parseInt(m2[1], 16), k = 0.55, d2 = function(v){ return ('0' + Math.round(v * k).toString(16)).slice(-2); };
+      acc = '#' + d2(n2 >> 16 & 255) + d2(n2 >> 8 & 255) + d2(n2 & 255); r.style.setProperty('--acc', acc); aL = lum(acc); }
+    r.style.setProperty('--onacc', aL != null && aL > 0.42 ? '#0b1220' : '#ffffff'); } catch(e){}
+  r.setAttribute('data-motion', uiPref('motion', 'on')); r.setAttribute('data-bgfx', uiPref('bgfx', 'on')); r.setAttribute('data-hc', uiPref('hc', 0) ? '1' : '0');
+  var tc = document.querySelector('meta[name="theme-color"]'); if (tc){ var bg = getComputedStyle(r).getPropertyValue('--bg').trim(); if (bg) tc.setAttribute('content', bg); } } catch(e){} }
+(function(){ var _at = applyTheme; applyTheme = function(){ var x = _at.apply(this, arguments); applyPrefs(); return x; }; })();
+function prefSeg(k, d, opts){ var v = String(uiPref(k, d)); return '<div class="seg wrapseg">' + opts.map(function(o){ return '<button type="button" class="' + (String(o[0]) === v ? 'on' : '') + '" onclick="A.pref(\'' + k + '\',\'' + o[0] + '\')">' + o[1] + '</button>'; }).join('') + '</div>'; }
+function vLook(){
+  var h = '<div class="card"><h3>\uD83C\uDFA8 ' + tr('Theme') + '</h3><div class="thgrid">' + THEMES.map(function(t){ return '<button type="button" class="thb th-' + t[0] + (UI.theme === t[0] ? ' on' : '') + '" onclick="A.theme(\'' + t[0] + '\')"><span class="thp"><i></i><i></i><i></i></span><span>' + t[1] + ' ' + esc(tr(t[2])) + '</span></button>'; }).join('') + '</div></div>';
+  var acc = (UI.acc || '#3b82f6').toLowerCase();
+  h += '<div class="card"><h3>\uD83C\uDF08 ' + tr('Accent colour') + '</h3><div class="swrow">' + ACCENTS.map(function(c){ return '<button type="button" class="sw' + (acc === c[0] ? ' on' : '') + '" style="background:' + c[0] + '" title="' + esc(tr(c[1])) + '" aria-label="' + esc(tr(c[1])) + '" onclick="A.acc(\'' + c[0] + '\')"></button>'; }).join('') +
+    '<label class="swc" title="' + esc(tr('Your own colour')) + '"><input type="color" value="' + esc(/^#[0-9a-f]{6}$/i.test(acc) ? acc : '#3b82f6') + '" onchange="A.acc(this.value)" aria-label="' + esc(tr('Your own colour')) + '"><span>\uD83C\uDFA8 ' + tr('Your own colour') + '</span></label></div>' +
+    (typeof CLUB !== 'undefined' && CLUB && CLUB.acc ? '<p class="mut">' + tr('Your club colour is used on club pages.') + '</p>' : '') + '</div>';
+  h += '<div class="card"><h3>\uD83D\uDD0E ' + tr('Text & layout') + '</h3>' +
+    fld(tr('Text size'), prefSeg('fs', 'm', [['s', 'A−'], ['m', 'A'], ['l', 'A+'], ['xl', 'A++']])) +
+    fld(tr('Spacing'), prefSeg('dens', 'cozy', [['cozy', '\uD83D\uDECB ' + tr('Comfortable')], ['compact', '\uD83D\uDCF0 ' + tr('Compact')]])) +
+    fld(tr('Corners'), prefSeg('shape', 'round', [['round', '\u25E2 ' + tr('Rounded')], ['soft', '\u25A2 ' + tr('Soft')], ['sharp', '\u25A0 ' + tr('Sharp')]])) + '</div>';
+  h += '<div class="card"><h3>\u2728 ' + tr('Effects & comfort') + '</h3>' +
+    '<label class="cb"><input type="checkbox"' + (uiPref('motion', 'on') === 'on' ? ' checked' : '') + ' onchange="A.pref(\'motion\',this.checked?\'on\':\'off\')"> ' + tr('Animations and confetti') + '</label>' +
+    '<label class="cb"><input type="checkbox"' + (uiPref('bgfx', 'on') === 'on' ? ' checked' : '') + ' onchange="A.pref(\'bgfx\',this.checked?\'on\':\'off\')"> ' + tr('Coloured glow in the background') + '</label>' +
+    '<label class="cb"><input type="checkbox"' + (uiPref('hc', 0) ? ' checked' : '') + ' onchange="A.pref(\'hc\',this.checked?1:0)"> ' + tr('High contrast (easier to read in sunlight)') + '</label>' +
+    '<label class="cb"><input type="checkbox"' + (uiPref('haptic', 1) ? ' checked' : '') + ' onchange="A.pref(\'haptic\',this.checked?1:0)"> ' + tr('Vibrate on taps (phones)') + '</label>' +
+    '<div class="row">' + btn('\uD83C\uDF10 ' + (UI.lang === 'ar' ? 'English' : 'العربية'), 'A.lang()', 'sm') + btn('\u21BA ' + tr('Reset appearance'), 'A.prefReset()', 'sm ghost') + '</div></div>';
+  h += '<div class="card prevc"><h3>\uD83D\uDC40 ' + tr('Preview') + '</h3><div class="row">' + btn('\u26A1 ' + tr('Primary'), '', 'pri') + btn(tr('Normal'), '') + btn(tr('Quiet'), '', 'ghost') + '</div><div class="chips"><span class="chip on"><b>' + av('Ahmed') + nm('Ahmed') + '</b></span><span class="chip"><b>' + av('Sara') + nm('Sara') + '</b></span></div></div>';
+  return h; }
+VIEWS.look = vLook;
+(function(){ var _bz = buzz; buzz = function(){ if (!uiPref('haptic', 1)) return; return _bz.apply(this, arguments); }; var _cf = confetti; confetti = function(){ if (uiPref('motion', 'on') === 'off'){ buzz([20]); return; } return _cf.apply(this, arguments); }; })();
+Object.assign(A, {
+  pref:function(k, v){ UI[k] = v; saveUI(); applyTheme(); render(); },
+  prefReset:function(){ ['fs', 'dens', 'shape', 'motion', 'bgfx', 'hc', 'haptic'].forEach(function(k){ delete UI[k]; }); UI.theme = 'auto'; UI.acc = '#3b82f6'; delete UI.accMine; saveUI(); applyTheme(); render(); toast(tr('Appearance reset')); }
+});
+
+/* ---------- sections: sub-tabs, folded tool cards, things in the right place ---------- */
+(function(){
+  var wrap = function(k, fn){ var o = VIEWS[k]; if (typeof o !== 'function') return; VIEWS[k] = function(){ return subNav(k) + fn(o); }; };
+  wrap('setup', function(o){ return o(); });
+  wrap('matches', function(o){ var h = o(); return (S.M.length ? timerCard() : '') + h; });
+  wrap('log', function(o){ return o(); });
+  wrap('board', function(o){ return o(); });
+  wrap('finals', function(o){ return o(); });
+  wrap('club', function(o){ return o(); });
+  wrap('history', function(o){ var r = typeof vRecapCard === 'function' ? vRecapCard() : ''; return r + o(); });
+  wrap('league', function(o){ return o(); });
+  wrap('insights', function(o){ return foldCards(o(), 'ins', true); });
+  wrap('tools', function(o){ return foldCards(o(), 'tools', false); });
+  wrap('formats', function(o){ return o(); });
+  wrap('help', function(o){ return o(); });
+  wrap('look', function(o){ return o(); });
+})();
+(function(){ var O = {
+"Session":"الجلسة","Play":"اللعب","Results":"النتايج","Club":"النادي","More":"المزيد","Appearance":"الشكل","Log":"السجل",
+"Accent colour":"اللون الأساسي","Your own colour":"لونك الخاص","Your club colour is used on club pages.":"لون ناديك بيستخدم في صفحات النادي.",
+"Text & layout":"الخط والترتيب","Text size":"حجم الخط","Spacing":"المسافات","Comfortable":"مريح","Compact":"مضغوط","Corners":"الحواف","Rounded":"دائرية","Soft":"ناعمة","Sharp":"حادة",
+"Effects & comfort":"المؤثرات والراحة","Animations and confetti":"الحركة والاحتفال","Coloured glow in the background":"الإضاءة الملونة في الخلفية",
+"High contrast (easier to read in sunlight)":"تباين عالي (أسهل في الشمس)","Vibrate on taps (phones)":"اهتزاز مع الضغط (الموبايل)","Reset appearance":"رجّع الشكل الأصلي","Appearance reset":"الشكل رجع للأصلي",
+"Preview":"معاينة","Primary":"أساسي","Normal":"عادي","Quiet":"هادي","Black (OLED)":"أسود (OLED)","Sand":"رملي","Court green":"أخضر الملعب","Clay":"طوبي",
+"Blue":"أزرق","Padel lime":"ليموني بادل","Green":"أخضر","Teal":"تركواز","Cyan":"سماوي","Indigo":"نيلي","Purple":"بنفسجي","Pink":"وردي","Red":"أحمر","Orange":"برتقالي","Gold":"دهبي","Slate":"رمادي"
+}; for (var k in O) if (!AR[k]) AR[k] = O[k]; AR_RE = null; })();
+wrapActs(A); gateActs(A);
+
+
+/* compact finished rounds */
+function rndWrap(r, ms, html){
+  var done = ms.length && ms.every(function(m){ return !!out(S.res[m.id]); }) && r < currentRound() && !ms.some(function(m){ return EDITM === m.id; });
+  if (!done) return '<div class="rnd">' + html + '</div>';
+  UI.rOpen = UI.rOpen || {}; var key = S.tid + ':' + r;
+  var line = ms.map(function(m){ var o = out(S.res[m.id]); return '<span class="rsl">' + (o && o.w === 1 ? '<b>' : '') + esc(m.t[0].join(' & ')) + (o && o.w === 1 ? '</b>' : '') + ' <span class="rss">' + esc(scoreText(S.res[m.id])) + '</span> ' + (o && o.w === 2 ? '<b>' : '') + esc(m.t[1].join(' & ')) + (o && o.w === 2 ? '</b>' : '') + '</span>'; }).join('');
+  return '<details class="rnd rdone"' + (UI.rOpen[key] ? ' open' : '') + ' data-rk="' + esc(key) + '" ontoggle="UI.rOpen=UI.rOpen||{};UI.rOpen[this.dataset.rk]=this.open?1:0"><summary><span class="badge">✅ ' + tr('Round') + ' ' + (r + 1) + '</span>' + line + '</summary>' + html + '</details>'; }
+/* setup: scoring details folded inside the Format card; plan folded */
+(function(){ var o = VIEWS.setup; VIEWS.setup = function(){ var html = o(); if (typeof document === 'undefined') return html; var box = document.createElement('div'); box.innerHTML = html;
+  try { var fmt = [].slice.call(box.querySelectorAll('section.card')).filter(function(c){ var h = c.querySelector('h3'); return h && /Format/.test(h.textContent); })[0];
+    if (fmt){ var st = fmt.querySelector('input[type=time]'), grid = st && st.closest('.grid3, .grid2');
+      if (grid && grid.parentNode === fmt && grid.nextSibling){ var d = document.createElement('details'); d.className = 'sub scr'; if (UI.scrOpen) d.setAttribute('open', ''); d.setAttribute('ontoggle', 'UI.scrOpen=this.open');
+        var sc = S.scoring, sum = sc.mode === 'sc' ? L10('first to ', 'لحد ') + (sc.gps || 6) + (+sc.sets === 2 ? L10(', best of 3', '، أحسن من 3') : '') : (+S.ovr ? S.ovr + ' ' + L10('min', 'دقيقة') : L10('by time', 'بالوقت'));
+        sum += ' · ' + ({ gold:L10('golden point', 'جولدن بوينت'), star:L10('star point', 'ستار بوينت'), adv:L10('advantage', 'أدفانتج') }[sc.deuce || 'gold'] || '');
+        d.innerHTML = '<summary>\uD83C\uDFAF ' + esc(tr('Scoring rules')) + ' <span class="mut">' + esc(sum) + '</span></summary>';
+        while (grid.nextSibling) d.appendChild(grid.nextSibling); fmt.appendChild(d); } } } catch(e){}
+  return foldCards(box.innerHTML, 'setup', false, /^(\S+\s)?(Plan)\b/); }; })();
+
+
+/* results: ranking settings and extras folded, standings stay open */
+(function(){ var o = VIEWS.board; VIEWS.board = function(){ var html = o(); if (typeof document === 'undefined') return html; var box = document.createElement('div'); box.innerHTML = html;
+  try { [].slice.call(box.children).forEach(function(c){ if (c.tagName === 'SECTION' && /\bcard\b/.test(c.className) && !(c.firstElementChild && c.firstElementChild.tagName === 'H3') && c.querySelector('select')){
+      var d = document.createElement('details'); d.className = c.className + ' fold'; if (UI.rsOpen) d.setAttribute('open', ''); d.setAttribute('ontoggle', 'UI.rsOpen=this.open');
+      d.innerHTML = '<summary><b>\u2699\uFE0F ' + esc(tr('Ranking settings')) + '</b></summary>'; var rest = document.createElement('section'); rest.className = c.className;
+      [].slice.call(c.childNodes).forEach(function(x){ if (x.nodeType === 1 && (x.matches('label.fld') || x.querySelector && x.querySelector('select'))) d.appendChild(x); else rest.appendChild(x); });
+      c.parentNode.insertBefore(d, c); if (rest.textContent.trim()) c.parentNode.replaceChild(rest, c); else c.parentNode.removeChild(c); } }); } catch(e){}
+  return foldCards(box.innerHTML, 'board', false, /(Pair statistics|Story cards|Live view|Score-entry|score entry|Vote|Share results)/i); }; })();
+
+
+(function(){ var o = VIEWS.league; VIEWS.league = function(){ return foldCards(o(), 'league', false, /How the league works/i); }; })();
+
+/* ===== v18: finish the tidy-up – right place for everything, players' pages, first impression ===== */
+/* --- Session: data/admin cards move to More → Tools --- */
+var ADMIN_RX = /(Tournaments & backup|Online database)/;
+function pickDetails(html, rx){ var box = document.createElement('div'); box.innerHTML = html; var out = [];
+  [].slice.call(box.children).forEach(function(c){ var s = c.tagName === 'DETAILS' && c.querySelector('summary'); if (s && rx.test(s.textContent)){ out.push(c.outerHTML); c.parentNode.removeChild(c); } });
+  return { html:box.innerHTML, picked:out.join('') }; }
+(function(){ var o = VIEWS.setup; VIEWS.setup = function(){ var h = o(); if (typeof document === 'undefined') return h; return pickDetails(h, ADMIN_RX).html + gsCard(); }; })();
+(function(){ var o = VIEWS.tools; VIEWS.tools = function(){ var h = o(), extra = ''; try { if (canManage() && typeof vSetup === 'function'){ var keepK = K; extra = pickDetails(vSetup(), ADMIN_RX).picked; K = keepK; } } catch(e){}
+  if (!extra) return h; var i = h.indexOf('</div>', h.indexOf('class="subnav"')); return i > 0 ? h.slice(0, i + 6) + extra + h.slice(i + 6) : extra + h; }; })();
+/* --- Getting-started checklist (Session) --- */
+function gsCard(){ if (S.M.length || UI.gsHide || !canManage()) return '';
+  var n = act().length, steps = [[n >= 4, '\uD83D\uDC65 ' + tr('Add at least 4 players'), n + ' ' + tr('players')], [!!S.fmt, '\uD83C\uDFBE ' + tr('Choose the format and how matches end'), FMTS[S.fmt] || ''], [!!(S.st && S.et), '\u23F0 ' + tr('Set the start and finish time'), S.st && S.et ? S.st + '–' + S.et : tr('optional')], [false, '\u26A1 ' + tr('Generate the schedule'), '']];
+  var done = steps.filter(function(s){ return s[0]; }).length;
+  return '<div class="card gs"><div class="gsh"><b>\uD83D\uDE80 ' + tr('Getting started') + '</b><span class="mut">' + done + '/4</span>' + btn('\u2715', 'UI.gsHide=1;saveUI();render()', 'sm ghost') + '</div><div class="prog"><i style="width:' + (done * 25) + '%"></i></div>' +
+    steps.map(function(s){ return '<div class="gsr' + (s[0] ? ' ok' : '') + '"><span class="gsi">' + (s[0] ? '\u2714' : '\u25CB') + '</span><span>' + s[1] + '</span><span class="mut">' + esc(s[2]) + '</span></div>'; }).join('') +
+    (n >= 4 ? '<div class="row">' + btn('\u26A1 ' + tr('Generate schedule'), 'A.gen()', 'pri') + '</div>' : '') + '</div>'; }
+(function(){ var o = VIEWS.setup; VIEWS.setup = function(){ var h = o(), g = gsCard(); if (!g) return h; h = h.replace(g, ''); var i = h.indexOf('</div>', h.indexOf('class="subnav"')); return i > 0 && h.indexOf('class="subnav"') >= 0 ? h.slice(0, i + 6) + g + h.slice(i + 6) : g + h; }; })();
+/* --- empty states --- */
+function emptyCard(icon, title, text, b){ return '<div class="card empty"><div class="eic">' + icon + '</div><b>' + esc(tr(title)) + '</b><p class="mut">' + esc(tr(text)) + '</p>' + (b || '') + '</div>'; }
+(function(){ var o = VIEWS.matches; VIEWS.matches = function(){ var h = o(); if (S.M.length || (S.pre || []).length) return h;
+  return h.replace(/<section class="card ">\s*<p class="mut">No schedule yet\.[^<]*<\/p><\/section>/, emptyCard('\uD83C\uDFBE', 'No schedule yet', 'Add the players and press Generate schedule in Session.', canManage() ? '<div class="row">' + btn('\u2699\uFE0F ' + tr('Go to Session'), 'A.tab(\'setup\')', 'pri') + '</div>' : '')); }; })();
+/* --- History: actions first, reference cards folded --- */
+(function(){ var o = VIEWS.history; VIEWS.history = function(){ return foldCards(o(), 'hist', false, /(Head-to-head|Player levels|Hall of fame)/i); }; })();
+/* --- Players' pages: new live view, follow your name, appearance for everyone --- */
+function meName(){ return lsGet('pm_me_name', '') || ''; }
+function isMe(n){ var m = meName(); return m && normName(n) === normName(m); }
+function teamStr(s){ return String(s || '').split(' & ').map(function(n){ return isMe(n) ? '<b class="me">' + esc(n) + '</b>' : esc(n); }).join(' & '); }
+vLiveView = function(d){
+  if (!d) return skelCard(); var R = d.r || {}, keys = Object.keys(R).map(Number).sort(function(a, b){ return a - b; }), tot = 0, sc = 0;
+  keys.forEach(function(k){ R[k].forEach(function(m){ tot++; if (m[3]) sc++; }); });
+  var names = viewerNames(d), me = meName(), meOk = me && names.some(function(n){ return normName(n) === normName(me); });
+  var h = '<div class="card lvh">' + (d.done ? '<div class="champ">\uD83C\uDFC1 ' + tr('Tournament finished') + '</div>' : '<span class="livedot">\u25CF ' + tr('Live') + '</span>') +
+    '<h2>' + esc(d.t) + '</h2><div class="mut">' + (d.v ? '\uD83D\uDCCD ' + esc(d.v) + ' · ' : '') + tr('Updated') + ' ' + new Date(d.at).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) + '</div>' +
+    (tot ? '<div class="prog"><i style="width:' + Math.round(sc / tot * 100) + '%"></i></div><div class="mut sm2">' + sc + '/' + tot + ' ' + tr('matches scored') + '</div>' : '') + '</div>';
+  /* follow me */
+  h += '<div class="card follow"><b>\uD83D\uDC64 ' + tr('Follow your matches') + '</b><div class="row"><select onchange="lsSet(\'pm_me_name\',this.value);render()"><option value="">' + tr('Choose your name') + '</option>' + names.map(function(n){ return '<option' + (isMe(n) ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></div>';
+  if (meOk){ var nx = nextFor(d, names.filter(isMe)[0]), row = (d.s || []).filter(function(r){ return isMe(r[1]); })[0];
+    h += nx ? '<div class="nextup' + (nx.r === +d.cur ? ' now' : '') + '"><div class="big">' + (nx.r === +d.cur ? '\uD83C\uDFBE ' + tr('Now playing') : '\u23ED ' + tr('You play next')) + ' · ' + tr('Round') + ' ' + (nx.r + 1) + (d.c > 1 ? ' · ' + tr('Court') + ' ' + (nx.c + 1) : '') + '</div><div>' + tr('with') + ' ' + nx.mine.filter(function(x){ return !isMe(x); }).map(nm).join(' ') + ' · v ' + nx.th.map(nm).join(' & ') + '</div></div>' : '<p class="mut">' + tr('No more matches for you tonight.') + '</p>';
+    if (row) h += '<div class="mut">\uD83C\uDFC6 ' + tr('Your place') + ': <b>#' + row[0] + '</b> · ' + row[5] + ' ' + tr('pts') + '</div>'; }
+  h += '</div>';
+  var mrow = function(m){ return '<div class="lvm' + (m[4] ? ' done' : '') + '">' + (d.c > 1 ? '<span class="tag">' + tr('Court') + ' ' + (m[0] + 1) + '</span>' : '') + '<span class="' + (m[4] === 1 ? 'wn' : '') + '">' + teamStr(m[1]) + '</span> <b class="lsc">' + (m[3] ? esc(m[3]) : 'v') + '</b> <span class="' + (m[4] === 2 ? 'wn' : '') + '">' + teamStr(m[2]) + '</span></div>'; };
+  var cur = R[d.cur], nxt = R[+d.cur + 1];
+  if (cur) h += '<div class="card lvnow"><h3>\u25B6\uFE0F ' + tr('Now') + ' · ' + tr('Round') + ' ' + (+d.cur + 1) + '</h3>' + cur.map(mrow).join('') + '</div>';
+  if (nxt) h += '<div class="card"><h3>\u23ED ' + tr('Next up') + ' · ' + tr('Round') + ' ' + (+d.cur + 2) + '</h3>' + nxt.map(mrow).join('') + '</div>';
+  h += '<div class="card"><h3>\uD83C\uDFC6 ' + tr('Standings') + '</h3><div class="tw"><table class="st"><thead><tr><th>#</th><th class="l">' + tr('Name') + '</th><th>M</th><th>W-D-L</th><th>GD</th><th>' + tr('Pts') + '</th></tr></thead><tbody>' +
+    (d.s || []).map(function(r, i){ return '<tr' + (isMe(r[1]) ? ' class="mer"' : '') + '><td>' + medal(i) + '</td><td class="l">' + pn(r[1]) + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td><b>' + r[5] + '</b></td></tr>'; }).join('') + '</tbody></table></div></div>';
+  var lat = []; keys.forEach(function(k){ R[k].forEach(function(m){ if (m[3]) lat.push(m); }); });
+  if (lat.length) h += '<details class="card fold"><summary><b>\uD83D\uDCCB ' + tr('Latest results') + '</b> <span class="mut">' + lat.length + '</span></summary>' + lat.slice(-10).reverse().map(mrow).join('') + '</details>';
+  if (keys.length) h += '<details class="card fold"><summary><b>\uD83D\uDDD3 ' + tr('Full schedule') + '</b> <span class="mut">' + keys.length + ' ' + tr('rounds') + '</span></summary>' + keys.map(function(k){ return '<div class="lvr"><span class="badge">' + tr('Round') + ' ' + (k + 1) + '</span>' + R[k].map(mrow).join('') + '</div>'; }).join('') + '</details>';
+  return h; };
+function lookMini(){ var acc = (UI.acc || '').toLowerCase();
+  return '<details class="card fold lookm"><summary><b>\uD83C\uDFA8 ' + tr('Appearance') + '</b></summary><div class="seg wrapseg">' + THEMES.map(function(t){ return '<button type="button" class="' + (UI.theme === t[0] ? 'on' : '') + '" onclick="A.theme(\'' + t[0] + '\')">' + t[1] + ' ' + esc(tr(t[2])) + '</button>'; }).join('') + '</div>' +
+    '<div class="swrow" style="margin-top:10px">' + ACCENTS.map(function(c){ return '<button type="button" class="sw' + (acc === c[0] ? ' on' : '') + '" style="background:' + c[0] + '" aria-label="' + esc(tr(c[1])) + '" onclick="A.acc(\'' + c[0] + '\')"></button>'; }).join('') + '</div>' +
+    '<div class="row" style="margin-top:10px">' + prefSeg('fs', 'm', [['s', 'A−'], ['m', 'A'], ['l', 'A+'], ['xl', 'A++']]) + '</div></details>'; }
+(function(){ var _vv = viewerView; viewerView = function(){ var h = _vv.apply(this, arguments); try { if (LIVEVIEW && LIVEVIEW.mode !== 'disp') h += lookMini(); } catch(e){} return h; }; })();
+['theme', 'acc', 'pref'].forEach(function(k){ [typeof LOCK_ALLOW !== 'undefined' ? LOCK_ALLOW : null, typeof SCORE_ALLOW !== 'undefined' ? SCORE_ALLOW : null, typeof VIEW_ALLOW !== 'undefined' ? VIEW_ALLOW : null, typeof ARCH_ALLOW !== 'undefined' ? ARCH_ALLOW : null].forEach(function(o){ if (o) o[k] = 1; }); });
+(function(){ var O = {
+"Add at least 4 players":"ضيف 4 لاعيبة على الأقل","Choose the format and how matches end":"اختار النظام والماتش بيخلص إزاي","Set the start and finish time":"حدد ميعاد البداية والنهاية","Generate the schedule":"اعمل الجدول","Getting started":"يلا نبدأ","optional":"اختياري",
+"No schedule yet":"لسه مفيش جدول","Add the players and press Generate schedule in Session.":"ضيف اللاعيبة ودوس «اعمل الجدول» في الجلسة.","Go to Session":"روح للجلسة",
+"Follow your matches":"تابع ماتشاتك","Now playing":"بتلعب دلوقتي","You play next":"عليك الدور","with":"مع","No more matches for you tonight.":"مفيش ماتشات تانية ليك الليلة.","Your place":"ترتيبك","pts":"نقطة",
+"Full schedule":"الجدول كامل","rounds":"جولات","matches scored":"ماتش متسجل","Name":"الاسم","Pts":"النقط","Close round":"اقفل جولة","Round closed":"الجولة اتقفلت"
 }; for (var k in O) if (!AR[k]) AR[k] = O[k]; AR_RE = null; })();
 wrapActs(A); gateActs(A);
 
