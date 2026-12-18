@@ -9,25 +9,25 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f3f6f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1330" media="(prefers-color-scheme: dark)">
-<title>X3 Padel Club · Session Manager</title>
+<title>Contra Pared Club · Session Manager</title>
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://x3padelclub.github.io/x3PadelClub/">
+<link rel="canonical" href="https://contraparedclub.github.io/">
 <!-- SEARCH CONSOLE: paste your verification tag here (Search Console → Add property → URL prefix → HTML tag), e.g.
 <meta name="google-site-verification" content="PASTE-YOUR-TOKEN-HERE"> -->
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"X3 Padel Club","url":"https://x3padelclub.github.io/x3PadelClub/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","inLanguage":["en","ar"],"description":"Run padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"image":"https://x3padelclub.github.io/x3PadelClub/icons/icon-512.png"},{"@type":"SportsOrganization","name":"X3 Padel Club","sport":"Padel","url":"https://x3padelclub.github.io/x3PadelClub/","logo":"https://x3padelclub.github.io/x3PadelClub/icons/icon-512.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Contra Pared Club","url":"https://contraparedclub.github.io/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","inLanguage":["en","ar"],"description":"Run padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages.","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"image":"https://contraparedclub.github.io/icons/icon-512.png"},{"@type":"SportsOrganization","name":"Contra Pared Club","sport":"Padel","url":"https://contraparedclub.github.io/","logo":"https://contraparedclub.github.io/icons/icon-512.png"}]}</script>
 <meta name="description" content="Run padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages – in English and Arabic.">
-<meta name="application-name" content="X3 Padel Club">
-<meta name="apple-mobile-web-app-title" content="X3 Padel">
+<meta name="application-name" content="Contra Pared Club">
+<meta name="apple-mobile-web-app-title" content="Contra Pared">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="X3 Padel Club">
-<meta property="og:title" content="X3 Padel Club · Session Manager">
+<meta property="og:site_name" content="Contra Pared Club">
+<meta property="og:title" content="Contra Pared Club · Session Manager">
 <meta property="og:description" content="Fair padel schedules, live scores, rankings and club pages.">
-<meta property="og:url" content="https://x3padelclub.github.io/x3PadelClub/">
-<meta property="og:image" content="https://x3padelclub.github.io/x3PadelClub/icons/icon-512.png">
+<meta property="og:url" content="https://contraparedclub.github.io/">
+<meta property="og:image" content="https://contraparedclub.github.io/icons/icon-512.png">
 <meta property="og:image:width" content="512">
 <meta property="og:image:height" content="512">
-<meta property="og:image:alt" content="X3 Padel Club logo">
+<meta property="og:image:alt" content="Contra Pared Club logo">
 <meta name="twitter:card" content="summary"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
 
 <style>:root{--acc:#3b82f6;--bg:#f3f6f9;--card:#ffffff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;--in:#f8fafc;--sh:0 4px 18px rgba(15,23,42,.08);--warn:#f97316;--bad:#ef4444}
@@ -253,6 +253,40 @@ header.hd .t1{white-space:normal;overflow:visible;text-overflow:clip}header.hd .
 .bdg1:hover::before,.bdg1:focus::before{transform:translateX(-50%)}
 .tw:has(.bdg1:focus),.tw:has(.bdg1:hover){overflow:visible}
 .archbar{position:sticky;top:0;z-index:6;box-shadow:var(--sh)}.archbar .btn{margin-inline-start:auto}
+/* ===== v14 UI ===== */
+.fmtsel{width:100%;font-size:15px}
+.tot{min-height:40px;display:flex;align-items:center;font-weight:800;font-size:18px}
+.att2{display:flex;flex-direction:column;gap:2px}
+.arow2{padding:8px 0;border-bottom:1px solid var(--bd);min-width:0}
+.arow2 .an{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.arow2 .an .tag{margin:0}
+.arow2 .ac{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px;min-width:0}
+.tmf{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mut);min-width:0}
+.tmf input{width:108px;min-width:0;min-height:36px;padding:4px 6px}
+.arow2 .ltw{display:flex;align-items:center;gap:4px;min-width:0}
+.arow2 .lt{width:60px}
+.idc{border:1px dashed color-mix(in srgb,var(--acc) 55%,var(--bd));border-radius:12px;padding:10px;margin:8px 0;background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.idh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.idr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-top:1px solid var(--bd);min-width:0}
+.idr .acts{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.advo{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:6px 0}
+.advb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;text-align:start;cursor:pointer}
+.advb b{font-size:16px}.advb span{font-size:12px;color:var(--mut)}
+.advb.fit{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.fees{display:flex;flex-direction:column}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:6px 0;border-bottom:1px solid var(--bd);min-width:0}
+.frow .fn{flex:1 1 160px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.frow .fa{white-space:nowrap}
+.cb.sm{font-size:12px}
+.acch{margin:6px 0 10px;line-height:1.5}.acch .lnk{color:var(--acc);font-weight:700}
+/* phones: nothing may be wider than the screen */
+main input,main select,main textarea,#dlg input,#dlg select,#dlg textarea{max-width:100%}
+main .row,main .chips,main .qrow{flex-wrap:wrap}
+main .arow{flex-wrap:wrap}
+main .fld,main .grid2>*,main .grid3>*{min-width:0}
+main .card,main section{overflow-wrap:anywhere;min-width:0}
+main .pre{overflow-wrap:anywhere}
+@media (max-width:360px){main .grid3{grid-template-columns:1fr 1fr}}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -260,9 +294,9 @@ header.hd .t1{white-space:normal;overflow:visible;text-overflow:clip}header.hd .
 </head>
 <body>
 <div class="wrap">
-<header class="hd"><img id="logo" alt="X3 Padel Club logo" width="52" height="52"><div><h1 class="t1 notr">X3 <span>Padel Club</span></h1><div class="t2">Padel Session Manager</div></div><div class="sp"></div><button class="btn sm ghost" id="homeBtn" onclick="A.startMenu()" aria-label="home">🏠</button><button class="btn sm ghost" id="simpleBtn" onclick="A.simple()">🙂</button><button class="btn sm" id="langBtn" onclick="A.lang()">العربية</button></header>
+<header class="hd"><img id="logo" alt="Contra Pared Club logo" width="52" height="52"><div><h1 class="t1 notr">Contra Pared <span>Club</span></h1><div class="t2">Padel Session Manager</div></div><div class="sp"></div><button class="btn sm ghost" id="homeBtn" onclick="A.startMenu()" aria-label="home">🏠</button><button class="btn sm ghost" id="simpleBtn" onclick="A.simple()">🙂</button><button class="btn sm" id="langBtn" onclick="A.lang()">العربية</button></header>
 <main id="main"><div class="card skelc" aria-busy="true"><div class="skel skh"></div><div class="skel" style="width:90%"></div><div class="skel" style="width:70%"></div><div class="skel" style="width:55%"></div></div></main>
-<noscript><p style="padding:16px">X3 Padel Club needs JavaScript. It runs padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages.</p></noscript>
+<noscript><p style="padding:16px">Contra Pared Club needs JavaScript. It runs padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages.</p></noscript>
 <footer class="notr">© Moghazy</footer>
 </div>
 <nav id="nav"></nav>
@@ -270,11 +304,11 @@ header.hd .t1{white-space:normal;overflow:visible;text-overflow:clip}header.hd .
 <script>
 var PM_BUILD = 'web', PM_TEST = false;
 try { if (location.protocol === 'http:' && !/^(localhost|127\.|\[::1\]|192\.168\.)/.test(location.hostname)) location.replace('https:' + location.href.slice(5)); } catch(e){}
-var LOGO = 'data:image/webp;base64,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';
+var LOGO = 'data:image/webp;base64,UklGRjAJAABXRUJQVlA4ICQJAABQKgCdASpwAHAAPlEejUSjoaEXib3YOAUEoAymxs0RMEbwBzHpy+v78J92/bS8wD9AP6x1WfMB/Ff6J/wv8pwgH9E/rvXFeg75XX7VfBB+037TfAB+tH3/6J9/h+0D+vfkb11XqD2O/cDL/vhfyy9XO83gBfi/8g/t/5FflrxhWa+YF6a/Qv9J/VP3W8YD0b8QD8vuM3js/3fso/zv7Beab88/u3/U/u/+Q+QT+R/03/j/3796f8H803sL/Zj2Zv2T//5E3/S5bS7PoLeDDKMtjO1yxTtN3jAWR8eiSDiD1mmcLkMaphWRbhqphuheN7CzH5qwfkB952ldAXFZARJfiLFF2WjpxxS/d2gs1YJLPE/4M6fjK5XW95Wdp9slExH3OSSg1HopOioZiPhcrRfpBxYovBS0kj2R+w3RRUQTwhd/+BM/x+D/YLASruY4zLV8PBtHHvh6KW0xIAD+8cEzORVeFRsyk48kexgNPJE9tS6bcO2yDxEKW2daMdkx2hVMQ2LmvOeuyHoJ3phNcXituvYg/HI2j5oUvwDBMGaAoo1IM4BwpJXRyhzH7RiDuqj1Zcq5tEe8LQjeVsg6pkH5ACw3tqswhxBQvGw64gsVcMg+VjL8gySAdlkXrGlh5jWIbJb2OpB07MXIUbLNUR1oO8r9CnXzxHkOg3d3GXUusmuV4HWLy9gk1I5NNv5D8Nz5w2P8MzgifIFi2kogvQdPjsHoRZAaBuFxil+Y83DSszm28HMwxjjdJ7JSTRZg7GWE3EUo3/QbajIRHQsoY4NbdKT+aFkCF6huRNdWsRnGtJxbT9IkIHSq+pOX/4w5Y/yE6vwNFf/pENQAkbIoiOTWLMpZ3O3mhki8x2GkMehQ4KtGxyFy4OU4NIZ/IlTRwdsHV0kpd/7xmf1k6xZwVzCx6BNnlbfkIWbABwaNQF3ua7qq6jRrqTm7kBN2JStZoAnRdLn6/hrsQYYbx2x/nOWM55oUv+Oiapfl7RF6MKhCHFiUHGg2sLP/PtFBkgQJCW/cYHglzZZK+S6ZT05M/5IlV8D7mbNzPnDEcxusXFAZKxeay5Abp36GoADd0bmYxEfEK+lIvmEJYs7nRnkrPS4mWZD8R1lg5qIWDrw4eVSsNlRZw/nowkHiFL6FuDEo0h6dw8iclGlHsJpI72FvLa8uP7+qcg2PorpapU90jgzEoVqXq+0BFtJNxcoqaEeG1MtuD2DNPejjqT8zpQdiGLSI94URCqt0xrIf4DKuKlSEdvucOG9sXpyaRISbHiu1jAdWX7HLhEatYGVrnr8Z/ZphuceokYxc8Kj9CnQdbpj/nCPA8I9M+jkDw36ygIoXoADFXtrr04HnXADNnAjwdNgpx8ehHaRxLPG6jDe94q5AT8Aq+/5xZ4eiW5LGN8lAWAvjt7UkqgH1cXS09Ow7INIsLyXhFcPONw+AnbE6h82DsWbK+KYY8euu58GvCk3+Sbc8FNWqr40wKslvsnMtpoAKCsyW/2hbHOH6XECNg87TqFb9ccqBDEhIaNCNb3nfINIMWIq/d4z3KPhuYaVEEEMoxTNpnSbJSa38/184pV28Kp01Y3mFfK9f3y6BxlKjW4/O4JZgpY7kpXgr/M9id0/lXoi49ZwlN2QhzSNxKcdtXEs/1164Sct60dqgf79hsQnCqedpXuLHhnrgBB2Mk4MXB1vRDC9iJ8vXRzwonW/s5KrsqmX9Yxt0cKT/7Py5vXw840/vIg8UB0e+JnjlYEp8ZwcrGvMIG8bn2opf8Mh8S4KtQGDqpMcDQwdZ5exJTL155XhFO/oeDRKas6zi14PNpMHeVe8Av5U+FisxP2X0wQA8Xxyh9x/WN42G6dBRL2lthubgAhM5Z45rbOnhlwxKPSngcePsDiFaeabli1iHR+uwyw/j3DOMSQTvrLZXFmrhwoe6s8NtQNzSPtnrsu7OKNMFki9g0wH+R0m665Y3ygdFMiREH8kmhHQrqKutj76q2aJUV6Q6RUrVvjA4OudBM7b/jbpR2lg28J2vgaJ23ZK5bpYTGw+2m9VFZoC1jAKRJ2B5g079guzUkNjDzgxw4hbd2Zc94ebscnJRhe37A7eC/oQbNh8kUpm8HakGwImxX7nesnPYcqXNjoS76vR9DIpLJZBHKkSt87+Vf4Mc1IF3X2RAF3JHepX8kCzelj5hz+0j1VnL0opb1zSaSExKWB7xFi/e3WdqPn/+HcZEA9+Yo0cLj66BAAxN26DU90b1L6iLLP8xCIvmwfLhT026l1lcvsW4T/3TnQOg14cnRAENm9//C4OgIuOARqy6J8htgm8tQSOwjQfrqAoe8vjrA5T8zMHddgGZSknrHeK3sA0dNXggqq3eAU7jts/FblsQOpP7+xs9fVjwcTke59BOtcU+DKnfD9d+2IhuPG3qsxiezpCZ9MXBOwKKyhEVLQ43dU7S+1Pufhe9UuuYu0ohrrX8L7p/ezst/a5u4V0eysRsqyaYx8afsUtCDqZqypNsPjHEk1sv0Biobt0iV4dz6AzxSdfXw9Pn1z30muYVQU7I32AsSs7Wn5f9UbOf0l8WH4kfv3JNGsY3ZxGxS8vNI4YH0Z3bwZJaJm827c6NO2QHU2E/FGMzzSy2Sk/EZDDsix1BU876E1QJ6wsUPrTyQn+u9u91gMY2Ilme+DDNgbgLRBH5oPb/DpMrP/haToh5FvBL9Ukx4H1/0dDe5o9PwQJp6mEJW3Xywb3eXkq5JaVUB+9bHBJFLTw0AVPYTUniVTMd4gJufD3x5qzWNuBcIvUrv87vR/L5yJfr32m2IGdBKpItk2rJVDt8GiuayGh6O8CpqBTpHPKjnebUP1W4Mab4NrVgZ5/2LotgPa4jmJN8G9JK0FHAHTSzqWCSmsRieTjlTLbIK7hX+klTLuaZ1FD/8CwdimdNB8m9Y5vm130DvvwU2f8a5FVuYG4XwrQG8DRZpFRARelYnQqKyfuSSDymJfFUeRf6hVu2vDLbLC6z6o/veTtT9QpEf2XaI9lsAIpIm/V8xjFK+J/Br8sq+di75DH47iAv7WDBuNI/sLbza2QqDpMzAUPJEkaJ259kZGIANXs3IcxZRN7zlDDlxbKIumDc85dE7ZviB0e1eIJR4AA=';
 document.getElementById('logo').src = LOGO;
 /* clickjacking guard: inside another site's frame the app does not run; it shows a button that opens it in its own tab (no blank page) */
 if (PM_BUILD === 'web'){ var FRAMED = false; try { FRAMED = window.top !== window.self; } catch(e){ FRAMED = true; }
-  if (FRAMED){ window.X3_FRAMED = 1; try { document.body.innerHTML = '<div class="x3framed"><img src="' + LOGO + '" alt="X3 Padel Club logo"><b style="font-size:22px">X3 Padel Club</b><span>For your safety the app opens in its own tab.</span><a href="' + String(location.href).replace(/["<>]/g, '') + '" target="_blank" rel="noopener">Open X3 Padel Club ↗</a></div>'; } catch(e){} } }
+  if (FRAMED){ window.X3_FRAMED = 1; try { document.body.innerHTML = '<div class="x3framed"><img src="' + LOGO + '" alt="Contra Pared Club logo"><b style="font-size:22px">Contra Pared Club</b><span>For your safety the app opens in its own tab.</span><a href="' + String(location.href).replace(/["<>]/g, '') + '" target="_blank" rel="noopener">Open Contra Pared Club ↗</a></div>'; } catch(e){} } }
 /* ===== core.js ===== */
 'use strict';
 var BUILD = (typeof PM_BUILD !== 'undefined') ? PM_BUILD : 'artifact';
@@ -634,13 +668,13 @@ function sessPut(sess){ var c = lsGet('pm_supa', {}) || {};
   lsSet('pm_supa', c); }
 /* SEO: per-view title/description, and noindex for private shared views (live, score entry, sign-up, player, display, check-in) */
 function seoFor(hash, ctx){
-  hash = String(hash || ''); ctx = ctx || {}; var club = ctx.club || 'X3 Padel Club', base = 'X3 Padel Club';
+  hash = String(hash || ''); ctx = ctx || {}; var club = ctx.club || 'Contra Pared Club', base = 'Contra Pared Club';
   var priv = /^#(l|s|x|j|p|d|ci|ev|pp|live)(=|$)/.test(hash);
   if (/^#club(=|~|$)/.test(hash)) return { title:club + ' · Club page | ' + base, desc:'Ranking, upcoming padel events, results and ladder of ' + club + '.', robots:'index,follow' };
   if (/^#l=|^#live/.test(hash)) return { title:'Live scores | ' + base, desc:'Live padel scores and standings.', robots:'noindex,nofollow' };
   if (/^#s=/.test(hash)) return { title:'Score entry | ' + base, desc:'Enter padel match scores.', robots:'noindex,nofollow' };
   if (/^#j=/.test(hash)) return { title:'Sign up | ' + base, desc:'Join the next padel session.', robots:'noindex,nofollow' };
-  if (priv) return { title:base, desc:'X3 Padel Club', robots:'noindex,nofollow' };
+  if (priv) return { title:base, desc:'Contra Pared Club', robots:'noindex,nofollow' };
   var t = ctx.tab ? ctx.tab + ' · ' + base : base + ' · Session Manager';
   return { title:t, desc:'Run padel sessions and tournaments: fair schedules, live scores, standings, levels, leagues and club pages – in English and Arabic.', robots:'index,follow' };
 }
@@ -650,7 +684,7 @@ function seoUpdate(){ try {
   var club = (LIVEVIEW && LIVEVIEW.d && LIVEVIEW.d.t) || (typeof CLUB !== 'undefined' && CLUB && CLUB.name) || '';
   var s = seoFor(location.hash, { tab:tab, club:club }); document.title = s.title;
   setMeta('meta[name="description"]', 'content', s.desc); setMeta('meta[name="robots"]', 'content', s.robots); } catch(e){} }
-function clubAlt(){ try { return ((typeof CLUB !== 'undefined' && CLUB && CLUB.name) || (LIVEVIEW && LIVEVIEW.d && LIVEVIEW.d.t) || 'X3 Padel Club') + ' logo'; } catch(e){ return 'X3 Padel Club logo'; } }
+function clubAlt(){ try { return ((typeof CLUB !== 'undefined' && CLUB && CLUB.name) || (LIVEVIEW && LIVEVIEW.d && LIVEVIEW.d.t) || 'Contra Pared Club') + ' logo'; } catch(e){ return 'Contra Pared Club logo'; } }
 
 /* ===== gen.js ===== */
 /* ===== Americano Teams: fixed pairs play a round robin, then new pairs are drawn, until everyone has partnered everyone or time runs out ===== */
@@ -685,7 +719,11 @@ function amtEngine(names, maxRounds, startR, kept, rnd){
   var C = Math.max(1, +S.courts || 1), T = tally(genHistory(kept || []), names), out = [], r = startR, cy = 0;
   (kept || []).forEach(function(m){ if (m.cy != null) cy = Math.max(cy, m.cy + 1); });
   var limit = maxRounds > 0 ? maxRounds : amtNeed(names.length, C), queue = [];
-  function refill(){ var F = amtFactors(names, rnd); F.forEach(function(f){ f.rep = f.p.filter(function(q){ return T.pc[pk(q[0], q[1])]; }).length; }); F.sort(function(x, y){ return (x.rep - y.rep) || (x.cl - y.cl); }); queue = F; }
+  function refill(){ var PR = PRULES || pairRules(names), un = PR.units.filter(function(u){ return names.indexOf(u[0]) >= 0 && names.indexOf(u[1]) >= 0; }), inU = {}; un.forEach(function(u){ inU[u[0]] = inU[u[1]] = 1; });
+    var rest = names.filter(function(x){ return !inU[x]; }), F = rest.length >= 2 ? amtFactors(rest, rnd) : [{ p:[], out:rest[0] || null, cl:0 }];
+    F.forEach(function(f){ f.p = f.p.concat(un.map(function(u){ return lrOrder(u.slice()); })); f.bad = f.p.filter(function(q){ return PR.no[pk(q[0], q[1])]; }).length; f.rep = f.p.filter(function(q){ return T.pc[pk(q[0], q[1])] && PR.mate[q[0]] !== q[1]; }).length; });
+    var good = F.filter(function(f){ return !f.bad; }); if (good.length) F = good;
+    F.sort(function(x, y){ return (x.bad - y.bad) || (x.rep - y.rep) || (x.cl - y.cl); }); queue = F; }
   refill(); var firstPass = true;
   while (r - startR < limit){
     if (!queue.length){ if (maxRounds <= 0) break; refill(); firstPass = false; }
@@ -705,7 +743,7 @@ function amtBanner(r){ var ms = S.M.filter(function(m){ return m.r === r; }); if
   return '<div class="banner">🤝 <b>' + tr('Teams set') + ' ' + (cy + 1) + '</b> · ' + Object.keys(teams).map(esc).join(' · ') + (sit ? ' · ' + tr('Out this set') + ': ' + esc(sit) : '') + '</div>'; }
 var ONDEMAND = { mex:1, kotc:1 };
 function isOnDemand(){ return ONDEMAND[S.fmt] || (S.fmt === 'fx' && S.stage === 'tmx'); }
-function estLen(){ var sc = S.scoring; return Math.ceil((2 * sc.gps - 1) * (+sc.sets === 2 ? 2.5 : 1) * 2.5 / 5) * 5; }
+function estLen(){ var sc = S.scoring, g = (+sc.gps || 6) * (+sc.sets === 2 ? 2.4 : 1.6); return Math.max(8, Math.round(g * 2.5)); }
 function loggedMin(L){ var n = S.pre.filter(function(p){ return p.rd == null && (p.ph == null || p.ph === curPh()) && !p.f; }).length; if (!n || +S.used) return 0; return Math.ceil(n / Math.max(1, +S.courts)) * ((L || +S.ovr || 15) + (+S.chg || 0)); }
 function fmtMin(m){ m = Math.round(m); if (S.st && /^\d{1,2}:\d{2}$/.test(S.st)){ var p = S.st.split(':'); var t = (+p[0]) * 60 + (+p[1]) + m; t = ((t % 1440) + 1440) % 1440; return ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + t % 60).slice(-2); } return m + "'"; }
 
@@ -722,9 +760,10 @@ function tally(hist, names){
   /* rotation fairness: fewest games first, then longest rest (by rounds), then shortest current run on court */
   function fairOrder(names, T, rnd){
     function lr(n){ return T.lr[n] == null ? -9 : T.lr[n]; } function rn(n){ return T.lr[n] === T.rr ? (T.run[n] || 0) : 0; }
+    if (FAIRX){ var df = function(n){ return Math.round(((FAIRX.e[n] || 0) - (FAIRX.g[n] || 0)) * 1000) / 1000; }; return shuffle(names, rnd).sort(function(a, b){ return (df(b) - df(a)) || (lr(a) - lr(b)) || (rn(a) - rn(b)); }); }
     return shuffle(names, rnd).sort(function(a, b){ return (T.g[a] - T.g[b]) || (lr(a) - lr(b)) || (rn(a) - rn(b)); });
   }
-  function fairKey(T, n){ return T.g[n] + ':' + (T.lr[n] == null ? -9 : T.lr[n]) + ':' + (T.lr[n] === T.rr ? (T.run[n] || 0) : 0); }
+  function fairKey(T, n){ if (FAIRX) return Math.round(((FAIRX.e[n] || 0) - (FAIRX.g[n] || 0)) * 1000) / 1000 + ':' + (T.lr[n] == null ? -9 : T.lr[n]) + ':' + (T.lr[n] === T.rr ? (T.run[n] || 0) : 0); return T.g[n] + ':' + (T.lr[n] == null ? -9 : T.lr[n]) + ':' + (T.lr[n] === T.rr ? (T.run[n] || 0) : 0); }
   function roundTally(T, ms){ T.rr++; ms.forEach(function(t){ t[0].concat(t[1]).forEach(function(n){ if (T.lr[n] !== T.rr){ T.run[n] = T.lr[n] === T.rr - 1 ? (T.run[n] || 0) + 1 : 1; T.lr[n] = T.rr; } }); }); }
 
 /* ---------- plan ---------- */
@@ -753,14 +792,19 @@ function makePlan(kept, startR){ startR = startR || 0;
     plan.slots = Math.max(0, slots); plan.end = elapsed + plan.slots * (L + chg);
     if (plan.slots < need && S.fmt !== 'fx' && S.fmt !== 'amt') warn.push('Not enough time for everyone to partner everyone (' + plan.slots + ' of ' + need + ' rounds)');
   } else {
-    var Rn = +S.rnd || 0;
-    if (!Rn){ Rn = need; if ((S.fmt === 'am' || S.fmt === 'mx') && per && n > per){ for (var e = 0; e <= 12; e++){ if (((need + e) * per) % n === 0){ Rn = need + e; break; } } } }
-    plan.slots = Rn; plan.L = estLen(); plan.rec = plan.L; plan.end = (startR + plan.slots) * (plan.L + chg);
-    info.push('Estimated total time: ' + plan.end + ' min');
+    var Rn = +S.rnd || 0, Ls = +S.ovr || estLen();
+    if (!Rn){ Rn = need; if ((S.fmt === 'am' || S.fmt === 'mx') && per && n > per){ for (var e = 0; e <= 12; e++){ if (((need + e) * per) % n === 0){ Rn = need + e; break; } } }
+      if (timeKnown() && S.fmt !== 'fx' && S.fmt !== 'box' && !isOnDemand()){ var remT = sessMin() - ((+S.used || 0) + loggedMin(Ls) + startR * (Ls + chg)), fit = Math.max(0, Math.floor(remT / (Ls + chg)));
+        if (fit < Rn){ var Rf = fit; if ((S.fmt === 'am' || S.fmt === 'mx') && per && n > per){ for (var d2 = 0; d2 <= n && fit - d2 > 0; d2++){ if (((fit - d2) * per) % n === 0){ Rf = fit - d2; break; } } }
+          info.push('Fits ' + Rf + ' rounds in your session time (about ' + Ls + ' min per match)'); Rn = Rf; } } }
+    plan.slots = Rn; plan.L = Ls; plan.rec = plan.L; plan.end = (+S.used || 0) + loggedMin(Ls) + (startR + plan.slots) * (plan.L + chg);
+    info.push('Estimated total time: ' + plan.end + ' min' + (timeKnown() ? ' of ' + sessMin() : ''));
   }
   if ((S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'mex') && per && n > per && plan.slots){
     var tot = plan.slots * per, hi = Math.ceil(tot / n), lo = Math.floor(tot / n), x = tot - lo * n;
-    if (x) warn.push(x + ' players have ' + hi + ' games, ' + (n - x) + ' have ' + lo);
+    var tmd = act().some(function(p){ return (S.arr || {})[p.n] || (S.dep || {})[p.n] || (S.joinR || {})[p.n] > 0 || ((S.away || {})[p.n] || []).length; });
+    if (tmd) info.push('Games are shared by the time each player is there (late arrivals and early leavers)');
+    else if (x) warn.push(x + ' players have ' + hi + ' games, ' + (n - x) + ' have ' + lo);
     else info.push('Everyone plays ' + lo + ' games');
   }
       if (n % 4 && S.fmt !== 'fx') info.push((n - per) + ' resting each round');
@@ -774,32 +818,158 @@ function makePlan(kept, startR){ startR = startR || 0;
   return plan;
 }
 
+/* ---------- availability: late arrival / leaving early (times), away periods, players added mid-session ---------- */
+var GEN_L = 0, FAIRX = null, PRULES = null;
+function tMin(t){ var m = /^(\d{1,2}):(\d{2})$/.exec(String(t == null ? '' : t).trim()); return m && +m[1] < 24 && +m[2] < 60 ? (+m[1]) * 60 + (+m[2]) : null; }
+function relMin(t){ var a = tMin(t), s = tMin(S.st); if (a == null || s == null) return null; var d = a - s; if (d < -360) d += 1440; else if (d > 1080) d -= 1440; return d; }
+function timeKnown(){ return tMin(S.st) != null && tMin(S.et) != null; }
+function sessMin(){ var s = tMin(S.st), e = tMin(S.et); if (s != null && e != null){ var d = e - s; if (d <= 0) d += 1440; return d; } return +S.dur || 0; }
+function hm(m){ m = Math.max(0, Math.round(+m || 0)); return Math.floor(m / 60) + 'h' + ('0' + m % 60).slice(-2); }
+function genL(){ return GEN_L || (S.gen && S.gen.L) || (S.plan && S.plan.L) || +S.ovr || (S.scoring.mode === 'tm' ? 15 : estLen()); }
+function rStart(r, L){ L = L || genL(); return (+S.used || 0) + loggedMin(L) + r * (L + (+S.chg || 0)); }
+function openRound(){ return Math.max(playedMaxRound() + 1, 0); }
+function availAt(n, r, L){
+  if (S.joinR && S.joinR[n] != null && r < S.joinR[n]) return false;
+  var aw = S.away && S.away[n]; if (aw) for (var i = 0; i < aw.length; i++){ if (r >= aw[i][0] && (aw[i][1] == null || r < aw[i][1])) return false; }
+  if (tMin(S.st) == null) return true; L = L || genL();
+  var a = relMin((S.arr || {})[n]), d = relMin((S.dep || {})[n]), st = rStart(r, L);
+  if (a != null && st < a) return false;
+  if (d != null && st + L > d) return false;
+  return true;
+}
+/* round from which a player can play (for the attendance screen) */
+function firstRoundFor(n){ var L = genL(); for (var r = 0; r < 60; r++) if (availAt(n, r, L)) return r; return null; }
+/* "always partners" and "never partners" rules for the players taking part */
+function pairRules(names){ var inN = {}; (names || []).forEach(function(n){ inN[n] = 1; }); var P = S.pairs || {}, r = { no:{}, mate:{}, units:[] };
+  (P.no || []).forEach(function(p){ if (p && p[0] && p[1] && p[0] !== p[1]) r.no[pk(p[0], p[1])] = 1; });
+  if (S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'amt') (P.yes || []).forEach(function(p){ if (!p || !p[0] || !p[1] || p[0] === p[1] || !inN[p[0]] || !inN[p[1]] || r.mate[p[0]] || r.mate[p[1]]) return; r.mate[p[0]] = p[1]; r.mate[p[1]] = p[0]; r.units.push([p[0], p[1]]); });
+  return r; }
+/* games each player should have had for the rounds he was there (share of the places on court) and the games he had */
+function expShare(kept, names, L){
+  var e = {}, g = {}, rs = {}, run = {}, inN = {}, byR = {}, ph = curPh();
+  names.forEach(function(n){ e[n] = 0; g[n] = 0; rs[n] = 0; run[n] = 0; inN[n] = 1; });
+  timeline(kept || []).forEach(function(x){ if (x.p && ((x.p.ph != null && x.p.ph !== ph) || x.p.f)) return; var r = x.rd == null || x.rd < 0 ? -1 : x.rd; (byR[r] = byR[r] || []).push(x.t); });
+  Object.keys(byR).map(Number).sort(function(a, b){ return a - b; }).forEach(function(r){
+    var ts = byR[r], on = {}, cnt = 0; ts.forEach(function(t){ t[0].concat(t[1]).forEach(function(n){ on[n] = (on[n] || 0) + 1; cnt++; }); });
+    if (r < 0){ names.forEach(function(n){ e[n] += cnt / Math.max(1, names.length); g[n] += on[n] || 0; }); return; }
+    var av = names.filter(function(n){ return on[n] || availAt(n, r, L); }), extra = Object.keys(on).filter(function(n){ return !inN[n]; }).length, share = cnt / Math.max(1, av.length + extra);
+    av.forEach(function(n){ e[n] += share; if (on[n]){ g[n] += on[n]; run[n]++; rs[n] = 0; } else { rs[n]++; run[n] = 0; } });
+  });
+  return { e:e, g:g, rs:rs, run:run };
+}
+function amKey(x){ return Math.round(x[0] * 1000) / 1000 + ':' + x[1] + ':' + x[2]; }
+/* who plays this round: most games owed first, then longest rest, then shortest run on court; "always partners" go on together */
+function amPick(av, need, sc, units, rnd){
+  var ents = [], inU = {};
+  units.forEach(function(u){ if (av.indexOf(u[0]) >= 0 && av.indexOf(u[1]) >= 0){ inU[u[0]] = inU[u[1]] = 1; var a = sc[u[0]], b = sc[u[1]]; ents.push({ m:u.slice(), k:[(a[0] + b[0]) / 2, Math.max(a[1], b[1]), Math.min(a[2], b[2])], x:rnd() }); } });
+  av.forEach(function(n){ if (!inU[n]) ents.push({ m:[n], k:sc[n], x:rnd() }); });
+  var q = function(v){ return Math.round(v * 1000) / 1000; };
+  ents.sort(function(a, b){ return (q(b.k[0]) - q(a.k[0])) || (b.k[1] - a.k[1]) || (a.k[2] - b.k[2]) || (a.x - b.x); });
+  var sel = [], left = need, last = null;
+  ents.forEach(function(e){ if (left > 0 && e.m.length <= left){ e.used = 1; sel = sel.concat(e.m); left -= e.m.length; last = e; } });
+  ents.forEach(function(e){ if (left > 0 && !e.used) e.m.forEach(function(n){ if (left > 0){ sel.push(n); left--; } }); });
+  /* Left/Right balance: only players tied with the last one picked can be swapped */
+  if (sidesOn() && last && !left){
+    var bk = amKey(last.k), tie = ents.filter(function(e){ return e.m.length === 1 && amKey(e.k) === bk; });
+    var fixed = ents.filter(function(e){ return e.used && !(e.m.length === 1 && amKey(e.k) === bk); }), slots = need - sum(fixed.map(function(e){ return e.m.length; }));
+    if (tie.length > slots && slots > 0 && fixed.every(function(e){ return sel.indexOf(e.m[0]) >= 0; })){
+      var base = [].concat.apply([], fixed.map(function(e){ return e.m; })), cnt = { L:0, R:0 }; base.forEach(function(n){ var s = sideOf(n); if (s !== 'F') cnt[s]++; });
+      var pool = tie.map(function(e){ return e.m[0]; }), add = [];
+      while (add.length < slots && pool.length){ var want = cnt.L < cnt.R ? 'L' : cnt.R < cnt.L ? 'R' : null, i = -1;
+        if (want) i = pool.findIndex(function(n){ return sideOf(n) === want; }); if (i < 0) i = pool.findIndex(function(n){ return sideOf(n) === 'F'; }); if (i < 0) i = 0;
+        var p = pool.splice(i, 1)[0], sd = sideOf(p); if (sd !== 'F') cnt[sd]++; add.push(p); }
+      sel = base.concat(add);
+    }
+  }
+  return sel;
+}
+function amOrder(av, sc, rnd){ var x = {}; av.forEach(function(n){ x[n] = rnd(); }); var q = function(v){ return Math.round(v * 1000) / 1000; };
+  return av.slice().sort(function(a, b){ return (q(sc[b][0]) - q(sc[a][0])) || (sc[b][1] - sc[a][1]) || (sc[a][2] - sc[b][2]) || (x[a] - x[b]); }); }
+
 /* ---------- Americano engine ---------- */
 function amEngine(names, rounds, startR, hist, rnd, opt){
-  opt = opt || {}; var T = tally(hist, names), C = Math.max(1, +S.courts || 1), out = [], seq = T.t;
-  var k = Math.min(C, Math.floor(names.length / 4)); if (!k) return out;
-  var mixed = S.fmt === 'mx' || opt.mixed;
+  opt = opt || {}; var T = tally(hist, names), C = Math.max(1, +S.courts || 1), out = [], seq = T.t, L = opt.L || genL();
+  var mixed = S.fmt === 'mx' || opt.mixed, PR = PRULES || pairRules(names), units = mixed ? [] : PR.units;
+  var X0 = expShare(opt.kept || [], names, L), E = X0.e, G = X0.g, RS = X0.rs, RUN = X0.run;
   for (var r = 0; r < rounds; r++){
-          var order = fairOrder(names, T, rnd);
-      var sel;
-    if (mixed){ var men = order.filter(function(n){ return playerOf(n).g === 'M'; }), wom = order.filter(function(n){ return playerOf(n).g === 'W'; });
+    var rr = startR + r, av = names.filter(function(n){ return availAt(n, rr, L); }), k = Math.min(C, Math.floor(av.length / 4));
+    if (!k) continue;   /* fewer than 4 players available in this round */
+    var sc = {}, nz = (+opt.noise || 0) * Math.max(0, 1 - r / Math.max(1, rounds * 0.75)); av.forEach(function(n){ sc[n] = [E[n] - G[n] + (nz ? (rnd() - 0.5) * nz : 0), RS[n] || 0, RUN[n] || 0]; });
+    var sel;
+    if (mixed){ var order = amOrder(av, sc, rnd), men = order.filter(function(n){ return playerOf(n).g === 'M'; }), wom = order.filter(function(n){ return playerOf(n).g === 'W'; });
       var kk = Math.min(k * 2, men.length, wom.length); sel = men.slice(0, kk).concat(wom.slice(0, kk));
       order.forEach(function(n){ if (sel.length < k * 4 && sel.indexOf(n) < 0) sel.push(n); }); }
-          else sel = sidePick(order, k * 4, T);
-      var best = null, bc = Infinity;
-    for (var tr = 0; tr < 500; tr++){
-      var s = shuffle(sel, rnd), c = 0;
-      for (var q = 0; q < k; q++){ var a = s.slice(q * 4, q * 4 + 4); c += pairCost([a[0], a[1]], [a[2], a[3]], T, mixed); }
-      if (c < bc){ bc = c; best = s; if (c === 0) break; }
+    else sel = amPick(av, k * 4, sc, units, rnd);
+    var uIn = units.filter(function(u){ return sel.indexOf(u[0]) >= 0 && sel.indexOf(u[1]) >= 0; }), tries = uIn.length ? 600 : 250;
+    var costOf = function(s){ var c = 0; for (var q = 0; q < k; q++){ var a = s.slice(q * 4, q * 4 + 4); c += pairCost([a[0], a[1]], [a[2], a[3]], T, mixed); }
+      uIn.forEach(function(u){ if (Math.floor(s.indexOf(u[0]) / 2) !== Math.floor(s.indexOf(u[1]) / 2)) c += 5000; }); return c; };
+    var best = null, bc = Infinity;
+    for (var t = 0; t < tries; t++){ var s = shuffle(sel, rnd), c = costOf(s); if (c < bc){ bc = c; best = s; if (c === 0) break; } }
+    /* local improvement: swap two players between teams while it does not get worse */
+    for (var it = 0, itN = bc > 0 ? 40 * sel.length : 0; it < itN; it++){ var i1 = Math.floor(rnd() * best.length), i2 = Math.floor(rnd() * best.length); if (Math.floor(i1 / 2) === Math.floor(i2 / 2)) continue;
+      var tmp = best[i1]; best[i1] = best[i2]; best[i2] = tmp; var c2 = costOf(best); if (c2 <= bc) bc = c2; else { best[i2] = best[i1]; best[i1] = tmp; } if (bc === 0) break; }
+    var rt = [], on = {};
+    for (var q2 = 0; q2 < k; q2++){
+      var g4 = best.slice(q2 * 4, q2 * 4 + 4), tm = [lrOrder([g4[0], g4[1]]), lrOrder([g4[2], g4[3]])];
+      out.push(canon({ r:rr, c:q2, t:tm })); addTally(T, tm, seq++); rt.push(tm); g4.forEach(function(n){ on[n] = 1; });
     }
-          var rt = [];
-      for (var q2 = 0; q2 < k; q2++){
-              var g4 = best.slice(q2 * 4, q2 * 4 + 4), t = [lrOrder([g4[0], g4[1]]), lrOrder([g4[2], g4[3]])];
-        out.push(canon({ r:startR + r, c:q2, t:t })); addTally(T, t, seq++); rt.push(t);
-      }
-      roundTally(T, rt);
+    roundTally(T, rt);
+    var share = k * 4 / av.length;
+    av.forEach(function(n){ E[n] += share; if (on[n]){ G[n]++; RUN[n] = (RUN[n] || 0) + 1; RS[n] = 0; } else { RS[n] = (RS[n] || 0) + 1; RUN[n] = 0; } });
   }
   return out;
+}
+/* ---------- schedule quality: rotation first (equal share, no long rests or long runs), then partners, sides, opponents ---------- */
+function schedQuality(kept, fresh, names, L, PR){
+  PR = PR || pairRules(names); var inN = {}, e = {}, g = {}, rs = {}, run = {}, ph = curPh(), byR = {}, mRest = 0, mRun = 0;
+  names.forEach(function(n){ inN[n] = 1; e[n] = 0; g[n] = 0; rs[n] = 0; run[n] = 0; });
+  var rOver = 0, pc = {}, oc = {}, slots = 0, nv = 0, us = 0, clash = 0;
+  timeline((kept || []).concat(fresh || [])).forEach(function(x){ if (x.p && ((x.p.ph != null && x.p.ph !== ph) || x.p.f)) return; var r = x.rd == null || x.rd < 0 ? -1 : x.rd; (byR[r] = byR[r] || []).push(x.t); });
+  Object.keys(byR).map(Number).sort(function(a, b){ return a - b; }).forEach(function(r){
+    var ts = byR[r], on = {}, cnt = 0;
+    ts.forEach(function(t){ t[0].concat(t[1]).forEach(function(n){ on[n] = (on[n] || 0) + 1; cnt++; });
+      t.forEach(function(tm, x){
+        if (tm.length === 2){ var kk = pk(tm[0], tm[1]); if (PR.no[kk]) nv++; if (PR.mate[tm[0]] !== tm[1]){ pc[kk] = (pc[kk] || 0) + 1; slots++; } if (sidesOn() && S.fmt !== 'fx' && sideClash(tm)) clash++; }
+        tm.forEach(function(p){ var u = PR.mate[p]; if (u && tm.indexOf(u) < 0 && t[1 - x].indexOf(u) >= 0) us++; t[1 - x].forEach(function(o){ var ok2 = pk(p, o); oc[ok2] = (oc[ok2] || 0) + 0.5; }); }); }); });
+    if (r < 0){ names.forEach(function(n){ e[n] += cnt / Math.max(1, names.length); g[n] += on[n] || 0; }); return; }
+    var av = names.filter(function(n){ return on[n] || availAt(n, r, L); }), extra = Object.keys(on).filter(function(n){ return !inN[n]; }).length, tot = av.length + extra, share = cnt / Math.max(1, tot);
+    var q = Math.max(0, tot - cnt), slk = q && cnt && q % cnt === 0 ? 1 : 0, idRest = q && cnt ? Math.ceil(q / cnt) + slk : 0, idRun = q ? Math.ceil(cnt / q) + slk : 1e9;
+    av.forEach(function(n){ e[n] += share;
+      if (on[n]){ g[n] += on[n]; run[n]++; rs[n] = 0; if (q) mRun = Math.max(mRun, run[n]); if (run[n] > idRun) rOver++; }
+      else { rs[n]++; run[n] = 0; mRest = Math.max(mRest, rs[n]); if (rs[n] > idRest) rOver++; } });
+  });
+  var dev = names.map(function(n){ return g[n] - e[n]; }), spread = dev.length ? Math.max.apply(null, dev) - Math.min.apply(null, dev) : 0, P = 0;
+  var sdOn = sidesOn() && S.fmt !== 'fx';
+  var dg = {}; names.forEach(function(n){ dg[n] = 0; });
+  for (var i = 0; i < names.length; i++) for (var j = i + 1; j < names.length; j++){ var a = names[i], b = names[j]; if (!PR.no[pk(a, b)] && !PR.mate[a] && !PR.mate[b] && !(sdOn && sideClash([a, b]))){ P++; dg[a]++; dg[b]++; } }
+  var pg = {}; Object.keys(pc).forEach(function(k){ k.split('|').forEach(function(n){ pg[n] = (pg[n] || 0) + pc[k]; }); });
+  var perP = 0; names.forEach(function(n){ if (!PR.mate[n]) perP += Math.max(0, (pg[n] || 0) - dg[n]); });
+  var rep = 0; Object.keys(pc).forEach(function(k){ rep += Math.max(0, pc[k] - 1); });
+  var minRep = Math.max(0, slots - P, Math.ceil(perP / 2)), repEx = Math.max(0, rep - minRep), oppSq = 0; Object.keys(oc).forEach(function(k){ oppSq += oc[k] * oc[k]; });
+  var spreadPen = Math.max(0, Math.ceil(spread - 1 - 1e-6)), rot = spreadPen * 10 + rOver;
+  return { rot:rot, cost:1e6 * (nv + us) + 1e4 * rot + 100 * repEx + 30 * clash + oppSq / 4, spread:spread, spreadPen:spreadPen, rOver:rOver, mRest:mRest, mRun:mRun, rep:rep, minRep:minRep, repEx:repEx, slots:slots, nv:nv, us:us, clash:clash, e:e, g:g };
+}
+function schedHash(ms){ var s = (ms || []).map(function(m){ return m.r + '|' + m.c + '|' + sigOf(m); }).sort().join(';'); return hash(s) + ':' + s.length; }
+function genSig(kept, names){ return JSON.stringify([S.fmt, S.courts, S.sideMode, S.bal, S.scoring.mode, S.plan && S.plan.slots, kept.map(function(m){ return m.id + ':' + (hasScore(S.res[m.id]) ? 1 : 0); }), names, S.arr || {}, S.dep || {}, S.away || {}, S.joinR || {}, S.pairs || {}, S.st, S.used]); }
+function candN(rounds, k){ var w = Math.max(1, (+rounds || 1) * Math.max(1, k)); return Math.max(8, Math.min(60, Math.floor(1200 / w) + 6)); }
+/* try several schedules and keep the fairest; pressing Update / Reshuffle again gives a DIFFERENT schedule that is just as fair, or says none exists */
+function pickSchedule(eng, kept, names, opts, seedB){
+  var k = Math.min(+S.courts || 1, Math.floor(names.length / 4)), N = opts.cands || candN(S.plan && S.plan.slots, k), L = GEN_L || genL();
+  var sig = genSig(kept, names), G0 = S.gtry && S.gtry.sig === sig ? S.gtry : null, retry = !!(G0 && (opts.update || opts.reshuffle || opts.retry));
+  if (retry) N = Math.max(N, 24);
+  var cur = retry ? S.M.filter(function(m){ return kept.indexOf(m) < 0; }) : [], curH = retry ? schedHash(cur) : '';
+  var base = seedB + (retry ? (G0.n || 1) * 1000003 : 0), C = [];
+  for (var i = 0; i < N; i++){ var m = eng(rngOf(base + i * 7907), i); C.push({ m:m, q:schedQuality(kept, m, names, L, PRULES), h:schedHash(m) }); }
+  var minRot = Math.min.apply(null, C.map(function(c){ return c.q.rot; }));
+  if (retry){
+    var seen = {}; (G0.seen || []).concat([curH]).forEach(function(h){ seen[h] = 1; });
+    var lim = Math.min(minRot, G0.rot == null ? minRot : G0.rot), ok = C.filter(function(c){ return c.q.rot <= lim && !seen[c.h]; });
+    G0.n = (G0.n || 1) + 1;
+    if (!ok.length) return { same:1, msg:'This is already the fairest rotation for these players – no other schedule is just as fair, so it was kept.' };
+    ok.sort(function(a, b){ return a.q.cost - b.q.cost; }); var b0 = ok[0];
+    G0.seen = (G0.seen || []).concat([curH, b0.h]).slice(-80); G0.rot = Math.min(G0.rot == null ? b0.q.rot : G0.rot, b0.q.rot); return { m:b0.m, q:b0.q, alt:1 };
+  }
+  C.sort(function(a, b){ return a.q.cost - b.q.cost; }); var b1 = C[0]; S.gtry = { sig:sig, rot:b1.q.rot, seen:[b1.h], n:1 }; return { m:b1.m, q:b1.q };
 }
 function sidesOn(){ return S.sideMode !== 'any'; }
 /* fairness first: players are chosen by fewest games then longest rest; only players tied on both are swapped to balance Left/Right */
@@ -832,6 +1002,8 @@ function pairCost(t0, t1, T, mixed){
     if (mixed && playerOf(t[0]).g === playerOf(t[1]).g) c += 60;
     t.forEach(function(p){ (x ? t0 : t1).forEach(function(q){ c += 1.5 * (T.oc[pk(p, q)] || 0); }); }); });
   if (S.bal){ function rv(n){ var e = eloOf(n); return e == null ? D2 : e; } c += Math.abs(rv(t0[0]) + rv(t0[1]) - rv(t1[0]) - rv(t1[1])) / 25; }
+  var PR = PRULES; if (PR){ [t0, t1].forEach(function(t){ if (t.length === 2 && PR.no[pk(t[0], t[1])]) c += 500;
+    t.forEach(function(p, i){ var u = PR.mate[p]; if (u && t[1 - i] !== u && (t0.indexOf(u) >= 0 || t1.indexOf(u) >= 0)) c += 1000; }); }); }
   return c;
 }
 function addTally(T, t, seq){ t[0].concat(t[1]).forEach(function(n){ T.g[n] = (T.g[n] || 0) + 1; T.last[n] = seq; });
@@ -847,7 +1019,7 @@ function mexRound(names, rIdx, hist, rnd){
   for (var q = 0; q < k; q++){
     var g = order.slice(q * 4, q * 4 + 4), opts = [[[g[0], g[3]], [g[1], g[2]]], [[g[0], g[2]], [g[1], g[3]]], [[g[0], g[1]], [g[2], g[3]]]];
     var best = opts[0], bs = Infinity;
-    if (sidesOn()) opts.forEach(function(o){ var s = 0; o.forEach(function(t){ var a = sideOf(t[0]), b = sideOf(t[1]); if (a === b && a !== 'F') s++; }); if (s < bs){ bs = s; best = o; } });
+    opts.forEach(function(o){ var s = 0; o.forEach(function(t){ var a = sideOf(t[0]), b = sideOf(t[1]); if (sidesOn() && a === b && a !== 'F') s++; if (PRULES && PRULES.no[pk(t[0], t[1])]) s += 100; }); if (s < bs){ bs = s; best = o; } });
       res.push(canon({ r:rIdx, c:q, t:best.map(lrOrder) }));
   }
   return res;
@@ -860,6 +1032,7 @@ function kotcSplit(four, T, win){
   o.forEach(function(x){ var s = 10 * ((T.pc[pk(x[0][0], x[0][1])] || 0) + (T.pc[pk(x[1][0], x[1][1])] || 0));
     if (win) x.forEach(function(t){ if ((win.indexOf(t[0]) >= 0) === (win.indexOf(t[1]) >= 0)) s += 1; });
     if (sidesOn()) x.forEach(function(t){ var a = sideOf(t[0]), b = sideOf(t[1]); if (a === b && a !== 'F') s += 3; });
+    if (PRULES) x.forEach(function(t){ if (PRULES.no[pk(t[0], t[1])]) s += 100; });
     if (s < bs){ bs = s; best = x; } });
   return best;
 }
@@ -930,6 +1103,11 @@ function buildTeams(rnd){
     if (tail.length % 2){ var f = tail.pop(); flo.push(f); msg.push('Odd number: ' + f + ' plays as a floater'); }
     while (tail.length) pairs.push([tail.shift(), tail.shift()]);
   }
+  var NO = (PRULES || { no:{} }).no;
+  for (var it = 0; it < pairs.length * 2; it++){ var bi = -1; pairs.forEach(function(p, x){ if (bi < 0 && NO[pk(p[0], p[1])]) bi = x; }); if (bi < 0) break; var fixed = false, pb = pairs[bi];
+    for (var qi = 0; qi < pairs.length && !fixed; qi++){ if (qi === bi) continue; var qq = pairs[qi];
+      [[[pb[0], qq[1]], [qq[0], pb[1]]], [[pb[0], qq[0]], [pb[1], qq[1]]]].some(function(o){ if (!NO[pk(o[0][0], o[0][1])] && !NO[pk(o[1][0], o[1][1])]){ pairs[bi] = o[0]; pairs[qi] = o[1]; fixed = true; return true; } return false; }); }
+    if (!fixed){ msg.push('Could not keep apart: ' + pb.join(' & ')); break; } }
   pairs.forEach(function(p){ teams.push({ n:p.join(' & '), m:p }); });
   return { teams:teams, flo:flo, msg:msg };
 }
@@ -1096,37 +1274,57 @@ function tmxRound(E, rIdx, kept, rnd){
 function generate(opts){
   opts = opts || {}; var msgs = [];
   S.P = parseP(S.raw); if (opts.reshuffle) S.seed = (+S.seed || 1) + 1;
-  var rnd = rngOf((+S.seed || 1) * 7919 + S.M.length);
-  /* rounds up to the last round with any score (schedule or Log) are kept; everything after is rebuilt */
+  var seedB = (+S.seed || 1) * 7919 + S.M.length, rnd = rngOf(seedB);
+  /* rounds up to the last round with any score (schedule or Log) are kept; everything after is rebuilt (or from the round chosen in Attendance) */
   var maxR = playedMaxRound();
   var liveR = {}; S.M.forEach(function(m){ if (hasScore(S.res[m.id])) liveR[m.r] = 1; });
-  var kept = opts.next ? S.M.slice() : S.M.filter(function(m){ return hasScore(S.res[m.id]) || (m.r <= maxR && liveR[m.r] && !m.t[0].concat(m.t[1]).some(function(n){ return S.abs[n]; })); });
+  var fromR = opts.fromR != null && !opts.next ? Math.max(+opts.fromR || 0, maxR + 1) : null;
+  var kept = opts.next ? S.M.slice() : fromR != null ? S.M.filter(function(m){ return hasScore(S.res[m.id]) || m.r < fromR; })
+    : S.M.filter(function(m){ return hasScore(S.res[m.id]) || (m.r <= maxR && liveR[m.r] && !m.t[0].concat(m.t[1]).some(function(n){ return S.abs[n]; })); });
   var startR = Math.max(maxR, kept.length ? Math.max.apply(null, kept.map(function(m){ return m.r; })) : -1) + 1;
   var names = act().map(function(p){ return p.n; }), n = names.length;
   if (S.fmt !== 'fx' && n < 4) return { err:'Add at least 4 players' };
   if (S.fmt === 'mx' && act().some(function(p){ return p.g !== 'M' && p.g !== 'W'; })) return { err:'Mixed needs M or W on every name' };
   if (S.fmt === 'kotc' && (+S.courts < 2 || n < 8)) return { err:'King of the Court needs at least 2 courts and 8 players' };
+  /* who joined when: players added after rounds were played start from the next round (no catch-up debt) */
+  var past = kept.length || S.pre.some(function(p){ return p.rd != null && (p.ph == null || p.ph === curPh()); });
+  if (!past){ S.joinR = {}; S.away = {}; } else { S.joinR = S.joinR || {}; S.away = S.away || {}; }
+  names.forEach(function(x){ if (S.joinR[x] == null) S.joinR[x] = past ? startR : 0; });
+  PRULES = pairRules(names);
   var fresh = [];
+  try {
   if (S.fmt === 'fx'){
     var anyTeamScore = kept.some(function(m){ return m.e && hasScore(S.res[m.id]); });
     if (!anyTeamScore || !S.teams.length){ var bt = buildTeams(rnd); S.teams = bt.teams; S.floN = bt.flo; msgs = msgs.concat(bt.msg); S.grp = S.stage === 'grp' ? makeGroups() : []; }
     else if (opts.reshuffle) msgs.push('Teams are locked because matches are scored');
     var E = fxEntities(); if (E.filter(function(e){ return !e.fl; }).length < 2) return { err:'Need at least 2 full teams' };
-    S.plan = makePlan(kept, startR);
+    S.plan = makePlan(kept, startR); GEN_L = S.plan.L || genL();
     if (S.stage === 'tmx'){ if (kept.length && !opts.next && !opts.update){ /* keep */ } fresh = tmxRound(E, startR, kept, rnd); }
           else { var F = fxFixtures(E, kept); var sch = fxBest(E, F, startR, kept, rnd); fresh = sch.m; if (sch.left) msgs.push(sch.left + ' fixtures could not be placed (no resting team for the floater)');
       if (S.scoring.mode === 'tm' && S.plan.L){ var slotsUsed = fresh.length ? Math.max.apply(null, fresh.map(function(m){ return m.r; })) + 1 : startR;
         var end = (+S.used || 0) + loggedMin() + slotsUsed * (S.plan.L + (+S.chg || 0)); S.plan.end = end; S.plan.slots = slotsUsed - startR;
         if (end > +S.dur) S.plan.warn.push('Schedule runs ' + (end - S.dur) + ' min over the session time'); } }
   } else {
-    S.plan = makePlan(kept, startR);
+    S.plan = makePlan(kept, startR); GEN_L = S.plan.L || genL();
     var hist = genHistory(kept);
-    if (S.fmt === 'am' || S.fmt === 'mx'){ fresh = amEngine(names, Math.max(0, S.plan.slots), startR, hist, rnd); }
-    else if (S.fmt === 'amt'){ fresh = amtEngine(names, Math.max(0, S.plan.slots), startR, kept, rnd); if (S.scoring.mode === 'tm' && S.plan.slots < S.plan.need) S.plan.info.push(tr('Time allows') + ' ' + S.plan.slots + ' / ' + S.plan.need + ' ' + tr('rounds – the last teams set may be cut short')); }
-    else if (S.fmt === 'mex'){ if (!games().length) fresh = amEngine(names, 1, startR, hist, rnd); else fresh = mexRound(names, startR, hist, rnd); }
-    else if (S.fmt === 'kotc'){ var kr = kotcRound(names, startR, hist); if (kr.err) return { err:kr.err }; fresh = kr.m; }
+    if (S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'amt'){
+      var namesT = names.filter(function(x){ return availAt(x, startR, GEN_L); });
+      var eng = function(rr, i){ return S.fmt === 'amt' ? amtEngine(namesT, Math.max(0, S.plan.slots), startR, kept, rr) : amEngine(names, Math.max(0, S.plan.slots), startR, hist, rr, { kept:kept, L:GEN_L, noise:[0, 0.35, 0.7, 1.1][i % 4] }); };
+      var pick = pickSchedule(eng, kept, names, opts, seedB);
+      if (pick.same) return { ok:1, same:1, msgs:[pick.msg], added:0 };
+      fresh = pick.m; if (pick.alt) msgs.push('Another schedule that is just as fair');
+      if (S.fmt === 'amt'){ if (namesT.length < names.length) msgs.push(names.filter(function(x){ return namesT.indexOf(x) < 0; }).join(', ') + ': ' + tr('joins from the next teams set – press Update schedule when they arrive'));
+        if (S.scoring.mode === 'tm' && S.plan.slots < S.plan.need) S.plan.info.push(tr('Time allows') + ' ' + S.plan.slots + ' / ' + S.plan.need + ' ' + tr('rounds – the last teams set may be cut short')); }
+    }
+    else if (S.fmt === 'mex' || S.fmt === 'kotc'){
+      var namesR = names.filter(function(x){ return availAt(x, startR, GEN_L); }); if (namesR.length < 4) return { err:'Fewer than 4 players are available for the next round' };
+      FAIRX = expShare(kept, namesR, GEN_L);
+      if (S.fmt === 'mex'){ if (!games().length) fresh = amEngine(namesR, 1, startR, hist, rnd, { kept:kept, L:GEN_L }); else fresh = mexRound(namesR, startR, hist, rnd); }
+      else { var kr = kotcRound(namesR, startR, hist); if (kr.err) return { err:kr.err }; fresh = kr.m; }
+    }
     else if (S.fmt === 'box'){ if (kept.length){ S.msg = ['Box league keeps its fixtures once scores exist']; return { ok:1, msgs:S.msg, added:0 }; } fresh = boxGen(startR); }
   }
+  } finally { FAIRX = null; GEN_L = 0; }
   assignIds(kept, fresh); S.M = kept.concat(fresh);
   S.gen = { L:S.plan ? S.plan.L : 15, at:Date.now() }; S.msg = msgs;
   rememberNames(names);
@@ -1145,6 +1343,7 @@ function addMore(n, unit){
   n = Math.max(1, +n || 1); var names = act().map(function(p){ return p.n; }); if (names.length < 4) return { err:'Add at least 4 players' };
   var C = Math.max(1, Math.min(+S.courts, Math.floor(names.length / 4)));
   var startR = Math.max(lastRound(), playedMaxRound()) + 1, rnd = rngOf((+S.seed || 1) * 7919 + S.M.length * 31 + 7), hist = genHistory(S.M), fresh = [];
+  PRULES = pairRules(names); S.joinR = S.joinR || {}; names.forEach(function(x){ if (S.joinR[x] == null) S.joinR[x] = startR; });
   var rounds = unit === 'm' ? Math.ceil(n / C) : n;
   if (S.fmt === 'fx' && S.teams.length){
     var E = fxEntities(), real = E.filter(function(e){ return !e.fl; }); if (real.length < 2) return { err:'Need at least 2 full teams' };
@@ -1155,11 +1354,11 @@ function addMore(n, unit){
       ord.forEach(function(a){ if (used[a.n]) return; var b = ord.filter(function(x){ return x !== a && !used[x.n]; }).sort(function(x, y){ return (pc[pk(a.n, x.n)] || 0) - (pc[pk(a.n, y.n)] || 0); })[0]; if (!b) return; used[a.n] = used[b.n] = 1; ms.push([a, b]); });
       ms.forEach(function(p, c){ fresh.push(canon({ r:startR + r, c:c, t:[trioPick(p[0], {}), trioPick(p[1], {})], e:[p[0].n, p[1].n] })); gc[p[0].n]++; gc[p[1].n]++; pc[pk(p[0].n, p[1].n)] = (pc[pk(p[0].n, p[1].n)] || 0) + 1; });
     }
-  } else if (S.fmt === 'amt'){ fresh = amtEngine(names, rounds, startR, S.M, rnd);
+  } else if (S.fmt === 'amt'){ fresh = amtEngine(names.filter(function(x){ return availAt(x, startR); }), rounds, startR, S.M, rnd);
   } else {
     var mixed = S.fmt === 'mx' && act().every(function(p){ return p.g === 'M' || p.g === 'W'; });
     var keep = S.fmt; if (!mixed && S.fmt === 'mx') S.fmt = 'am';
-    fresh = amEngine(names, rounds, startR, hist, rnd, { mixed:mixed }); S.fmt = keep;
+    fresh = amEngine(names, rounds, startR, hist, rnd, { mixed:mixed, kept:S.M }); S.fmt = keep;
   }
   if (unit === 'm') fresh = fresh.slice(0, n);
   assignIds(S.M, fresh); S.M = S.M.concat(fresh);
@@ -1352,7 +1551,7 @@ function supaDB(cfg){
   return A;
 }
 var SETUP_SQL = [
-'-- X3 Padel Club Padel: run once in Supabase > SQL editor',
+'-- Contra Pared Club Padel: run once in Supabase > SQL editor',
 'create table if not exists public.kv (',
 '  owner uuid not null default auth.uid() references auth.users on delete cascade,',
 '  id text not null, data jsonb, updated_at timestamptz default now(),',
@@ -1402,7 +1601,7 @@ function saveS(){ if (typeof suAuto === 'function') suAuto();
 function saveR(){ RT = null; if (typeof PUB !== 'undefined') PUB.dirty = 1; if (useLocalShared()) lsSet('pm_roster', R); var d = remote(); if (d) d.set('roster', R); }
 function saveH(){ RT = null; if (typeof PUB !== 'undefined') PUB.dirty = 1; if (useLocalShared()) lsSet('pm_hist', HIST); var d = remote(); if (!d) return;
     Promise.resolve(d.get('hist')).then(function(hi){ var del = {}; (typeof HDEL !== 'undefined' ? HDEL : []).forEach(function(z){ del[z] = 1; }); var ids = {}; HIST.forEach(function(h){ ids[h.id] = 1; }); var add = 0;
-      (hi || []).forEach(function(h){ if (!ids[h.id] && !del[h.id]){ HIST.push(h); add = 1; } }); if (add){ RT = null; lsSet('pm_hist', HIST); } d.set('hist', HIST); }, function(){ d.set('hist', HIST); }); }
+      (hi || []).forEach(function(h){ if (!ids[h.id] && !del[h.id]){ HIST.push(h); add = 1; } else if (ids[h.id] && (h.upd || 0) > 0){ HIST.forEach(function(x, i){ if (x.id === h.id && (h.upd || 0) > (x.upd || 0)){ HIST[i] = h; add = 1; } }); } }); if (add){ RT = null; lsSet('pm_hist', HIST); } d.set('hist', HIST); }, function(){ d.set('hist', HIST); }); }
 function saveLG(){ if (useLocalShared()) lsSet('pm_lgs', LG); var d = remote(); if (d) LG.forEach(function(l){ d.set('lg_' + l.id, l); }); }
 function loadLocal(){
   S = fixS(lsGet('pm_S', null) || defS()); R = lsGet('pm_roster', {}) || {};
@@ -1419,13 +1618,14 @@ function deleteSlot(tid){ delete SLOTS[tid]; try { LS && LS.removeItem('pm_s_' +
 /* pull remote data and merge with local */
 function syncPull(){
   var d = remote(); if (!d) return Promise.resolve(false);
-  return Promise.all([d.get('roster'), d.get('hist'), d.list('lg_'), d.get('slots'), d.get('x')]).then(function(a){
+  return Promise.resolve(d.get('epoch')).catch(function(){ return null; }).then(function(ep){ if (ep && ep.at && ep.at > (+lsGet('pm_epoch', 0) || 0)){ lsSet('pm_epoch', ep.at); if (typeof wipeLocal === 'function') wipeLocal(ep.g || ['T', 'P', 'M']); } })
+  .then(function(){ return Promise.all([d.get('roster'), d.get('hist'), d.list('lg_'), d.get('slots'), d.get('x')]); }).then(function(a){
       var xr = a[4]; if (xr && typeof xr === 'object'){ (xr.tpl || []).forEach(function(t){ if (!X.tpl.some(function(y){ return y.id === t.id; })) X.tpl.push(t); });
         Object.keys(xr.pay || {}).forEach(function(n){ var L = X.pay[n] = X.pay[n] || []; xr.pay[n].forEach(function(e){ var m = L.filter(function(z){ return z.id === e.id; })[0]; if (!m) L.push(e); else if (e.p) m.p = 1; }); });
         if (!X.payNote && xr.payNote) X.payNote = xr.payNote; if ((xr.upd || 0) > (X.upd || 0)) ['ev', 'pht', 'refs', 'lad', 'ladDone', 'ladLog', 'lfgHide', 'seenIb', 'evAuto', 'venues', 'payAuto', 'pin', 'book', 'wal', 'pkgs', 'pred', 'coach', 'ciSeen', 'payLog', 'payQ', 'paySeen', 'upd'].forEach(function(k){ if (xr[k] !== undefined) X[k] = xr[k]; }); if (typeof fixX2 === 'function') fixX2(); if (typeof fixX3 === 'function') fixX3(); if (typeof fixPay === 'function') fixPay(); lsSet('pm_x', X); }
     var ro = a[0] || {}, hi = a[1] || [], lgs = a[2] || [], sl = a[3] || {};
     Object.keys(ro).forEach(function(k){ if (!R[k]) R[k] = ro[k]; else if ((ro[k].at || 0) > (R[k].at || 0) || (ro[k].lv && !R[k].lv)) R[k] = ro[k]; });
-    var ids = {}, hdl = {}; (typeof HDEL !== 'undefined' ? HDEL : []).forEach(function(z){ hdl[z] = 1; }); HIST = HIST.filter(function(h){ return !hdl[h.id]; }); HIST.forEach(function(h){ ids[h.id] = 1; }); hi.forEach(function(h){ if (!ids[h.id] && !hdl[h.id]) HIST.push(h); });
+    var ids = {}, hdl = {}; (typeof HDEL !== 'undefined' ? HDEL : []).forEach(function(z){ hdl[z] = 1; }); HIST = HIST.filter(function(h){ return !hdl[h.id]; }); HIST.forEach(function(h){ ids[h.id] = 1; }); hi.forEach(function(h){ if (!ids[h.id] && !hdl[h.id]) HIST.push(h); else if (ids[h.id] && (h.upd || 0) > 0) HIST.forEach(function(x, i){ if (x.id === h.id && (h.upd || 0) > (x.upd || 0)) HIST[i] = h; }); });
     var lids = {}; LG.forEach(function(l){ lids[l.id] = 1; }); lgs.forEach(function(x){ var l = x.data || x; if (l && l.id && !lids[l.id]) LG.push(l); });
     Object.keys(sl).forEach(function(k){ if (!SLOTS[k]) SLOTS[k] = sl[k]; });
     saveR(); saveH(); saveLG(); saveS(); return true;
@@ -1527,24 +1727,27 @@ function vSetup(){
     return '<span class="chip' + (inc[normName(n)] ? ' on' : '') + '"><b onclick="A.chip(' + jsq(n) + ')">' + av(n) + nm(n) + (r.lv ? ' <small>' + esc(r.lv) + '</small>' : '') + '</b><i onclick="A.rmR(' + jsq(n) + ')">✕</i></span>'; }).join('');
   h += crd('👥 Players · ' + S.P.length, '<div class="row">' + btn('📋 Paste list', 'A.pasteList()', 'pri') + btn('🧹 Clean list', 'A.cleanRaw()') + btn('🗑 Clear', 'A.clearRaw()', 'ghost') + '</div>' +
     '<textarea id="raw" rows="7" dir="auto" placeholder="Ahmed, L&#10;Omar, R&#10;Sara, F, W" oninput="A.raw(this.value)" onchange="A.raw(this.value,1)">' + esc(S.raw) + '</textarea>' +
-    attendSuggest() + (chips ? '<div class="chips">' + chips + '</div>' : '') + (UI.simple ? '' : suCard()) +
+    attendSuggest() + idCard() + (chips ? '<div class="chips">' + chips + '</div>' : '') + (UI.simple ? '' : suCard()) +
     '<details class="sub"><summary>➕ Save a player</summary><div class="row addp"><input id="np_n" type="text" placeholder="Name"><select id="np_s"><option value="F">Flexible</option><option value="L">Left</option><option value="R">Right</option></select><select id="np_g"><option value="">–</option><option value="M">M</option><option value="W">W</option></select>' +
     '<select id="np_l"><option value="">Level</option>' + LVL_OPTS.map(function(v){ return '<option>' + v + '</option>'; }).join('') + '</select>' + btn('Add', 'A.addR()', 'pri') + '</div></details>');
   /* format */
   var sc = S.scoring, b = '';
-  b += fld('Format', seg('fmt', S.fmt, [['am', '🔄 Americano'], ['amt', '🤝🔄 Am. Teams'], ['mx', '⚥ Mixed'], ['mex', '📈 Mexicano'], ['kotc', '👑 King'], ['box', '📦 Box'], ['fx', '🤝 Fixed teams']]));
+  var fo = function(v, l){ return '<option value="' + v + '"' + (S.fmt === v ? ' selected' : '') + '>' + l + '</option>'; };
+  b += fld('Format', '<select class="fmtsel" onchange="A.f(\'fmt\',this.value,\'s\',1)"><optgroup label="Americano">' + fo('am', '🔄 Americano – new partner every match') + fo('amt', '🤝 Americano Teams – fixed pairs, then new pairs') + fo('mx', '⚥ Mixed Americano – man + woman') + '</optgroup><optgroup label="' + 'Other formats' + '">' +
+    fo('mex', '📈 Mexicano – matches by ranking') + fo('kotc', '👑 King of the Court – winners move up') + fo('box', '📦 Box league – groups of 4') + fo('fx', '🤝 Fixed teams – same partner all session') + '</optgroup></select>');
       if (S.fmt !== 'fx' && S.fmt !== 'box') b += fld('Sides', seg('sideMode', S.sideMode || 'side', [['side', '↔️ Left + Right'], ['any', '🔀 Anyone with anyone']]));
     b += fld('Courts', seg('courts', S.courts, rng(1, 6)));
   b += fld('Match ends', seg('scoring.mode', sc.mode, [['tm', '⏱ By time'], ['sc', '🎯 By score']]));
-  if (sc.mode === 'tm') b += '<div class="grid3">' + fld('Session (min)', sel('dur', S.dur, rng(30, 240, 15), 1)) + fld('Match length', sel('ovr', S.ovr || 0, [[0, 'Auto']].concat(rng(8, 25)), 1)) + fld('Changeover', sel('chg', S.chg, rng(0, 5), 1)) + '</div>';
+  b += '<div class="grid3">' + fld('Start time', inp('st', S.st, 'time')) + fld('Finish time', inp('et', S.et || '', 'time')) + fld('Total time', timeKnown() ? '<div class="tot">' + hm(sessMin()) + '</div>' : sel('dur', S.dur, rng(30, 300, 15).map(function(o){ return [o[0], o[1] + ' min']; }), 1)) + '</div>';
+  if (sc.mode === 'tm') b += '<div class="grid2">' + fld('Match length', sel('ovr', S.ovr || 0, [[0, 'Auto']].concat(rng(6, 45)), 1)) + fld('Changeover', sel('chg', S.chg, rng(0, 5), 1)) + '</div>';
   else b += fld('Sets', seg('scoring.sets', sc.sets, [[1, '1 set'], [2, 'Best of 3']])) + fld('Games per set', seg('scoring.gps', sc.gps, rng(2, 6))) +
-    '<div class="grid3">' + fld('Tie-break', seg('scoring.tbOn', sc.tbOn, [[1, 'On'], [0, 'Off']])) + fld('Rounds', sel('rnd', S.rnd || 0, [[0, 'Auto']].concat(rng(1, 30)), 1)) + '</div>' +
+    '<div class="grid2">' + fld('Tie-break', seg('scoring.tbOn', sc.tbOn, [[1, 'On'], [0, 'Off']])) + fld('Rounds', sel('rnd', S.rnd || 0, [[0, 'Auto']].concat(rng(1, 60)), 1)) + fld('Match length', sel('ovr', S.ovr || 0, [[0, 'Auto (~' + estLen() + ' min)']].concat(rng(6, 45)), 1)) + fld('Changeover', sel('chg', S.chg, rng(0, 5), 1)) + '</div>' +
     (+sc.tbOn ? fld('Tie-break when games are', seg('scoring.tbAt', sc.tbAt || 'fip', [['fip', sc.gps + '-' + sc.gps + ' (FIP)'], ['short', (sc.gps - 1) + '-' + (sc.gps - 1)]])) : '') +
     (+sc.sets === 2 ? fld('Deciding set (at 1-1)', seg('scoring.dec', sc.dec || 'set', [['set', 'Full set'], ['tb7', 'Match tie-break to 7'], ['tb10', 'Super tie-break to 10']])) : '');
   b += fld('At 40-40 (deuce)', seg('scoring.deuce', sc.deuce || 'gold', [['gold', '⚡ Golden point'], ['star', '★ Star point'], ['adv', '🔁 Advantage']]));
   if (sc.deuce === 'star') b += fld('Deuces with advantage before the Star point', seg('scoring.starN', sc.starN || 2, [[1, '1'], [2, '2 (FIP)'], [3, '3'], [4, '4']]));
   if (S.phases && S.phases.length) b += '<div class="stg">📚 ' + S.phases.map(function(p, i){ return esc(stageName(i)) + ' (' + p.n + ')'; }).join(' → ') + ' → <b>' + FMTS[S.fmt] + '</b></div>';
-  h += crd('🎾 Format', b);
+  h += crd('🎾 Format', b) + advCard() + timesCard() + (UI.simple ? '' : pairsCard());
   if (S.fmt === 'fx') h += fxCard();
   h += '<div class="row big">' + btn('⚡ Generate schedule', 'A.gen()', 'pri') + btn('🔀 Reshuffle', 'A.gen(1)') + '</div>';
   if (UI.simple) return h + fairCard();
@@ -1552,6 +1755,7 @@ function vSetup(){
   h += crd('📅 Date & booking', '<div class="grid2">' + fld('Date', inp('date', S.date, 'date')) + fld('Start time', inp('st', S.st, 'time')) + '</div>' +
     fld('Court booked', seg('booked', S.booked, [[0, '⏳ Not yet'], [1, '✅ Booked']])) +
     '<div class="row">' + btn('📆 Add to calendar', 'A.ics()', 'sm') + btn('⭐ Save as template', 'A.tplSave()', 'sm') + btn('🔔 Alerts', 'A.notifyAsk()', 'sm ghost') + '</div>');
+  if (canManage()) h += feeCard(0);
   /* more settings */
   var pt = S.points;
   h += '<details class="card"><summary><b>⚙️ More settings</b></summary><div class="grid2">' + fld('Session name', inp('title', S.title, 'text')) + fld('Venue', venueSel('S', S.venue)) +
@@ -1627,9 +1831,7 @@ function vMatches(){
   if (S.phases.length) h += '<details class="card"><summary><b>📚 Earlier stages</b> <span class="mut">' + S.phases.map(function(p, i){ return esc(stageName(i)); }).join(' → ') + '</span></summary>' +
     S.phases.map(function(p, i){ return '<h4>' + esc(stageName(i)) + '</h4>' + S.pre.filter(function(x){ return x.ph === i; }).map(function(x){ return '<div class="pre">' + (x.rd != null ? '<span class="tag">R' + (x.rd + 1) + '</span>' : '') + teamH(x.t[0]) + ' <b>' + esc(scoreText(x.r)) + '</b> ' + teamH(x.t[1]) + (x.f ? ' <span class="tag">final</span>' : '') + '</div>'; }).join(''); }).join('') + '</details>';
   var wl = waitlist(), nAbs = Object.keys(S.abs).filter(function(k){ return S.abs[k]; }).length;
-  if (canManage()) h += '<details class="card"><summary><b>🙋 Attendance</b> <span class="mut">' + nAbs + ' absent</span></summary><div class="att">' +
-    S.P.map(function(p){ return '<div class="arow">' + pn(p.n) + '<label class="cb"><input type="checkbox"' + (S.abs[p.n] ? ' checked' : '') + ' onchange="A.abs(' + jsq(p.n) + ',this.checked)"> absent</label>' + (S.M.length && !S.abs[p.n] ? btn('🚑 Left', 'A.leftEarly(' + jsq(p.n) + ')', 'sm ghost') : '') + '<label class="ltw"><input class="lt" type="number" inputmode="numeric" min="0" max="180" placeholder="0" value="' + (S.late[p.n] || '') + '" onchange="A.late(' + jsq(p.n) + ',this.value)"><span>min late</span></label>' + (S.late[p.n] ? '<span class="tag warn">−' + latePen(S.late[p.n]) + '</span>' : '') + (+S.late[p.n] >= 10 ? '<span class="tag warn" title="FIP Rule 2">W.O. ≥10′</span>' : '') + '</div>'; }).join('') +
-    '</div>' + (wl.length ? '<div class="mut">Waitlist: ' + wl.map(nm).join(', ') + '</div>' : '') + '<div class="row">' + btn('Update schedule', 'A.upd()', 'pri') + '</div></details>';
+  if (canManage()) h += attCard();
   var before = S.pre.map(function(p, i){ return [p, i]; }).filter(function(x){ return x[0].rd == null && (x[0].ph == null || x[0].ph === ph); });
   if (before.length) h += crd('📝 Played before the schedule', before.map(function(x){ return '<div class="pre">' + teamH(x[0].t[0]) + ' <b>' + esc(scoreText(x[0].r)) + '</b> ' + teamH(x[0].t[1]) + '</div>'; }).join(''));
   var byR = {}, logR = {};
@@ -1640,8 +1842,8 @@ function vMatches(){
   rs.forEach(function(r){
     var ms = (byR[r] || []).sort(function(a, b){ return a.c - b.c; }), lg = logR[r] || [], playing = {};
     ms.forEach(function(m){ m.t[0].concat(m.t[1]).forEach(function(n){ playing[n] = 1; }); }); lg.forEach(function(x){ x[0].t[0].concat(x[0].t[1]).forEach(function(n){ playing[n] = 1; }); });
-    var rest = act().map(function(p){ return p.n; }).filter(function(n){ return !playing[n]; });
-    var tl = S.scoring.mode === 'tm' ? ' · ' + fmtMin(base + r * (L + chg)) + '–' + fmtMin(base + r * (L + chg) + L) : '';
+    var rest = act().map(function(p){ return p.n; }).filter(function(n){ return !playing[n] && (r < openRound() || availAt(n, r)); });
+    var tl = S.scoring.mode === 'tm' ? ' · ' + fmtMin(base + r * (L + chg)) + '–' + fmtMin(base + r * (L + chg) + L) : (S.st ? ' · ~' + fmtMin(rStart(r)) : '');
     h += amtBanner(r) + '<div class="rh"><span class="badge">Round ' + (r + 1) + tl + '</span></div>';
     if (rest.length) h += '<div class="rest">Resting: ' + rest.map(nm).join(', ') + '</div>';
     h += '<div class="mgrid">' + ms.map(function(m){ if (EDITM === m.id) return editCard(m);
@@ -1689,7 +1891,7 @@ function standTable(st, opt){
 function rankNote(st){ var n = []; if (st.cap) n.push('Counted everyone\'s first ' + st.cap + ' matches. +N = extra matches not counted.');
   n.push((st.some(function(r){ return r.h2h != null; }) ? 'Ties: ' : 'Order: ') + 'points → wins → head-to-head → ' + (S.tbRank ? 'tie-breaks won → ' : '') + 'game difference → games won.');
   return '<div class="mut">' + n.map(esc).join('<br>') + '</div>'; }
-function rankText(st){ return '🎾 X3 Padel Club – ' + (S.title || 'Padel session') + '\n' + st.map(function(r, i){ return (i + 1) + '. ' + r.n + ' — ' + (Math.round(r.pts * 10) / 10) + ' pts (' + r.w + '-' + r.d + '-' + r.l + ', GD ' + (r.gd > 0 ? '+' : '') + r.gd + ')'; }).join('\n') + '\n© Moghazy'; }
+function rankText(st){ return '🎾 Contra Pared Club – ' + (S.title || 'Padel session') + '\n' + st.map(function(r, i){ return (i + 1) + '. ' + r.n + ' — ' + (Math.round(r.pts * 10) / 10) + ' pts (' + r.w + '-' + r.d + '-' + r.l + ', GD ' + (r.gd > 0 ? '+' : '') + r.gd + ')'; }).join('\n') + '\n© Moghazy'; }
 
 
 
@@ -1787,7 +1989,7 @@ function vHistory(){
   h += crd('🏛 Hall of fame', hof());
   var PS = pgSlice('ps', HIST.slice().sort(function(a, b){ return b.date - a.date; }), 20);
     h += crd('📚 Past sessions', HIST.length ? PS.items.map(function(s){ return '<details' + (HV.open === s.id ? ' open' : '') + '><summary><b>' + esc(s.name) + '</b> <span class="mut">' + new Date(s.date).toLocaleDateString() + ' · ' + (FMTS[s.fmt] || '') + ' · ' + s.ps.length + ' players' + (s.champ ? ' · 🏆 ' + esc(s.champ.join(' & ')) : '') + '</span></summary>' +
-    s.ms.map(function(m){ return '<div class="pre">' + teamH(m.a) + ' <b>' + esc(scoreText(m.r)) + '</b> ' + teamH(m.b) + (m.g ? ' <span class="tag">guest ' + esc(m.g) + '</span>' : '') + (m.f ? ' <span class="tag">final</span>' : '') + '</div>'; }).join('') + '<div class="row">' + btn('🔍 Open full view', 'A.archOpen(' + jsq(s.id) + ')', 'sm pri') + (canManage() ? btn('Delete', 'A.delH(' + jsq(s.id) + ')', 'sm danger') : '') + '</div></details>'; }).join('') + pgMore('ps', PS.more, 20) : '<p class="mut">No archived sessions yet.</p>');
+    s.ms.map(function(m){ return '<div class="pre">' + teamH(m.a) + ' <b>' + esc(scoreText(m.r)) + '</b> ' + teamH(m.b) + (m.g ? ' <span class="tag">guest ' + esc(m.g) + '</span>' : '') + (m.f ? ' <span class="tag">final</span>' : '') + '</div>'; }).join('') + '<div class="row">' + btn('🔍 Open full view', 'A.archOpen(' + jsq(s.id) + ')', 'sm pri') + (canManage() ? btn('✏️ ' + 'Edit details', 'A.hEdit(' + jsq(s.id) + ')', 'sm') : '') + (canManage() ? btn('Delete', 'A.delH(' + jsq(s.id) + ')', 'sm danger') : '') + '</div></details>'; }).join('') + pgMore('ps', PS.more, 20) : '<p class="mut">No archived sessions yet.</p>');
   return h;
 }
 function playerMatches(n, hist){ var o = []; (hist || HIST).slice().sort(function(a, b){ return a.date - b.date; }).forEach(function(h){ h.ms.forEach(function(m){ var x = m.a.indexOf(n) >= 0 ? 0 : m.b.indexOf(n) >= 0 ? 1 : -1; if (x < 0) return; var r = out(m.r, h.sc); if (!r) return; o.push({ x:x, o:r, m:m, h:h, guest:m.g === n }); }); }); return o; }
@@ -1926,9 +2128,8 @@ function vTools(){
   var h = vRecapCard() + crd('⏲ Round timer', '<div class="timer" id="tmr">' + tfmt(TM.left) + '</div><div class="row">' + btn(TM.run ? '⏸ Pause' : '▶ Start', 'A.tmr()', 'pri') + btn('↺ Reset', 'A.tmrR()') + '</div><div class="row">' + [[180, '🔥 3:00'], [90, '↔ 1:30'], [120, '☕ 2:00'], [20, '⏸ 0:20']].map(function(p){ return btn(p[1], 'A.tmrP(' + p[0] + ')', 'sm ghost'); }).join('') + '<input type="number" value="' + TM.min + '" style="max-width:90px" onchange="TM.min=+this.value;A.tmrR()"> <span class="mut">min</span></div>');
   var pl = act(), n = pl.length, cost = +S.cost || 0, nsf = +S.nsf || 0, absN = S.P.filter(function(p){ return S.abs[p.n]; }).length;
   var per = n ? (cost - nsf * absN) / n : 0;
-  h += crd('💵 Court fee split', '<div class="grid2">' + fld('Total cost (EGP)', inp('cost', S.cost || '')) + fld('Fee for absent players', inp('nsf', S.nsf || '')) + '</div><h4>🧾 ' + 'Expenses (for the dashboard)' + '</h4><div class="grid3">' + fld('Balls', inp('exp.balls', (S.exp || {}).balls || '')) + fld('Water', inp('exp.water', (S.exp || {}).water || '')) + fld('Other', inp('exp.other', (S.exp || {}).other || '')) + '</div><div class="big">Per player: <b>' + (Math.round(per * 100) / 100) + ' EGP</b></div>' +
-    '<div class="att">' + S.P.map(function(p){ return '<label class="arow">' + pn(p.n) + '<span>' + (S.abs[p.n] ? nsf : Math.round(per)) + ' EGP</span><span class="cb"><input type="checkbox"' + (S.paid[p.n] ? ' checked' : '') + ' onchange="A.paid(' + jsq(p.n) + ',this.checked)"> paid</span></label>'; }).join('') + '</div><div class="row">' + btn('Copy summary', 'A.copyFee()') + '</div>');
-      h = vPlatform() + vUsers() + vClub() + h; if (role() === 'owner') h += vPayments();
+  h += feeCard(1);
+      h = vPlatform() + vUsers() + vClub() + h; if (role() === 'owner') h += vPayments() + resetCard();
   h += crd('🧩 App', '<div class="row">' + btn(UI.simple ? '🧑‍💼 Full mode' : '🙂 Simple mode', 'A.simple()') + btn('🧭 Guided tour', 'A.tour()') + btn('🔔 Alerts', 'A.notifyAsk()') + '</div>' + fld('Referee PIN (to unlock after hand-back)', '<input type="number" inputmode="numeric" value="' + esc(X.pin) + '" placeholder="none" onchange="X.pin=this.value;saveX()">'));
   h += crd('🤖 Smart input' + (hasAI() ? '' : ' <span class="tag dim">needs Claude</span>'), '<textarea id="smart" rows="5" dir="auto" placeholder="Ahmed and Omar beat Ali and Hima 6-3"></textarea><div class="row">' + btn('🎙 Dictate', 'A.dict()') + btn('👥 Fill players', 'A.aiPlayers()', 'pri') + btn('📝 Add results to Log', 'A.aiResults()') + '</div><div class="row">' + btn('📣 Match report (English)', 'A.aiReport(\'en\')') + btn('📣 Match report (Egyptian Arabic)', 'A.aiReport(\'ar\')') + '</div><div id="aiOut" class="mut"></div>');
   h += crd('📤 Export', '<div class="row">' + btn('Copy standings CSV', 'A.csv(0,0)') + btn('Copy matches CSV', 'A.csv(1,0)') + btn('Save standings.csv', 'A.csv(0,1)') + btn('Save matches.csv', 'A.csv(1,1)') + btn('📗 Excel (all data)', 'A.xlsx()', 'pri') + '</div>');
@@ -2081,7 +2282,7 @@ function vFormats(){
 }
 
 /* ===== features.js ===== */
-/* X3 Padel Club additions: sign-up links, player pages, recap, badges, fair-play, templates, booking,
+/* Contra Pared Club additions: sign-up links, player pages, recap, badges, fair-play, templates, booking,
    court display, referee, payments, votes, story cards, insights, tour, simple mode, voice */
 var X = lsGet('pm_x', null) || {};
 function fixX(){ X.tpl = X.tpl || []; X.pay = X.pay || {}; X.pin = X.pin || ''; X.payNote = X.payNote || ''; }
@@ -2114,7 +2315,8 @@ function dstr(d){ try { return new Date(d).toLocaleDateString(UI.lang === 'ar' ?
 /* ================= 1. WhatsApp sign-up link ================= */
 function suCode(){ if (!S.su){ S.su = Math.random().toString(36).slice(2, 9); saveS(); } return S.su; }
 function suLink(){ return linkFor('join', { c:suCode() }); }
-function suMeta(){ var P = parseP(S.raw); return { k:'su', t:S.title || 'Padel session', v:S.venue, date:S.date, st:S.st, cap:+S.cap || 0, list:P.map(function(p){ return p.n; }), sd:P.map(function(p){ return p.side || 'F'; }), capL:+S.capL || 0, capR:+S.capR || 0, conf:S.suConfOn ? 1 : 0, dl:S.suDl || '', cf:P.filter(function(p){ return (S.suConf || {})[normName(p.n)]; }).map(function(p){ return p.n; }), drop:S.suDrop || [], at:Date.now() }; }
+function suKnown(){ var m = typeof knownIdx === 'function' ? knownIdx() : {}, o = {}, n = 0; Object.keys(m).forEach(function(k){ if (n >= 400) return; var e = m[k]; o[k] = [e.n, e.last ? ymd(new Date(e.last.date)) : '', e.last && e.last.venue ? e.last.venue : '']; n++; }); return o; }
+function suMeta(){ var P = parseP(S.raw); return { kn:suKnown(), k:'su', t:S.title || 'Padel session', v:S.venue, date:S.date, st:S.st, cap:+S.cap || 0, list:P.map(function(p){ return p.n; }), sd:P.map(function(p){ return p.side || 'F'; }), capL:+S.capL || 0, capR:+S.capR || 0, conf:S.suConfOn ? 1 : 0, dl:S.suDl || '', cf:P.filter(function(p){ return (S.suConf || {})[normName(p.n)]; }).map(function(p){ return p.n; }), drop:S.suDrop || [], at:Date.now() }; }
 var SUP = { t:null, last:'' };
 /* keep the sign-up page in sync: republish the list whenever the session is saved (names typed, pasted, removed, title, places) */
 function suAuto(){ if (!S.su) return; clearTimeout(SUP.t); SUP.t = setTimeout(function(){ var m = suMeta(), k = JSON.stringify([m.t, m.v, m.date, m.st, m.cap, m.capL, m.capR, m.conf, m.dl, m.cf, m.drop, m.list, m.sd]); if (k === SUP.last) return; SUP.last = k; suPublish(); }, 1500); }
@@ -2128,7 +2330,8 @@ function suApply(rows){
     var n = cleanName(d.n);
     if (d.st === 'out'){ if (S.suConf) delete S.suConf[k]; if (idx >= 0){ lines.splice(idx, 1); ch.push('− ' + n); } }
     else if (idx < 0 && n){ lines.push(n + (d.s && d.s !== 'F' ? ', ' + d.s : '')); ch.push('+ ' + n); if (!R[n]) R[n] = { s:d.s || 'F', g:'', lv:'' }; }
-      if (d.st === 'conf'){ S.suConf = S.suConf || {}; if (!S.suConf[k]){ S.suConf[k] = d.at; ch.push('✅ ' + n); } } });
+      if (d.st === 'conf'){ S.suConf = S.suConf || {}; if (!S.suConf[k]){ S.suConf[k] = d.at; ch.push('✅ ' + n); } }
+      if (d.st !== 'out' && d.me){ S.idOk = S.idOk || {}; S.idOk[k] = 1; } if (d.st !== 'out' && d.em && R[n] && !R[n].em){ R[n].em = d.em; } });
   if (ch.length){ S.raw = lines.join('\n'); S.P = parseP(S.raw); }
   return ch;
 }
@@ -2210,13 +2413,13 @@ var LAST_NEXT = null;
 function meAlert(V){ var nx = V.d && nextFor(V.d, V.p.n); var k = nx ? nx.r + ':' + nx.c : '';
   if (LAST_NEXT !== null && k && k !== LAST_NEXT && nx.r <= +V.d.cur + 1){ buzz([200, 100, 200]); notify(L10('You play next', 'دورك الجاي') + ' – ' + L10('Court ', 'ملعب ') + (nx.c + 1)); }
   LAST_NEXT = k; }
-function notify(t){ try { if (window.Notification && Notification.permission === 'granted') new Notification('X3 Padel Club', { body:t, icon:LOGO }); } catch(e){} }
+function notify(t){ try { if (window.Notification && Notification.permission === 'granted') new Notification('Contra Pared Club', { body:t, icon:LOGO }); } catch(e){} }
 
 /* ================= 3. One-tap night recap ================= */
 function owed(){ var o = []; Object.keys(X.pay).forEach(function(n){ var s = sum(X.pay[n].filter(function(e){ return !e.p; }).map(function(e){ return +e.a || 0; })); if (s > 0) o.push([n, s]); }); return o.sort(function(a, b){ return b[1] - a[1]; }); }
 function recapText(lang){
   var ar = lang === 'ar', st = stand(), gl = games(), ch = champion(), sto = story(gl), md = ['🥇', '🥈', '🥉'];
-  var L = ['🏆 X3 Padel Club – ' + (S.title || (ar ? 'جلسة بادل' : 'Padel night')) + ' (' + new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB') + ')'];
+  var L = ['🏆 Contra Pared Club – ' + (S.title || (ar ? 'جلسة بادل' : 'Padel night')) + ' (' + new Date().toLocaleDateString(ar ? 'ar-EG' : 'en-GB') + ')'];
   if (ch) L.push((ar ? '👑 الأبطال: ' : '👑 Champions: ') + ch.join(' & '));
   st.slice(0, 3).forEach(function(r, i){ L.push(md[i] + ' ' + r.n + ' – ' + (Math.round(r.pts * 10) / 10) + (ar ? ' نقطة' : ' pts') + ' (' + r.w + '-' + r.d + '-' + r.l + ')'); });
   var sm = { 'Closest match':['🤏', 'أقرب ماتش'], 'Biggest win':['💥', 'أكبر فوز'], 'Upset of the night':['😲', 'مفاجأة الليلة'] };
@@ -2224,7 +2427,7 @@ function recapText(lang){
   var vw = VOTES.win; if (vw) L.push((ar ? '🗳 ماتش الليلة: ' : '🗳 Match of the night: ') + vw);
   var nb = newBadgesTonight(); if (nb.length) L.push((ar ? '🎖 أوسمة جديدة: ' : '🎖 New badges: ') + nb.map(function(x){ return x[0] + ' ' + x[1].ic; }).join(', '));
   var ow = owed(); if (ow.length){ L.push(''); L.push(ar ? '💳 لسه مدفعوش:' : '💳 Still to pay:'); ow.forEach(function(o){ L.push('• ' + o[0] + ' – ' + o[1] + (ar ? ' جنيه' : ' EGP')); }); if (X.payNote) L.push(X.payNote); }
-  L.push(''); L.push('© Moghazy · X3 Padel Club'); return L.join('\n');
+  L.push(''); L.push('© Moghazy · Contra Pared Club'); return L.join('\n');
 }
 function vRecapCard(){
   return crd('🌙 ' + 'End the night', '<div class="row big">' + btn('🌙 One-tap recap', 'A.endNight()', 'pri') + '</div><div class="row">' + seg2('recapL', UI.recapL || 'ar', [['ar', 'عربي'], ['en', 'English']]) + '</div><div class="mut">' + 'Archives the session, adds fees to the payments list, and shares winners, story, standings picture and who still owes on WhatsApp.' + '</div>');
@@ -2297,26 +2500,22 @@ var BDESC = { s10:['played 10 sessions', 'لعب 10 جلسات'], s25:['played 2
 
 /* ================= 5. Fair-play balance check ================= */
 function fairCheck(){
-  var names = act().map(function(p){ return p.n; }), cnt = {}, pc = {}, items = [], fixes = [];
-  names.forEach(function(n){ cnt[n] = 0; });
-  var all = timeline(S.M).map(function(x){ return x.t; });
-  all.forEach(function(t){ t[0].concat(t[1]).forEach(function(n){ if (n in cnt) cnt[n]++; }); t.forEach(function(tm){ if (tm.length === 2){ var k = pk(tm[0], tm[1]); pc[k] = (pc[k] || 0) + 1; } }); });
-  var v = names.map(function(n){ return cnt[n]; }), spread = v.length ? Math.max.apply(null, v) - Math.min.apply(null, v) : 0;
-  var rep = S.fmt === 'fx' ? 0 : sum(Object.keys(pc).map(function(k){ return Math.max(0, pc[k] - 1); }));
+  var names = act().map(function(p){ return p.n; }), items = [], fixes = [], PR = pairRules(names), L = genL();
+  var q = schedQuality(S.M, [], names, L, PR), C = Math.min(+S.courts || 1, Math.floor(names.length / 4)), rest = names.length - 4 * C;
   var future = S.M.filter(function(m){ return !hasScore(S.res[m.id]); }), anyRated = names.some(function(n){ return eloOf(n) != null; });
   var lop = anyRated ? future.filter(function(m){ var w = winChance(m.t[0], m.t[1]); return w >= 0.7 || w <= 0.3; }).length : 0;
-      var same = sidesOn() ? future.filter(function(m){ return m.t.some(function(t){ return t.length === 2 && sideClash(t); }); }).length : 0;
-      var rot = rotStats(), q = names.length - 4 * Math.min(+S.courts || 1, Math.floor(names.length / 4)), p4 = names.length - q;
-    var idRest = q ? Math.ceil(q / p4) : 0, idRun = q ? Math.ceil(p4 / q) : 0, badRot = q && (rot.rest > idRest || rot.run > idRun) && S.fmt !== 'fx' && S.fmt !== 'box';
-    var score = Math.max(0, Math.min(100, 100 - 15 * Math.max(0, spread - 1) - 6 * rep - 5 * lop - 2 * same - (badRot ? 10 : 0)));
-    items.push([spread <= 1, 'Equal games: ' + (spread <= 1 ? 'yes' : 'difference of ' + spread)]);
-    if (q && S.fmt !== 'box') items.push([!badRot, 'Longest rest: ' + rot.rest + ' round(s) in a row · Longest on court: ' + rot.run + ' round(s) in a row']);
-  if (S.fmt !== 'fx') items.push([rep === 0, 'Repeated partners: ' + rep]);
+  var same = sidesOn() && S.fmt !== 'fx' ? future.filter(function(m){ return m.t.some(function(t){ return t.length === 2 && sideClash(t); }); }).length : 0;
+  var rotOn = S.fmt !== 'fx' && S.fmt !== 'box', part = rotOn && S.fmt !== 'amt' ? q.repEx : 0, timed = names.some(function(n){ return (S.arr || {})[n] || (S.dep || {})[n] || (S.joinR || {})[n] > 0 || ((S.away || {})[n] || []).length; });
+  var score = Math.max(0, Math.min(100, Math.round(100 - 15 * q.spreadPen - (rotOn ? Math.min(20, 5 * q.rOver) : 0) - (part ? Math.min(15, 2 + Math.round(40 * part / Math.max(1, q.slots || 1))) : 0) - 5 * lop - 2 * same - 20 * q.nv - 20 * q.us)));
+  items.push([q.spreadPen === 0, q.spreadPen === 0 ? 'Equal games' + (timed ? ' (fair share of the time each player is there)' : '') : 'Games are unequal – difference of ' + Math.round(q.spread * 10) / 10 + (timed ? ' (after time present)' : '')]);
+  if (rotOn && rest > 0) items.push([q.rOver === 0, 'Longest rest: ' + q.mRest + ' round(s) in a row · Longest on court: ' + q.mRun + ' round(s) in a row']);
+  if (rotOn && S.fmt !== 'amt') items.push([q.repEx === 0, q.repEx === 0 ? 'Partners: no avoidable repeats' + (q.minRep ? ' (' + q.minRep + ' repeats are unavoidable with ' + names.length + ' players and this many matches)' : '') : 'Repeated partners: ' + q.repEx + ' more than the minimum (' + q.rep + ' repeats in ' + q.slots + ' pairings)']);
+  if (q.nv || q.us) items.push([false, (q.nv ? 'Never-partners paired: ' + q.nv : '') + (q.nv && q.us ? ' · ' : '') + (q.us ? 'Always-partners split: ' + q.us : '')]);
   if (anyRated) items.push([lop === 0, 'Lopsided matches (≥70%): ' + lop]);
-      if (sidesOn()) items.push([same === 0, 'Same-side teams: ' + same]);
-  if (rep || same || lop) fixes.push(['🎯 Find the fairest schedule', 'A.bestShuffle()']);
+  if (sidesOn() && S.fmt !== 'fx') items.push([same === 0, 'Same-side teams: ' + same]);
+  if (part || same || lop || (rotOn && q.rOver) || q.nv || q.us) fixes.push(['🎯 Find the fairest schedule', 'A.bestShuffle()']);
   if (lop && !S.bal && S.fmt !== 'fx') fixes.push(['⚖️ Balance by level', 'A.f(\'bal\',\'1\',\'s\',1);A.gen()']);
-  return { score:score, items:items, fixes:fixes, spread:spread, rep:rep, lop:lop, same:same };
+  return { score:score, items:items, fixes:fixes, spread:q.spread, rep:part, lop:lop, same:same, q:q };
 }
 function rotStats(){ var names = act().map(function(p){ return p.n; }), R = Math.max(lastRound(), playedMaxRound()) + 1, byR = [], ph = curPh(), mr = 0, ms = 0;
   for (var r = 0; r < R; r++) byR.push({});
@@ -2332,6 +2531,7 @@ function fairCard(){
 }
 function bestShuffle(tries){
   tries = tries || 25; if (isOnDemand() && S.M.length && lastRound() > 0) return { err:'Next-round formats are already balanced round by round' };
+  if (S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'amt'){ var r0 = generate({ cands:60 }); if (r0.err) return r0; return { ok:1, score:fairCheck().score }; }
   var best = null, bs = -1, base = +S.seed || 1;
   for (var i = 0; i < tries; i++){ S.seed = base + 1 + i; var r = generate({}); if (r.err) return r; var f = fairCheck();
     var sc = f.score * 1000 - f.rep * 10 - f.lop * 5 - f.same; if (sc > bs){ bs = sc; best = { M:clone(S.M), seed:S.seed, teams:clone(S.teams), floN:clone(S.floN), grp:clone(S.grp), plan:clone(S.plan), gen:clone(S.gen) }; } }
@@ -2358,7 +2558,7 @@ function bookCheckNotify(){ var h = hoursTo(); if (h != null && h > 0 && h <= 24
 function icsText(){ var d = (S.date || new Date().toISOString().slice(0, 10)).replace(/-/g, ''), t = (S.st || '20:00').replace(':', '') + '00';
   var end = new Date(new Date((S.date || new Date().toISOString().slice(0, 10)) + 'T' + (S.st || '20:00')).getTime() + (+S.dur || 120) * 6e4);
   var e2 = end.getFullYear() + ('0' + (end.getMonth() + 1)).slice(-2) + ('0' + end.getDate()).slice(-2) + 'T' + ('0' + end.getHours()).slice(-2) + ('0' + end.getMinutes()).slice(-2) + '00';
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//X3PadelClub//Padel//EN', 'BEGIN:VEVENT', 'UID:' + S.tid + '@x3padelclub', 'DTSTAMP:' + d + 'T000000', 'DTSTART:' + d + 'T' + t, 'DTEND:' + e2, 'SUMMARY:🎾 ' + (S.title || 'Padel'), 'LOCATION:' + (S.venue || ''),
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ContraParedClub//Padel//EN', 'BEGIN:VEVENT', 'UID:' + S.tid + '@contraparedclub', 'DTSTAMP:' + d + 'T000000', 'DTSTART:' + d + 'T' + t, 'DTEND:' + e2, 'SUMMARY:🎾 ' + (S.title || 'Padel'), 'LOCATION:' + (S.venue || ''),
     'BEGIN:VALARM', 'TRIGGER:-PT24H', 'ACTION:DISPLAY', 'DESCRIPTION:Confirm the court booking', 'END:VALARM', 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Padel in 2 hours', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'); }
 function attendSuggest(){
   var n = act().length; if (!n) return ''; var C = Math.max(1, +S.courts), out2 = [];
@@ -2424,10 +2624,10 @@ function drawRef(){ var ov = $('ovl'); if (!ov) return; if (!REF){ ov.className 
     ov.innerHTML = h + '</div>'; ov.className = 'show full'; trEl(ov); }
 /* ================= After the session ================= */
 function ledgerAdd(){
-  var n = act().length; if (!n || !(+S.cost)) return 0; var absN = S.P.filter(function(p){ return S.abs[p.n]; }).length, per = Math.round(((+S.cost) - (+S.nsf || 0) * absN) / n), c = 0;
-  S.P.forEach(function(p){ var a = S.abs[p.n] ? (+S.nsf || 0) : per; if (!a) return; var L = X.pay[p.n] = (X.pay[p.n] || []).filter(function(e){ return e.id !== S.tid; });
-    var w0 = X.wal && X.wal[p.n], used0 = w0 && w0.u && w0.u[S.tid]; if (!S.abs[p.n] && w0 && (used0 || w0.b > 0)){ if (!used0){ w0.b--; w0.u = w0.u || {}; w0.u[S.tid] = 1; (w0.log = w0.log || []).push({ at:Date.now(), d:-1, t:S.title || 'Session' }); } L.push({ id:S.tid, d:Date.now(), t:(S.title || 'Session') + ' 🎟', a:a, p:1, w:1 }); }
-      else L.push({ id:S.tid, d:Date.now(), t:S.title || 'Session', a:a, p:S.paid[p.n] ? 1 : 0 }); c++; });
+  var F = feeShares(); if (!F.rows.length || !F.tot) return 0; var c = 0;
+  F.rows.forEach(function(r){ var a = r.a; if (!a) return; var L = X.pay[r.n] = (X.pay[r.n] || []).filter(function(e){ return e.id !== S.tid; });
+    var w0 = X.wal && X.wal[r.n], used0 = w0 && w0.u && w0.u[S.tid]; if (!r.abs && w0 && (used0 || w0.b > 0)){ if (!used0){ w0.b--; w0.u = w0.u || {}; w0.u[S.tid] = 1; (w0.log = w0.log || []).push({ at:Date.now(), d:-1, t:S.title || 'Session' }); } L.push({ id:S.tid, d:Date.now(), t:(S.title || 'Session') + ' 🎟', a:a, p:1, w:1 }); }
+      else L.push({ id:S.tid, d:Date.now(), t:S.title || 'Session', a:a, p:S.paid[r.n] ? 1 : 0 }); c++; });
   saveX(); return c;
 }
 function vPayments(){
@@ -2459,7 +2659,7 @@ function cardStory(n){
   var draw = function(lg, ph){ var c = cv(1080, 1920), x = c.getContext('2d'), acc = brandAcc();
     var g = x.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#0b1630'); g.addColorStop(1, '#102a5c'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
     var rg = x.createRadialGradient(540, 700, 50, 540, 700, 700); rg.addColorStop(0, acc + '66'); rg.addColorStop(1, 'transparent'); x.fillStyle = rg; x.fillRect(0, 0, 1080, 1920);
-    if (lg) x.drawImage(lg, 60, 70, 120, 120); x.fillStyle = acc; x.font = 'bold 56px system-ui, sans-serif'; x.fillText('X3 Padel Club', 200, 125); x.fillStyle = '#cbd5e1'; x.font = '30px system-ui, sans-serif'; x.fillText((S.title || 'Padel night') + ' · ' + new Date().toLocaleDateString('en-GB'), 200, 170);
+    if (lg) x.drawImage(lg, 60, 70, 120, 120); x.fillStyle = acc; x.font = 'bold 56px system-ui, sans-serif'; x.fillText('Contra Pared Club', 200, 125); x.fillStyle = '#cbd5e1'; x.font = '30px system-ui, sans-serif'; x.fillText((S.title || 'Padel night') + ' · ' + new Date().toLocaleDateString('en-GB'), 200, 170);
     x.save(); x.beginPath(); x.arc(540, 720, 300, 0, 7); x.closePath(); x.fillStyle = 'hsl(' + hue(n) + ',60%,45%)'; x.fill(); x.clip();
     if (ph){ var s = Math.max(600 / ph.width, 600 / ph.height); x.drawImage(ph, 540 - ph.width * s / 2, 720 - ph.height * s / 2, ph.width * s, ph.height * s); }
     else { x.fillStyle = '#fff'; x.font = 'bold 220px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(ini(n), 540, 800); } x.restore();
@@ -2470,7 +2670,7 @@ function cardStory(n){
     [['W-D-L', r.w + '-' + r.d + '-' + r.l], ['PTS', Math.round(r.pts * 10) / 10], ['WIN %', Math.round((r.wp || 0) * 100) + '%']].forEach(function(it, i){ var cx = 200 + i * 340;
       x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(cx - 150, 1320, 300, 200); x.fillStyle = '#94a3b8'; x.font = '34px system-ui, sans-serif'; x.fillText(it[0], cx, 1380); x.fillStyle = '#fff'; x.font = 'bold 76px system-ui, sans-serif'; x.fillText(String(it[1]), cx, 1480); });
     var bd = (badgesAll()[n] || []).map(function(id){ return BDEF[id].ic; }).join('  '); if (bd){ x.font = '70px system-ui, sans-serif'; x.fillText(bd, 540, 1640); }
-    x.fillStyle = '#cbd5e1'; x.font = '34px system-ui, sans-serif'; x.fillText('Level ' + levelOf(n), 540, 1720); x.fillStyle = '#64748b'; x.font = '28px system-ui, sans-serif'; x.fillText('© Moghazy · X3 Padel Club', 540, 1860);
+    x.fillStyle = '#cbd5e1'; x.font = '34px system-ui, sans-serif'; x.fillText('Level ' + levelOf(n), 540, 1720); x.fillStyle = '#64748b'; x.font = '28px system-ui, sans-serif'; x.fillText('© Moghazy · Contra Pared Club', 540, 1860);
     shareCanvas(c, 'story-' + n.replace(/\W+/g, '-') + '.png'); };
   logoImg(function(lg){ var src = STORY_PH[n] || (typeof PHOTOS !== 'undefined' && PHOTOS[n]); if (!src) return draw(lg, null); var im = new Image(); im.onload = function(){ draw(lg, im); }; im.onerror = function(){ draw(lg, null); }; im.src = src; });
 }
@@ -2891,7 +3091,7 @@ var AR = {
 "Name, type, logo & colour":"الاسم والنوع واللوجو واللون",
 "Save branding":"احفظ البراند",
 "Remove logo":"شيل اللوجو",
-"Players see this name, logo and colour in the app, on the club page and on shared pictures. “by X3 Padel Club” stays underneath.":"اللاعيبة بيشوفوا الاسم واللوجو واللون في التطبيق وصفحة النادي والصور. و\"by X3 Padel Club\" بتفضل تحت.",
+"Players see this name, logo and colour in the app, on the club page and on shared pictures. “by Contra Pared Club” stays underneath.":"اللاعيبة بيشوفوا الاسم واللوجو واللون في التطبيق وصفحة النادي والصور. و\"by Contra Pared Club\" بتفضل تحت.",
 "Manager – full access to this club":"مدير – صلاحية كاملة للنادي ده",
 "Request another club, venue or community":"اطلب نادي أو ملعب أو مجتمع تاني",
 "Platform owner":"صاحب المنصة",
@@ -3626,7 +3826,7 @@ function dlgShow(o){
   setTimeout(function(){ var i = $('dlgIn'); if (i && i.focus) try { i.focus(); } catch(e){} }, 60);
 }
 function dlgClose(){ var el = $('dlg'); if (el){ el.className = ''; el.innerHTML = ''; } var d = DLG; DLG = null; return d; }
-function dlgOk(){ var i = $('dlgIn'), v = i ? i.value : true, d = dlgClose(); if (d && d.onOk) d.onOk(v); }
+function dlgOk(){ var i = $('dlgIn'), v = i ? i.value : true, d = DLG, el = $('dlg'); DLG = null; if (el) el.className = ''; try { if (d && d.onOk) d.onOk(v); } finally { if (!DLG && el){ el.className = ''; el.innerHTML = ''; } } }
 function dlgCancel(){ var d = dlgClose(); if (d && d.onCancel) d.onCancel(); }
 /* ask(): returns true if this exact question was just approved, otherwise shows the dialog and re-runs the action on OK */
 function ask(t){
@@ -4021,9 +4221,9 @@ function cardBase(c, title, sub, logo){
   var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0b1220'); g.addColorStop(1, '#13243a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   var rg = x.createRadialGradient(W * 0.85, 80, 10, W * 0.85, 80, W * 0.6); rg.addColorStop(0, acc + '55'); rg.addColorStop(1, 'transparent'); x.fillStyle = rg; x.fillRect(0, 0, W, H);
   if (logo) x.drawImage(logo, 48, 44, 96, 96);
-  x.fillStyle = acc; x.font = 'bold 42px system-ui, sans-serif'; x.fillText('X3 Padel Club', 164, 92); x.fillStyle = '#cbd5e1'; x.font = '26px system-ui, sans-serif'; x.fillText('Padel Session Manager', 164, 128);
+  x.fillStyle = acc; x.font = 'bold 42px system-ui, sans-serif'; x.fillText('Contra Pared Club', 164, 92); x.fillStyle = '#cbd5e1'; x.font = '26px system-ui, sans-serif'; x.fillText('Padel Session Manager', 164, 128);
   x.fillStyle = '#fff'; x.font = 'bold 50px system-ui, sans-serif'; x.fillText(title, 48, 220); x.fillStyle = '#94a3b8'; x.font = '28px system-ui, sans-serif'; x.fillText(sub || '', 48, 262);
-  x.fillStyle = '#64748b'; x.font = '24px system-ui, sans-serif'; x.fillText('© Moghazy · X3 Padel Club', 48, H - 36); return x;
+  x.fillStyle = '#64748b'; x.font = '24px system-ui, sans-serif'; x.fillText('© Moghazy · Contra Pared Club', 48, H - 36); return x;
 }
 function shareCanvas(c, name){ if (!(BUILD === 'apk' && window.Capacitor)) { showImage(c, name); return; }
   try { c.toBlob(function(b){ if (!b){ return; } var f; try { f = new File([b], name, { type:'image/png' }); } catch(e){}
@@ -4058,7 +4258,7 @@ function cardPlayer(n){
 
 
 wrapActs(A);
-/* ---------- X3 Padel Club actions ---------- */
+/* ---------- Contra Pared Club actions ---------- */
 Object.assign(A, {
   simple:function(){ UI.simple = UI.simple ? 0 : 1; saveUI(); applyTheme(); render(); toast(UI.simple ? 'Simple mode' : 'Full mode'); },
   tour:function(){ tourStart(); },
@@ -4066,10 +4266,10 @@ Object.assign(A, {
   suSend:function(){ S.suOn = 1; saveS(); suPublish().then(function(ok){ if (!ok && isLocalOnly()) toast('Link works on this device only'); }); waShare(suInvite()); render(); },
   suPull:function(){ suPull(false); },
   join:function(st){ var V = LIVEVIEW, n = cleanName(($('jn') || {}).value || ''); if (!n){ say('Write your name'); return; }
-    lsSet('pm_me_name', n); var d = { n:n, s:lsGet('pm_me_side', 'F'), st:st, at:Date.now(), dev:devId() };
+    lsSet('pm_me_name', n); var d = { n:n, s:lsGet('pm_me_side', 'F'), st:st, at:Date.now(), dev:devId(), me:(lsGet('pm_me_ok', {}) || {})[normName(n)] ? 1 : 0, em:(typeof SB !== 'undefined' && SB && SB.signedIn && SB.signedIn() ? String(SB.email() || '').slice(0, 120) : '') };
     Promise.resolve(V.db.ibAdd(V.code, 'su', d)).then(function(){ V.rows = (V.rows || []).concat([{ data:d }]); buzz(30); toast(st === 'in' ? 'You are in ✅' : st === 'conf' ? 'Confirmed ✅' : 'Dropped out'); render(); }).catch(function(e){ say('Could not send: ' + (e && e.message)); }); },
   // player pages
-  sendMe:function(n){ waShare(L10('🎾 Your X3 Padel Club page – level, matches and when you play next:\n', '🎾 صفحتك في X3 Padel Club – مستواك وماتشاتك وإمتى دورك:\n') + meLink(n)); },
+  sendMe:function(n){ waShare(L10('🎾 Your Contra Pared Club page – level, matches and when you play next:\n', '🎾 صفحتك في Contra Pared Club – مستواك وماتشاتك وإمتى دورك:\n') + meLink(n)); },
   sendAllMe:function(){ copyText(act().map(function(p){ return p.n + ': ' + meLink(p.n); }).join('\n')); },
   notifyAsk:function(){ try { if (!window.Notification){ say('Notifications are not supported on this device'); return; } Notification.requestPermission().then(function(p){ toast(p === 'granted' ? 'Alerts on' : 'Alerts blocked'); }); } catch(e){} },
   // recap
@@ -4102,7 +4302,7 @@ Object.assign(A, {
   payMark:function(n, id, v){ (X.pay[n] || []).forEach(function(e){ if (e.id === id) e.p = v ? 1 : 0; }); if (id === S.tid){ if (v) S.paid[n] = 1; else delete S.paid[n]; saveS(); } saveX(); render(); },
   payAll:function(n){ (X.pay[n] || []).forEach(function(e){ e.p = 1; if (e.id === S.tid) S.paid[n] = 1; }); saveX(); saveS(); render(); },
   payRemind:function(n){ var L = (X.pay[n] || []).filter(function(e){ return !e.p; }), s = sum(L.map(function(e){ return +e.a; }));
-    var t = L10('Hi ' + n + ' 👋 friendly reminder from X3 Padel Club: ' + s + ' EGP for ' + L.map(function(e){ return e.t; }).join(', ') + '.', 'أهلاً ' + n + ' 👋 تذكير بسيط من X3 Padel Club: ' + s + ' جنيه عن ' + L.map(function(e){ return e.t; }).join('، ') + '.') + (X.payNote ? '\n' + X.payNote : '') + '\n' + L10('Thanks 🙏', 'شكراً 🙏');
+    var t = L10('Hi ' + n + ' 👋 friendly reminder from Contra Pared Club: ' + s + ' EGP for ' + L.map(function(e){ return e.t; }).join(', ') + '.', 'أهلاً ' + n + ' 👋 تذكير بسيط من Contra Pared Club: ' + s + ' جنيه عن ' + L.map(function(e){ return e.t; }).join('، ') + '.') + (X.payNote ? '\n' + X.payNote : '') + '\n' + L10('Thanks 🙏', 'شكراً 🙏');
     waShare(t); },
   vote:function(k){ var V = LIVEVIEW, d = V.d; Promise.resolve(V.db.ibAdd(d.vc || V.code, 'vote', { m:k, dev:devId() })).then(function(){ lsSet('pm_voted_' + d.vc, k); buzz(30); toast('Vote saved 🗳'); render(); }).catch(function(){ say('Could not send'); }); },
   story:function(n){ cardStory(n); },
@@ -4111,7 +4311,7 @@ Object.assign(A, {
     inp2.click(); },
   storyPhoto:function(){ var st = stand(), names = (champion() || []).concat(st.slice(0, 3).map(function(r){ return r.n; })); var n = promptT('Photo for which player?', names[0] || ''); if (!n) return;
     var inp2 = document.createElement('input'); inp2.type = 'file'; inp2.accept = 'image/*'; inp2.onchange = function(){ var f = inp2.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function(){ STORY_PH[n] = rd.result; toast('Photo added – tap 📸 ' + n); }; rd.readAsDataURL(f); }; inp2.click(); },
-  invite:function(n){ waShare(L10('Hey ' + n + ' 👋 we miss you at X3 Padel Club! Next session: ', 'وحشتنا يا ' + n + ' 👋 الجلسة الجاية في X3 Padel Club: ') + (S.title || '') + (S.date ? ' – ' + dstr(S.date + 'T12:00') : '') + (S.su ? '\n' + suLink() : '')); },
+  invite:function(n){ waShare(L10('Hey ' + n + ' 👋 we miss you at Contra Pared Club! Next session: ', 'وحشتنا يا ' + n + ' 👋 الجلسة الجاية في Contra Pared Club: ') + (S.title || '') + (S.date ? ' – ' + dstr(S.date + 'T12:00') : '') + (S.su ? '\n' + suLink() : '')); },
           voice:function(){ dictate(function(t){ voiceRun(t); }); },
     wo:function(i){ var k = K[i]; if (!k) return;
       dlgShow({ title:'🚪 ' + tr('Walkover (W.O.)'), msg:tr('FIP Rule 2: a pair not on court ready to play 10 minutes after the start time loses the match. Which pair did not show up?'),
@@ -4136,7 +4336,7 @@ Object.assign(A, {
       var rec = { id:m[6], r:r, n:n, ph:pin ? sha256hex(V.code + ':' + pin) : '', dev:devId(), at:Date.now() };
       Promise.resolve(V.db.ibAdd(V.code, 'score', rec)).then(function(){ var se = lsGet('pm_gsent', {}); se[m[6]] = rec.at; lsSet('pm_gsent', se); buzz(30); toast('Score sent ✅'); render(); }).catch(function(e){ say('Could not send: ' + (e && e.message || '')); }); }
   });
-  A.cfgJs = function(){ var c = lsGet('pm_supa', {}) || {}; download('config.js', '/* X3 Padel Club – online database (public anon key, safe to publish) */\nwindow.X3_DB = ' + JSON.stringify({ url:String(c.url || '').replace(/\/+$/, ''), key:c.key }) + ';\n', 'text/javascript'); };
+  A.cfgJs = function(){ var c = lsGet('pm_supa', {}) || {}; download('config.js', '/* Contra Pared Club – online database (public anon key, safe to publish) */\nwindow.X3_DB = ' + JSON.stringify({ url:String(c.url || '').replace(/\/+$/, ''), key:c.key }) + ';\n', 'text/javascript'); };
     function dropSlot(t){ deleteSlot(t); try { if (typeof clubOn === 'function' && clubOn() && canManage()) SB.q('DELETE', 'club_scores?club_id=eq.' + CLUB.id + '&tid=eq.' + encodeURIComponent(t)).catch(function(){}); } catch(e){} }
   Object.assign(A, {
     bulkAll:function(v){ [].slice.call(document.querySelectorAll('.bulkT,.bulkH')).forEach(function(x){ x.checked = !!v; }); },
@@ -4261,7 +4461,7 @@ function allowed(name, args){
   return true;
 }
 function gateActs(obj){ Object.keys(obj).forEach(function(k){ var f = obj[k]; if (typeof f !== 'function' || f._g) return;
-  var g = function(){ var a = [].slice.call(arguments); if (!allowed(k, a)){ toast('Not allowed for your access level'); return; } return f.apply(obj, a); }; g._g = 1; obj[k] = g; }); }
+  var g = function(){ var a = [].slice.call(arguments); if (!allowed(k, a)){ toast(typeof ARCH !== 'undefined' && ARCH ? 'This archived tournament is read-only – use ✏️ Edit details to change its name, venue or date' : 'Not allowed for your access level'); return; } return f.apply(obj, a); }; g._g = 1; obj[k] = g; }); }
 function roleTabs(list){ var m = ROLE_TABS[role()]; return m ? list.filter(function(t){ return m[t[0]]; }) : list; }
 
 /* ---------- auto-lock when idle ---------- */
@@ -4519,7 +4719,7 @@ function vClub(){
   var h = '';
   if (!SB || !SB.signedIn()) h = '<p class="mut">' + 'First connect the online database: Setup → ☁️ Online database → Sign in.' + '</p>';
   else if (!clubOn()) h = '<p class="mut">' + 'Create your club once. Your tournaments, players and archive move into it, and helpers you approve can sign in on their own phones.' + '</p>' +
-    '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="X3 Padel Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc((ACC.owner && ACC.owner.name) || 'Moghazy') + '">') + '</div>' +
+    '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="Contra Pared Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc((ACC.owner && ACC.owner.name) || 'Moghazy') + '">') + '</div>' +
     '<div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + '</div><details class="sub"><summary>' + 'Join an existing club' + '</summary>' + fld('Club code', '<input id="jc" type="text">') + '<div class="row">' + btn('Join club', 'A.clubJoinBtn()') + '</div></details>';
   else {
     if (Date.now() - CLUBM.at > 15000){ CLUBM.at = Date.now(); SB.q('GET', 'members?club_id=eq.' + CLUB.id + '&select=user_id,email,name,role,status,fmts,want,created_at&order=created_at').then(function(a){ CLUBM.list = a || []; if (UI.tab === 'tools' && !STARTUP) safeRender(); }).catch(function(){}); }
@@ -4549,7 +4749,7 @@ Object.assign(A, {
       .catch(function(er){ say(/invalid login/i.test(er.message) ? 'Wrong email or password' : 'Error: ' + er.message); }); },
   clubJoinBtn:function(){ var c = ($('jc') || {}).value || PEND_CODE, n = cleanName(($('jn2') || {}).value || lsGet('pm_me_name', '') || ''); if (!c){ say('Enter the club code'); return; } if (n) lsSet('pm_me_name', n);
     clubJoin(c, n).then(function(){ if (STARTUP) showStart(); else render(); }); },
-  clubCreate:function(){ var n = (($('cl_n') || {}).value || 'X3 Padel Club').trim(), me = (($('cl_me') || {}).value || 'Owner').trim();
+  clubCreate:function(){ var n = (($('cl_n') || {}).value || 'Contra Pared Club').trim(), me = (($('cl_me') || {}).value || 'Owner').trim();
     SB.rpc('create_club', { n:n, nm:me }).then(function(r){ CLUB = { id:r.id, name:r.name, code:r.code, role:'owner', status:'active', nm:me, fmts:[], uid:SB.uid() }; saveClub(); clubActivate(); clubMigrate(); CLUBM.at = 0; toast('Club created'); render(); })
       .catch(function(e){ say('Could not create the club: ' + e.message + '\n' + tr('Run the latest setup SQL in Supabase first.')); }); },
   clubInviteSend:function(){ waShare(L10('🎾 Join ' + CLUB.name + ' on the app: open the link, tap 👥 Club sign-in and create your account. I will approve you.', '🎾 انضم لـ ' + CLUB.name + ' على التطبيق: افتح الرابط، اضغط 👥 دخول النادي واعمل حساب، وأنا هوافق عليك.') + '\n' + clubInvite() + '\n' + L10('Club code: ', 'كود النادي: ') + CLUB.code); },
@@ -4586,7 +4786,7 @@ function rolePick(){
     '<details class="sub"><summary>' + 'Organizers: formats you want to run' + '</summary><div class="chips">' + Object.keys(FMTS).map(function(f){ return '<label class="chip"><input type="checkbox" class="wf" value="' + f + '"> ' + FMTS[f] + '</label>'; }).join('') + '</div></details></div>';
 }
 function vOnline(){
-  var c = cfgDB(), adm = /[?&]admin\b/.test(location.search), h = '<div class="card hero"><img class="hlogo" decoding="async" src="' + esc(safeImg(LOGO) || DEFAULT_LOGO) + '" alt="' + esc(clubAlt()) + '"><div class="big">X3 Padel Club</div><div class="mut">' + 'Sign in to continue' + '</div></div>';
+  var c = cfgDB(), adm = /[?&]admin\b/.test(location.search), h = '<div class="card hero"><img class="hlogo" decoding="async" src="' + esc(safeImg(LOGO) || DEFAULT_LOGO) + '" alt="' + esc(clubAlt()) + '"><div class="big">Contra Pared Club</div><div class="mut">' + 'Sign in to continue' + '</div></div>';
   if (!c){
     h += '<div class="card"><p class="warn">' + 'This website is not connected to the club database yet.' + '</p>' + (adm ? fld('Supabase URL', '<input id="ad_url" type="url" placeholder="https://xxxx.supabase.co">') + fld('Anon key', '<input id="ad_key" type="text" placeholder="eyJ...">') + '<div class="row">' + btn('Save', 'A.cfgSave()', 'pri') + '</div>' : '<p class="mut">' + 'Owner: upload config.js to the website, or open this link with ?admin at the end.' + '</p>') + '</div>';
     return h;
@@ -4595,7 +4795,7 @@ function vOnline(){
     if (clubOn()) h += '<div class="card">⏳ <b>' + 'Your account is waiting for the owner to approve it.' + '</b>' + (CLUB.want === 'creator' ? '<p class="mut">' + 'Tournament organizers are approved personally – contact the club owner.' + '</p>' : '') +
       '<div class="mut nt">' + esc(SB.email() || '') + '</div><div class="row">' + btn('🔄 Check again', 'A.clubRefresh()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>';
     else if (CLUBX === false) h += '<div class="card"><div class="mut">' + 'Signed in as' + ' <b class="nt">' + esc(SB.email() || '') + '</b></div><p>' + 'No club exists yet. Create it now – you become the owner.' + '</p>' +
-      '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="X3 Padel Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc(lsGet('pm_me_name', '') || 'Moghazy') + '">') + '</div><div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>';
+      '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="Contra Pared Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc(lsGet('pm_me_name', '') || 'Moghazy') + '">') + '</div><div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>';
     else h += '<div class="card"><div class="mut">' + 'Signed in as' + ' <b class="nt">' + esc(SB.email() || '') + '</b></div>' + fld('Your name (shown to the club)', '<input id="jn2" type="text" dir="auto" value="' + esc(lsGet('pm_me_name', '') || '') + '">') + rolePick() +
       '<div class="row">' + btn('Request access', 'A.clubReq()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>';
   } else {
@@ -4719,7 +4919,7 @@ function pubSnap(){
   rk.slice(0, 60).forEach(function(r, i){ pl[r.n] = pubPlayer(r.n, r, i); });
   function addPh(n){ if (X.pht[n]) ph[n] = X.pht[n]; }
   rk.slice(0, 80).forEach(function(r){ addPh(r.n); }); X.ev.forEach(function(e){ e.reg.forEach(function(g){ addPh(g.n); }); }); X.lad.forEach(addPh);
-  return { t:(CLUB && CLUB.name) || 'X3 Padel Club', ver:2,
+  return { t:(CLUB && CLUB.name) || 'Contra Pared Club', ver:2,
     rank:rk.slice(0, 50).map(function(r){ return [r.n, r.s, r.m, r.w, r.l, Math.round(r.wp * 100), levelOf(r.n), Math.round(r.pts), (badgesAll()[r.n] || []).map(function(id){ return BDEF[id].ic; }).join('')]; }),
     ev:X.ev.filter(function(e){ return evTime(e) > now - 864e5; }).sort(function(a, b){ return evTime(a) - evTime(b); }).map(evPub),
     res:HIST.slice().sort(function(a, b){ return b.date - a.date; }).slice(0, 4).map(function(h){ return { n:h.name, d:h.date, v:h.venue || '', ch:h.champ || null, top:(h.rk || []).slice(0, 3).map(function(z){ return z.n; }), np:(h.ps || []).length }; }),
@@ -4780,7 +4980,7 @@ function cardBg(x, W, H){ var acc = brandAcc(), g = x.createLinearGradient(0, 0,
 function drawAv(x, img, n, cx, cy, r, acc){ x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.closePath(); x.fillStyle = 'hsl(' + hue(n) + ',60%,45%)'; x.fill(); x.clip();
   if (img) x.drawImage(img, cx - r, cy - r, 2 * r, 2 * r); else { x.fillStyle = '#fff'; x.font = 'bold ' + Math.round(r * 0.8) + 'px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(ini(n), cx, cy + r * 0.28); }
   x.restore(); x.lineWidth = 12; x.strokeStyle = acc; x.beginPath(); x.arc(cx, cy, r + 6, 0, 7); x.stroke(); }
-function cardHead(x, lg, acc, club){ if (lg) x.drawImage(lg, 54, 54, 110, 110); x.textAlign = 'left'; x.fillStyle = acc; x.font = 'bold 50px system-ui, sans-serif'; x.fillText(club || 'X3 Padel Club', 186, 118); x.fillStyle = '#94a3b8'; x.font = '28px system-ui, sans-serif'; x.fillText('Padel Club', 186, 156); }
+function cardHead(x, lg, acc, club){ if (lg) x.drawImage(lg, 54, 54, 110, 110); x.textAlign = 'left'; x.fillStyle = acc; x.font = 'bold 50px system-ui, sans-serif'; x.fillText(club || 'Contra Pared Club', 186, 118); x.fillStyle = '#94a3b8'; x.font = '28px system-ui, sans-serif'; x.fillText('Padel Club', 186, 156); }
 function tile(x, cx, cy, w, h, label, val, acc){ x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(cx, cy, w, h); x.textAlign = 'center'; x.fillStyle = '#94a3b8'; x.font = '30px system-ui, sans-serif'; x.fillText(label, cx + w / 2, cy + 50); x.fillStyle = acc; x.font = 'bold 70px system-ui, sans-serif'; x.fillText(String(val), cx + w / 2, cy + h - 34); }
 function padelCard(n, P, club){
   P = P || {}; getPhoto(n, function(src){ loadImg(src, function(ph){ logoImg(function(lg){ qrImg(clubLink(n), function(qr){
@@ -4792,7 +4992,7 @@ function padelCard(n, P, club){
     x.textAlign = 'left'; x.fillStyle = '#e2e8f0'; x.font = '34px system-ui, sans-serif'; x.fillText('Best partner: ' + (P.bp ? P.bp[0] : '–'), 60, 1090);
     if (P.bdi){ x.font = '56px system-ui, sans-serif'; x.fillText(P.bdi, 60, 1170); }
     if (qr){ x.fillStyle = '#fff'; x.fillRect(800, 1040, 220, 220); x.drawImage(qr, 810, 1050, 200, 200); }
-    x.fillStyle = '#cbd5e1'; x.font = 'bold 34px system-ui, sans-serif'; x.fillText('Play with me – scan to join', 60, 1240); x.fillStyle = '#64748b'; x.font = '26px system-ui, sans-serif'; x.fillText('© Moghazy · X3 Padel Club', 60, 1300);
+    x.fillStyle = '#cbd5e1'; x.font = 'bold 34px system-ui, sans-serif'; x.fillText('Play with me – scan to join', 60, 1240); x.fillStyle = '#64748b'; x.font = '26px system-ui, sans-serif'; x.fillText('© Moghazy · Contra Pared Club', 60, 1300);
     shareCanvas(c, 'padel-card-' + String(n).replace(/\W+/g, '-') + '.png'); }); }); }); });
 }
 function wrappedCard(n, Wd, club){
@@ -4809,7 +5009,7 @@ function wrappedCard(n, Wd, club){
     if (Wd.ttl) x.fillText('👑 Titles: ' + Wd.ttl, 70, 1450);
     if (qr){ x.fillStyle = '#fff'; x.fillRect(780, 1560, 240, 240); x.drawImage(qr, 790, 1570, 220, 220); }
     x.fillStyle = acc; x.font = 'bold 44px system-ui, sans-serif'; x.fillText('Come play with us!', 70, 1660); x.fillStyle = '#94a3b8'; x.font = '30px system-ui, sans-serif'; x.fillText('Scan to see the club page', 70, 1715);
-    x.fillStyle = '#64748b'; x.font = '26px system-ui, sans-serif'; x.fillText('© Moghazy · X3 Padel Club', 70, 1860);
+    x.fillStyle = '#64748b'; x.font = '26px system-ui, sans-serif'; x.fillText('© Moghazy · Contra Pared Club', 70, 1860);
     shareCanvas(c, 'wrapped-' + Wd.ym + '-' + String(n).replace(/\W+/g, '-') + '.png'); }); }); }); });
 }
 
@@ -4926,7 +5126,7 @@ function resCards(d){ return (d.res || []).map(function(s){ return '<div class="
 function vClubPage(V){
   var d = V.d || {}, evs = (d.ev || []).filter(function(e){ return evTime(e) > Date.now() - 6 * 36e5 || e.date === dayStr(0); }), rk = d.rank || [];
   if (d.ph) PHT_PUB = d.ph;
-  var h = '<div class="card hero cphero"><img class="hlogo" decoding="async" src="' + esc(safeImg(LOGO) || DEFAULT_LOGO) + '" alt="' + esc(clubAlt()) + '"><div class="big nt">' + esc(d.t || 'X3 Padel Club') + '</div><div class="mut">' + rk.length + ' ' + 'players' + ' · ' + evs.length + ' ' + 'upcoming events' + '</div>' +
+  var h = '<div class="card hero cphero"><img class="hlogo" decoding="async" src="' + esc(safeImg(LOGO) || DEFAULT_LOGO) + '" alt="' + esc(clubAlt()) + '"><div class="big nt">' + esc(d.t || 'Contra Pared Club') + '</div><div class="mut">' + rk.length + ' ' + 'players' + ' · ' + evs.length + ' ' + 'upcoming events' + '</div>' +
     '<div class="row big">' + btn('🎾 Join the next session', 'CP.sec=\'events\';render()', 'pri') + '</div><div class="row cpacts">' + btn(lsGet('pm_follow', 0) ? '🔔 Alerts on' : '🔔 Notify me', 'A.cpFollow()', 'sm ghost') + btn('🤝 Invite a friend', 'A.cpInvite()', 'sm ghost') + (signedBtn() || btn('🔐 Sign in', 'A.cpGo(\'c\',' + jsq(clubCode()) + ')', 'sm ghost')) + '</div></div>';
   var secs = [['home', '🏠', 'Home'], ['events', '🎟', 'Events'], ['rank', '🏆', 'Ranking'], ['ladder', '🪜', 'Ladder'], ['find', '🔎', 'Find a game'], ['book', '📅', 'Book'], ['rate', '⭐', 'Rate'], ['league', '🌐', 'League'], ['new', '🌱', 'New to padel']];
   h += '<div class="seg cpnav">' + secs.map(function(s){ return '<button class="' + (CP.sec === s[0] ? 'on' : '') + '" onclick="CP.sec=\'' + s[0] + '\';render()">' + s[1] + ' ' + s[2] + '</button>'; }).join('') + '</div>';
@@ -5006,7 +5206,7 @@ function cpNotify(d){
 function pubLoop(db, mode, p){
   return viewerLoop(function(){
     return Promise.all([db.liveGet('pub_club')].concat(['lfg', 'lfgj', 'chal', 'regn'].map(function(k){ return Promise.resolve(db.ibList('club', k)).catch(function(){ return []; }); }))).then(function(a){
-      var d = a[0] || { t:'X3 Padel Club', rank:[], ev:[], res:[], pl:{}, at:0 }; d.ib = { lfg:a[1] || [], lfgj:a[2] || [], chal:a[3] || [], regn:a[4] || [] }; cpNotify(d); return d; });
+      var d = a[0] || { t:'Contra Pared Club', rank:[], ev:[], res:[], pl:{}, at:0 }; d.ib = { lfg:a[1] || [], lfgj:a[2] || [], chal:a[3] || [], regn:a[4] || [] }; cpNotify(d); return d; });
   }, 20000);
 }
 
@@ -5018,12 +5218,12 @@ Object.assign(A, {
   cpGo:function(k, v){ location.hash = k ? '#' + k + (v ? '=' + encodeURIComponent(v) : '') : ''; location.reload(); },
   cpOpen:function(){ try { window.open(clubLink(), '_blank'); } catch(e){ A.cpGo('club'); } },
   cpPub:function(){ pubPush(1).then(function(ok){ toast(ok ? 'Published' : 'Could not publish'); render(); }); },
-  cpShare:function(){ waShare(L10('🎾 ' + ((CLUB && CLUB.name) || 'X3 Padel Club') + ' – ranking, upcoming events and results. Join us 👇', '🎾 ' + ((CLUB && CLUB.name) || 'X3 Padel Club') + ' – الترتيب والأحداث الجاية والنتايج. انضم لينا 👇') + '\n' + clubLink()); },
+  cpShare:function(){ waShare(L10('🎾 ' + ((CLUB && CLUB.name) || 'Contra Pared Club') + ' – ranking, upcoming events and results. Join us 👇', '🎾 ' + ((CLUB && CLUB.name) || 'Contra Pared Club') + ' – الترتيب والأحداث الجاية والنتايج. انضم لينا 👇') + '\n' + clubLink()); },
   cpShareEv:function(id){ var V = pubCtx(), e = V && (V.d.ev || []).filter(function(z){ return z.id === id; })[0]; if (!e) return; var me = lsGet('pm_me_name', '');
     waShare('🎾 ' + e.t + '\n📅 ' + dstr(e.date + 'T12:00') + (e.st ? ' ⏰ ' + e.st : '') + (e.venue ? '\n📍 ' + e.venue : '') + '\n' + L10('Register here 👇', 'سجّل هنا 👇') + '\n' + evLink(id, me)); },
   cpFollow:function(){ var on = lsGet('pm_follow', 0); if (on){ lsSet('pm_follow', 0); toast('Alerts off'); render(); return; }
     try { if (!window.Notification){ say('Notifications are not supported on this device'); return; } Notification.requestPermission().then(function(p){ if (p === 'granted'){ lsSet('pm_follow', 1); lsSet('pm_seen', { ev:{}, res:0 }); toast('Alerts on'); } else toast('Alerts blocked'); render(); }); } catch(e){} },
-  cpInvite:function(n){ var go = function(me){ lsSet('pm_me_name', me); waShare(L10('🎾 Come play padel with me at X3 Padel Club! Ranking, events and beginners\' nights 👇', '🎾 تعالى العب بادل معايا في X3 Padel Club! ترتيب وأحداث وليالي للمبتدئين 👇') + '\n' + clubLink(me)); };
+  cpInvite:function(n){ var go = function(me){ lsSet('pm_me_name', me); waShare(L10('🎾 Come play padel with me at Contra Pared Club! Ranking, events and beginners\' nights 👇', '🎾 تعالى العب بادل معايا في Contra Pared Club! ترتيب وأحداث وليالي للمبتدئين 👇') + '\n' + clubLink(me)); };
     var me = n || lsGet('pm_me_name', ''); if (me) return go(me);
     dlgShow({ title:'🤝 ' + tr('Invite a friend'), msg:tr('Your name (so you get the 🧲 Recruiter badge)'), input:{ type:'text' }, onOk:function(v){ v = cleanName(v).slice(0, 30); if (v) go(v); } }); },
   cpCard:function(n){ var V = pubCtx(); padelCard(n, V ? (V.d.pl || {})[n] : localPlayer(n), V ? V.d.t : (CLUB && CLUB.name)); },
@@ -5194,7 +5394,7 @@ function phKey(n){ return 'ph_' + clubCode() + '_' + hash(normName(n)).toString(
 function brandAcc(){ try { if (LIVEVIEW && LIVEVIEW.d && safeColor(LIVEVIEW.d.acc)) return LIVEVIEW.d.acc; if (CLUB && safeColor(CLUB.acc) && !UI.accMine && clubOn()) return CLUB.acc; } catch(e){} return UI.acc || '#3b82f6'; }
 function setLogo(src){ src = safeImg(src) || DEFAULT_LOGO; if (LOGO === src) return; LOGO = src; LOGO_IMG = null; var el = $('logo'); if (el) el.src = src; }
 function setTitle(t){ try { var t1 = document.querySelector('header.hd .t1'), t2 = document.querySelector('header.hd .t2'); if (!t1 || !t2) return;
-  if (t){ t1.textContent = t; t2.textContent = 'by X3 Padel Club'; } else { t1.innerHTML = 'X3 <span>Padel Club</span>'; t2.textContent = tr('Padel Session Manager'); } } catch(e){} }
+  if (t){ t1.textContent = t; t2.textContent = 'by Contra Pared Club'; } else { t1.innerHTML = 'Contra Pared <span>Club</span>'; t2.textContent = tr('Padel Session Manager'); } } catch(e){} }
 function applyBrand(){ var c = (CLUB && clubOn()) ? CLUB : null; setLogo(c && c.logo); setTitle(c && c.name); }
 function viewBrand(d){ if (!d) return; try { if (safeColor(d.acc)) document.documentElement.style.setProperty('--acc', d.acc); } catch(e){} setLogo(d.logo); if (d.t) setTitle(d.t); }
 
@@ -5282,7 +5482,7 @@ function defCode(){ return String(PEND_CODE || (CLUBS_PUB[0] || {}).code || '').
 /* ---------- sign-in page (website) ---------- */
 function vOnline(){
   var c = cfgDB(), adm = /[?&]admin\b/.test(location.search), pc = (CLUBS_PUB || []).filter(function(x){ return String(x.code).toUpperCase() === String(PEND_CODE).toUpperCase(); })[0];
-  var h = '<div class="card hero"><img class="hlogo" decoding="async" src="' + esc(safeImg(LOGO) || DEFAULT_LOGO) + '" alt="' + esc(clubAlt()) + '"><div class="big">' + esc(pc ? pc.name : 'X3 Padel Club') + '</div><div class="mut">' + 'Sign in to continue' + '</div></div>';
+  var h = '<div class="card hero"><img class="hlogo" decoding="async" src="' + esc(safeImg(LOGO) || DEFAULT_LOGO) + '" alt="' + esc(clubAlt()) + '"><div class="big">' + esc(pc ? pc.name : 'Contra Pared Club') + '</div><div class="mut">' + 'Sign in to continue' + '</div></div>';
   if (!c){
     h += '<div class="card"><p class="warn">' + 'This website is not connected to the club database yet.' + '</p>' + (adm ? fld('Supabase URL', '<input id="ad_url" type="url" placeholder="https://xxxx.supabase.co">') + fld('Anon key', '<input id="ad_key" type="text" placeholder="eyJ...">') + '<div class="row">' + btn('Save', 'A.cfgSave()', 'pri') + '</div>' : '<p class="mut">' + 'Owner: upload config.js to the website, or open this link with ?admin at the end.' + '</p>') + '</div>';
     return h;
@@ -5293,7 +5493,7 @@ function vOnline(){
     else if (clubOn()) h += '<div class="card">⏳ <b>' + 'Your account is waiting for the owner to approve it.' + '</b>' + (CLUB.want === 'creator' ? '<p class="mut">' + 'Tournament organizers are approved personally – contact the club owner.' + '</p>' : '') +
       '<div class="mut nt">' + esc(SB.email() || '') + '</div>' + clubSwitchOpts() + '<div class="row">' + btn('🔄 Check again', 'A.clubRefresh()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>';
     else if (CLUBX === false) h += '<div class="card"><div class="mut">' + 'Signed in as' + ' <b class="nt">' + esc(SB.email() || '') + '</b></div><p>' + 'No club exists yet. Create it now – you become the owner.' + '</p>' +
-      '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="X3 Padel Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc(lsGet('pm_me_name', '') || 'Moghazy') + '">') + '</div><div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>';
+      '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="Contra Pared Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc(lsGet('pm_me_name', '') || 'Moghazy') + '">') + '</div><div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>';
     else h += '<div class="card"><div class="mut">' + 'Signed in as' + ' <b class="nt">' + esc(SB.email() || '') + '</b></div>' + clubPick('cj') + fld('Your name (shown to the club)', '<input id="jn2" type="text" dir="auto" value="' + esc(lsGet('pm_me_name', '') || '') + '">') + rolePick() +
       '<div class="row">' + btn('Request access', 'A.clubReq()', 'pri') + btn('Sign out', 'A.clubOut()', 'ghost') + '</div></div>' +
       '<details class="card"><summary><b>🏟 ' + 'Register your own club, venue or community' + '</b></summary>' + vNewClub(false) + '</details>';
@@ -5332,7 +5532,7 @@ function vClub(){
   var h = '';
   if (!SB || !SB.signedIn()) h = '<p class="mut">' + 'First connect the online database: Setup → ☁️ Online database → Sign in.' + '</p>';
   else if (!clubOn()) h = '<p class="mut">' + 'Create your club once. Your tournaments, players and archive move into it, and helpers you approve can sign in on their own phones.' + '</p>' +
-    '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="X3 Padel Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc((ACC.owner && ACC.owner.name) || 'Moghazy') + '">') + '</div>' +
+    '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="Contra Pared Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc((ACC.owner && ACC.owner.name) || 'Moghazy') + '">') + '</div>' +
     '<div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + '</div>';
   else {
     if (Date.now() - CLUBM.at > 15000){ CLUBM.at = Date.now(); SB.q('GET', 'members?club_id=eq.' + CLUB.id + '&select=user_id,email,name,role,status,fmts,want,created_at&order=created_at').then(function(a){ CLUBM.list = a || []; if (UI.tab === 'tools' && !STARTUP) safeRender(); }).catch(function(){}); }
@@ -5340,7 +5540,7 @@ function vClub(){
     h = (clubSwitchOpts() ? fld('Switch club', clubSwitchOpts()) : '') +
       '<details class="sub"><summary>🎨 ' + 'Name, type, logo & colour' + '</summary><div class="grid2">' + fld('Name', '<input id="br_n" type="text" dir="auto" value="' + esc(CLUB.name || '') + '">') + fld('Type', kindSel('br_k', CLUB.kind)) +
       fld('Brand colour', '<input id="br_c" type="color" value="' + esc(CLUB.acc || '#3b82f6') + '">') + '</div>' + logoBox('br', CLUB.logo) +
-      '<div class="row">' + btn('💾 Save branding', 'A.clubBrand()', 'pri') + (CLUB.logo ? btn('Remove logo', 'A.clubBrand(1)', 'sm ghost') : '') + '</div><p class="mut">' + 'Players see this name, logo and colour in the app, on the club page and on shared pictures. “by X3 Padel Club” stays underneath.' + '</p></details>' +
+      '<div class="row">' + btn('💾 Save branding', 'A.clubBrand()', 'pri') + (CLUB.logo ? btn('Remove logo', 'A.clubBrand(1)', 'sm ghost') : '') + '</div><p class="mut">' + 'Players see this name, logo and colour in the app, on the club page and on shared pictures. “by Contra Pared Club” stays underneath.' + '</p></details>' +
       '<div>' + 'Club code' + ': <b class="rcode sm">' + esc(CLUB.code || '…') + '</b></div>' +
       '<div class="row">' + btn('📤 Send invite on WhatsApp', 'A.clubInviteSend()', 'pri') + btn('Copy link', 'A.copy(clubInvite())', 'ghost') + btn('🔄', 'CLUBM.at=0;render()', 'sm ghost') + '</div>' +
       fld('New accounts', '<div class="seg"><button class="' + (CLUB.auto !== false ? 'on' : '') + '" onclick="if(CLUB.auto===false)A.clubAuto()">' + 'Auto-approve players & scorers' + '</button><button class="' + (CLUB.auto === false ? 'on' : '') + '" onclick="if(CLUB.auto!==false)A.clubAuto()">' + 'I approve everyone' + '</button></div>') +
@@ -5411,7 +5611,7 @@ function pubPush(force){
 function pubLoop2(db, codeP){
   return viewerLoop(function(){
     return Promise.resolve(codeP).then(function(code){ code = String(code || '').toUpperCase(); LIVEVIEW.code = code; LIVEVIEW.ccode = code;
-      if (!code) return { t:'X3 Padel Club', rank:[], ev:[], res:[], pl:{}, at:0, ib:{} };
+      if (!code) return { t:'Contra Pared Club', rank:[], ev:[], res:[], pl:{}, at:0, ib:{} };
       var KS = ['lfg', 'lfgj', 'chal', 'regn'], ibs = db.ibListMany ? db.ibListMany(code, KS).then(function(m){ return KS.map(function(k){ return m[k] || []; }); }, function(){ return [[], [], [], []]; }) : Promise.all(KS.map(function(k){ return Promise.resolve(db.ibList(code, k)).catch(function(){ return []; }); }));
         return Promise.all([db.liveGet('pub_' + code), ibs]).then(function(z){ var a = [z[0]].concat(z[1]);
         var d = a[0] || { t:'', rank:[], ev:[], res:[], pl:{}, at:0 }; d.code = code; d.ib = { lfg:a[1] || [], lfgj:a[2] || [], chal:a[3] || [], regn:a[4] || [] }; cpNotify(d); viewBrand(d); return d; }); });
@@ -5460,7 +5660,7 @@ Object.assign(A, {
   },
   clubReq:function(){ var q = reqWant(), n = cleanName(($('jn2') || {}).value || lsGet('pm_me_name', '') || ''), code = (($('cj') || {}).value || defCode()); if (!n){ say('Write your name'); return; } lsSet('pm_me_name', n);
     reqSend(n, q.w, q.f, code).then(function(){ STARTUP = 1; showStart(); }); },
-  clubCreate:function(){ var n = (($('cl_n') || {}).value || 'X3 Padel Club').trim(), me = (($('cl_me') || {}).value || 'Owner').trim();
+  clubCreate:function(){ var n = (($('cl_n') || {}).value || 'Contra Pared Club').trim(), me = (($('cl_me') || {}).value || 'Owner').trim();
     SB.rpc('create_club2', { n:n, nm:me, k:'club', lg:null, ac:null }).then(function(r){ lsSet('pm_club_pick', r.id); lsSet('pm_data_club', r.id); CLUB = null; return clubLoad().then(function(){ clubMigrate(); CLUBM.at = 0; toast('Club created'); STARTUP = 1; showStart(); }); })
       .catch(function(e){ say('Could not create the club: ' + e.message + '\n' + tr('Run the latest setup SQL in Supabase first.')); }); },
   clubNew:function(){ var n = (($('nc_n') || {}).value || '').trim(); if (!n){ say('Write a name'); return; }
@@ -5756,7 +5956,7 @@ function bracketCard(){ var br = koBracket(); if (!br.length || !br[0].length){ 
         x.fillStyle = won ? brandAcc() : 'rgba(255,255,255,.08)'; x.fillRect(cx, y + s * 52, 300, 46); x.fillStyle = won ? '#fff' : '#e2e8f0'; x.font = (won ? 'bold ' : '') + '24px system-ui'; x.fillText(String(nm0).slice(0, 24), cx + 12, y + s * 52 + 31); });
         var sc = S.res[m.key]; if (sc) { x.fillStyle = '#94a3b8'; x.font = '20px system-ui'; x.fillText(scoreText(sc), cx + 12, y + 122); } }); });
     shareCanvas(c, 'bracket.png'); }); }
-function receiptCard(lg0){ var p = lg0; logoImg(function(lg){ var c = cv(1080, 1080), x = cardBase(c, '🧾 Payment receipt', (CLUB && CLUB.name) || 'X3 Padel Club', lg);
+function receiptCard(lg0){ var p = lg0; logoImg(function(lg){ var c = cv(1080, 1080), x = cardBase(c, '🧾 Payment receipt', (CLUB && CLUB.name) || 'Contra Pared Club', lg);
   var rowsR = [['Player', p.n], ['Amount', p.amt + ' EGP'], ['Date', new Date(p.at).toLocaleString('en-GB')], ['Method', p.how === 'phone' || p.how === 'name' ? 'Transfer (auto-matched)' : p.how === 'pkg' ? 'Package top-up' : 'Recorded by organizer'], ['Balance', (sum(payDue(p.n).map(function(e){ return +e.a || 0; })) || 0) + ' EGP due' + (walB(p.n) ? ' · ' + walB(p.n) + ' sessions left' : '')]];
   rowsR.forEach(function(r, i){ x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(48, 330 + i * 120, 984, 100); x.fillStyle = '#94a3b8'; x.font = '30px system-ui'; x.fillText(r[0], 80, 392 + i * 120); x.fillStyle = '#fff'; x.font = 'bold 40px system-ui'; x.fillText(String(r[1]).slice(0, 34), 360, 395 + i * 120); });
   x.fillStyle = '#10b981'; x.font = 'bold 60px system-ui'; x.fillText('✓ PAID – thank you!', 48, 1000); shareCanvas(c, 'receipt-' + String(p.n).replace(/\W+/g, '-') + '.png'); }); }
@@ -5805,7 +6005,7 @@ Object.assign(A, {
   pairSolos:function(id){ var e = X.ev.filter(function(z){ return z.id === id; })[0]; if (!e) return; var n = pairSolos(e); saveX(); render(); toast(n ? n + ' ' + tr('pairs made') : 'No solo players to pair'); },
   evFee:function(id, n){ var e = X.ev.filter(function(z){ return z.id === id; })[0]; if (!e) return; var g = e.reg.filter(function(z){ return z.n === n; })[0]; if (!g) return; g.paid = g.paid ? 0 : 1; saveX(); render(); },
   dashCard:function(){ dashCard(); },
-  xlsx:function(){ if (!proOK('xlsx')){ say('This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.'); return; } toast('Preparing…'); setTimeout(function(){ download(((CLUB && CLUB.name) || 'x3padel').replace(/\W+/g, '-') + '-' + dayStr(0) + '.xls', xlsxText(), 'application/vnd.ms-excel'); }, 30); },
+  xlsx:function(){ if (!proOK('xlsx')){ say('This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.'); return; } toast('Preparing…'); setTimeout(function(){ download(((CLUB && CLUB.name) || 'contrapared').replace(/\W+/g, '-') + '-' + dayStr(0) + '.xls', xlsxText(), 'application/vnd.ms-excel'); }, 30); },
   bracketCard:function(){ bracketCard(); },
   receipt:function(i){ var p = X.payLog[i]; if (p) receiptCard(p); },
   receiptWa:function(i){ var p = X.payLog[i]; if (!p) return; var ph = (R[p.n] || {}).ph || ''; var t = L10('🧾 Payment received – thank you ' + p.n + '! ' + p.amt + ' EGP', '🧾 الدفع وصل – شكراً يا ' + p.n + '! ' + p.amt + ' جنيه') + (walB(p.n) ? '\n🎟 ' + walB(p.n) + ' ' + L10('sessions left', 'جلسات باقية') : '');
@@ -6103,14 +6303,14 @@ setInterval(function(){ if (!document.hidden && typeof clubOn === 'function' && 
 function recapFromHist(h, lang){
   var ar = lang === 'ar', md = ['🥇', '🥈', '🥉'], gl = (h.ms || []).filter(function(m){ return !m.f; }).map(function(m){ var o = out(m.r, h.sc); return o ? { t:[m.a, m.b], o:o, g:m.g } : null; }).filter(Boolean);
   var st = stand(gl, { noPen:1, points:h.pt, gct:h.gct, rankBy:'pts', eqm:'all' });
-  var L = ['🏆 ' + ((CLUB && CLUB.name) || 'X3 Padel Club') + ' – ' + (h.name || (ar ? 'جلسة بادل' : 'Padel night')) + ' (' + new Date(h.date).toLocaleDateString(ar ? 'ar-EG' : 'en-GB') + ')'];
+  var L = ['🏆 ' + ((CLUB && CLUB.name) || 'Contra Pared Club') + ' – ' + (h.name || (ar ? 'جلسة بادل' : 'Padel night')) + ' (' + new Date(h.date).toLocaleDateString(ar ? 'ar-EG' : 'en-GB') + ')'];
   if (h.champ) L.push((ar ? '👑 الأبطال: ' : '👑 Champions: ') + h.champ.join(' & '));
   st.slice(0, 3).forEach(function(r, i){ L.push(md[i] + ' ' + r.n + ' – ' + (Math.round(r.pts * 10) / 10) + (ar ? ' نقطة' : ' pts') + ' (' + r.w + '-' + r.d + '-' + r.l + ')'); });
   if (gl.length){ var cl = gl.slice().sort(function(a, b){ return Math.abs(a.o.ga - a.o.gb) - Math.abs(b.o.ga - b.o.gb); })[0], bw = gl.slice().sort(function(a, b){ return Math.abs(b.o.ga - b.o.gb) - Math.abs(a.o.ga - a.o.gb); })[0];
     var mt = function(G){ return G.t[0].join(' & ') + ' ' + G.o.ga + '-' + G.o.gb + ' ' + G.t[1].join(' & '); };
     L.push((ar ? '🤏 أقرب ماتش: ' : '🤏 Closest match: ') + mt(cl)); L.push((ar ? '💥 أكبر فوز: ' : '💥 Biggest win: ') + mt(bw)); }
   var ow = owed(); if (ow.length){ L.push(''); L.push(ar ? '💳 لسه مدفعوش:' : '💳 Still to pay:'); ow.forEach(function(o){ L.push('• ' + o[0] + ' – ' + o[1] + (ar ? ' جنيه' : ' EGP')); }); if (X.payNote) L.push(X.payNote); }
-  L.push(''); L.push('© Moghazy · X3 Padel Club'); return { txt:L.join('\n'), st:st };
+  L.push(''); L.push('© Moghazy · Contra Pared Club'); return { txt:L.join('\n'), st:st };
 }
 function shareHistResults(h, st){ rowsCard(h.name || 'Results', (h.venue ? h.venue + ' · ' : '') + new Date(h.date).toLocaleDateString('en-GB'), [['#', 56], ['Player', 130], ['M', 640], ['W-D-L', 730], ['GD', 880], ['Pts', 970]],
   st.slice(0, 12).map(function(r, i){ return [i + 1, r.n.slice(0, 26), r.m, r.w + '-' + r.d + '-' + r.l, (r.gd > 0 ? '+' : '') + r.gd, Math.round(r.pts * 10) / 10]; }), 'results.png'); }
@@ -6202,6 +6402,8 @@ function vJoin(V){
     '<div class="mut">🔴 ' + 'Live' + ' · ' + 'Updated' + ' ' + new Date(m.at || Date.now()).toLocaleTimeString() + '</div></div>';
   if (m.conf) h += '<div class="banner' + (dlPast ? '' : ' warn') + '">✅ ' + (dlPast ? 'Confirmation closed' : 'Confirm before' + ' ' + new Date(dl).toLocaleString(UI.lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday:'short', hour:'2-digit', minute:'2-digit' }) + ' – ' + 'or you lose your place') + '</div>';
   if (mine) h += '<div class="banner">' + (meIn ? '✅ ' + 'You are in' : '⏳ ' + 'You are on the waitlist' + ' #' + (sp.wl.indexOf(mine) + 1)) + (meCf ? ' · ' + 'Confirmed' + ' ✅' : '') + '</div>';
+  var acc = typeof SB !== 'undefined' && SB && SB.signedIn && SB.signedIn() ? SB.email() : '';
+  h += '<div class="mut acch">' + (acc ? '🔐 ' + 'Signed in as' + ' <b class="nt">' + esc(acc) + '</b> – ' + 'your sign-up is linked to your account' : '🔐 ' + 'Have an account? Sign in on this phone first so your profile stays yours.' + ' <a class="lnk" href="' + esc(typeof siteBase === 'function' ? siteBase() : './') + '" target="_blank" rel="noopener">' + 'Sign in / create account' + '</a>') + '</div>';
   h += '<div class="card">' + fld('Your name', '<input id="jn" type="text" dir="auto" value="' + esc(me) + '" placeholder="Name">') +
     fld('Your side', '<div class="seg" id="jside">' + [['L', 'Left'], ['R', 'Right'], ['F', 'Flexible']].map(function(o){ return '<button class="' + ((lsGet('pm_me_side', 'F')) === o[0] ? 'on' : '') + '" onclick="lsSet(\'pm_me_side\',\'' + o[0] + '\');render()">' + o[1] + '</button>'; }).join('') + '</div>') +
     (m.conf && !dlPast && !meCf ? '<div class="row big">' + btn('✅ Confirm I\'m coming', 'A.join(\'conf\')', 'pri') + '</div>' : '') +
@@ -6339,7 +6541,7 @@ function welcomeCard(r){
   var em = SB && SB.signedIn() ? (SB.email() || '') : '';
   var name = (inClub && CLUB.nm) || (ME && ME.name) || lsGet('pm_me_name', '') || (em ? em.split('@')[0] : '');
   var hr = new Date().getHours(), greet = hr < 12 ? L10('Good morning', 'صباح الخير') : hr < 17 ? L10('Good afternoon', 'يومك حلو') : L10('Good evening', 'مساء الخير');
-  var club = inClub ? CLUB.name : ((CLUB && CLUB.name) || 'X3 Padel Club'), logo = safeImg(inClub && CLUB.logo) || safeImg(LOGO) || DEFAULT_LOGO, q = WQUOTES[WQ % WQUOTES.length];
+  var club = inClub ? CLUB.name : ((CLUB && CLUB.name) || 'Contra Pared Club'), logo = safeImg(inClub && CLUB.logo) || safeImg(LOGO) || DEFAULT_LOGO, q = WQUOTES[WQ % WQUOTES.length];
   var roleTxt = (inClub || hasAccounts() || ME) && ROLE_INFO[r] ? '<span class="tag lv">' + ROLE_INFO[r][0] + ' ' + ROLE_INFO[r][1] + '</span>' : '';
   return pre + '<div class="card welcome">' +
     '<div class="wtop"><img class="wlogo" decoding="async" src="' + esc(logo) + '" alt="' + esc(club + ' logo') + '"><div class="wclub"><b class="nt">' + esc(club) + '</b>' +
@@ -6371,7 +6573,7 @@ function sidePickH(obj, redraw, L){
 }
 /* ---------- club-wide Board & Insights ---------- */
 function curScope(){ if (UI.scope === 'club' || UI.scope === 'cur') return UI.scope; return games().length ? 'cur' : 'club'; }
-function clubNm(){ return (typeof CLUB !== 'undefined' && CLUB && clubOn() && CLUB.name) || 'X3 Padel Club'; }
+function clubNm(){ return (typeof CLUB !== 'undefined' && CLUB && clubOn() && CLUB.name) || 'Contra Pared Club'; }
 function scopeBar(sc){
   var sw = typeof clubSwitchOpts === 'function' ? clubSwitchOpts() : '';
   return '<div class="card scopebar"><div class="seg">' +
@@ -6493,11 +6695,490 @@ var _gate13 = gateActs;
 var _showStart13 = showStart; showStart = function(){ if (ARCH){ S = ARCH.S; UI.scope = ARCH.scope; ARCH = null; RT = null; BG = null; } return _showStart13.apply(this, arguments); };
 var _render13 = render; render = function(){ var x = _render13.apply(this, arguments);
   if (ARCH && !STARTUP && !LIVEVIEW){ var m = $('main'); if (m){ var d = document.createElement('div'); d.className = 'banner archbar';
-    d.innerHTML = '📚 <b>' + esc(tr('Viewing archived')) + ':</b> <span class="nt">' + esc(ARCH.h.name || '') + '</span> <span class="mut">' + new Date(ARCH.h.date).toLocaleDateString() + ' · ' + esc(tr('read only')) + '</span> ' + btn('✕ ' + tr('Close'), 'A.archClose()', 'sm pri');
+    d.innerHTML = '📚 <b>' + esc(tr('Viewing archived')) + ':</b> <span class="nt">' + esc(ARCH.h.name || '') + '</span> <span class="mut">' + new Date(ARCH.h.date).toLocaleDateString() + ' · ' + esc(tr('read only')) + (ARCH.h.venue ? ' · 📍 ' + esc(ARCH.h.venue) : '') + '</span> ' + (canManage() ? btn('✏️ ' + tr('Edit details'), 'A.hEdit(' + jsq(ARCH.h.id) + ')', 'sm') : '') + btn('✕ ' + tr('Close'), 'A.archClose()', 'sm pri');
     m.insertBefore(d, m.firstChild); [].slice.call(m.querySelectorAll('[onclick*="A.reopenT"],[onclick*="A.finishT"],[onclick*="A.roundOpen"],[onclick*="A.roundDone"],[onclick*="A.editM"],[onclick*="A.wo("]')).forEach(function(e){ e.remove(); }); } }
   return x; };
 Object.assign(A, { archOpen:function(id){ archOpen(id); }, archClose:function(){ archClose(); } });
 ['archOpen', 'archClose'].forEach(function(k){ SCORE_ALLOW[k] = 1; VIEW_ALLOW[k] = 1; LOCK_ALLOW[k] = 1; });
+wrapActs(A); gateActs(A);
+
+/* ---------- smart paste: WhatsApp messages with headers, emojis, links, waiting list and payment text ---------- */
+function stripEmoji(t){ t = String(t == null ? '' : t).replace(INVIS, '').replace(/\u00A0/g, ' '); try { t = t.replace(/[\p{Extended_Pictographic}\uFE0F\u20E3\u200D]/gu, ''); } catch(e){} return t; }
+var SP_NUM = /^[\s\-–—•*·>]*([0-9٠-٩۰-۹]{1,3})\s*[.\-–—)\]:ـ]+(?![0-9٠-٩])\s*(.*)$/;
+var SP_WAIT = /^(waiting\s*list|waiting|wait\s*list|waitlist|reserves?|subs?|substitutes?|on\s+hold|احتياطي|الاحتياطي|انتظار|قائمة الانتظار|ويتنج)\b/i;
+var SP_STOP = /^(payment|payments|pay|fees?|transfer|instapay|الدفع|التحويل|الرسوم)\b/i;
+var SP_HDR = /\b(tournament|tourn|friendly|match|matches|game|games|level|lvl|time|today|tonight|tomorrow|registration|register|courts?|payment|transfer|fees?|confirm|confirmed|booking|book|open|closed|price|venue|location|spots?|session|americano|mexicano|link|join|players|team|teams|set|sets|min|mins|minutes|hours?)\b|بطولة|ماتش|مستوى|المستوى|الساعة|ملعب|ملاعب|حجز|تأكيد|الدفع|التسجيل|انتظار|احتياطي|النهارده|بكرة/i;
+var SP_TAIL = /\s*[\(\[]?\b(tbc|tbd|maybe|confirmed|paid|unpaid|pending|ok|done)\b[\)\]]?\.?\s*$/i;
+var MON = { jan:0, feb:1, mar:2, apr:3, may:4, jun:5, jul:6, aug:7, sep:8, sept:8, oct:9, nov:10, dec:11, يناير:0, فبراير:1, مارس:2, ابريل:3, أبريل:3, مايو:4, يونيو:5, يوليو:6, اغسطس:7, أغسطس:7, سبتمبر:8, اكتوبر:9, أكتوبر:9, نوفمبر:10, ديسمبر:11 };
+function arDig(t){ return String(t).replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/[۰-۹]/g, function(d){ return d.charCodeAt(0) - 1776; }); }
+function monIdx(w){ w = String(w).toLowerCase(); if (MON[w] != null) return MON[w]; if (/^[a-z]/.test(w) && MON[w.slice(0, 3)] != null) return MON[w.slice(0, 3)]; return null; }
+function ymd(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function spDate(t){
+  t = arDig(t); var now = new Date(), m, y, mo, d;
+  if (/\b(today|tonight)\b|النهارده|النهاردة|اليوم/i.test(t)) return ymd(now);
+  if (/\btomorrow\b|بكرة|بكره|غدا/i.test(t)) return ymd(new Date(now.getTime() + 864e5));
+  if ((m = /\b(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?\b/.exec(t))){ d = +m[1]; mo = +m[2] - 1; y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : null; }
+  else if ((m = /\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([A-Za-z]{3,9}|[\u0600-\u06FF]{4,7})/.exec(t)) && monIdx(m[2]) != null){ d = +m[1]; mo = monIdx(m[2]); }
+  else if ((m = /\b([A-Za-z]{3,9})\s+(\d{1,2})(?:st|nd|rd|th)?\b/.exec(t)) && monIdx(m[1]) != null){ mo = monIdx(m[1]); d = +m[2]; }
+  else return '';
+  if (!(d >= 1 && d <= 31 && mo >= 0 && mo <= 11)) return '';
+  if (y == null){ y = now.getFullYear(); if (mo < now.getMonth() - 2) y++; }
+  var dt = new Date(y, mo, d); return dt.getMonth() === mo ? ymd(dt) : '';
+}
+function spTimes(t){
+  t = arDig(t).replace(/\s+/g, ' ');
+  var m = /(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a\.m\.|p\.m\.|ص|م)?\s*(?:-|–|—|:|to|till|until|الى|إلى|لحد)\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|a\.m\.|p\.m\.|ص|م)?/i.exec(t);
+  if (!m) return null; var h1 = +m[1], m1 = +(m[2] || 0), a1 = (m[3] || '').toLowerCase(), h2 = +m[4], m2 = +(m[5] || 0), a2 = (m[6] || '').toLowerCase();
+  if (h1 > 23 || h2 > 24 || m1 > 59 || m2 > 59) return null;
+  if (!a1 && !a2 && !/(\d{1,2})[:.](\d{2})/.test(m[0]) && !/time|الساعة|pm|am/i.test(t)) return null;
+  var pm = function(a){ return /^p|^م/.test(a); }, am = function(a){ return /^a|^ص/.test(a); };
+  if (!a1) a1 = a2; if (!a2) a2 = a1;
+  var cv = function(h, mm, a){ if (h === 24) h = 0; if (pm(a) && h < 12) h += 12; else if (am(a) && h === 12) h = 0; else if (!a && h <= 7) h += 12; return h * 60 + mm; };
+  var s = cv(h1, m1, a1), e = cv(h2, m2, a2);
+  if (e <= s && e + 720 <= 1440 && e + 720 > s) e += 720; e = e % 1440;
+  var f = function(x){ return ('0' + Math.floor(x / 60)).slice(-2) + ':' + ('0' + x % 60).slice(-2); };
+  return { st:f(s), et:f(e) };
+}
+function smartParse(text){
+  var lines = String(text || '').split(/\r?\n/), out = { names:[], wait:[], dups:[], info:{}, dropped:0, numbered:false };
+  var numbered = lines.filter(function(l){ var m = SP_NUM.exec(stripEmoji(l)); return m && /[A-Za-z\u0600-\u06FF]/.test(m[2]); }).length >= 3; out.numbered = numbered;
+  var sec = 'main', seen = {}, gotName = false, I = out.info;
+  lines.forEach(function(raw){
+    var t = stripEmoji(raw).trim(); if (!t) return;
+    if (/https?:|www\.|\.com\b|\.net\b|goo\.gl/i.test(t)){ out.dropped++; return; }
+    var core = t.replace(/^[\s\-–—_=*·•.>~]+|[\s\-–—_=*·•.<~:]+$/g, '').trim();
+    if (SP_WAIT.test(core) && core.split(/\s+/).length <= 4){ sec = 'wait'; out.dropped++; return; }
+    if (SP_STOP.test(core) && core.split(/\s+/).length <= 3){ sec = 'stop'; out.dropped++; return; }
+    var m = SP_NUM.exec(t), isNum = m && /[A-Za-z\u0600-\u06FF]/.test(m[2]);
+    var nameLine = numbered ? isNum : !(SP_HDR.test(t) || /\d{1,2}[:.]\d{2}|\d\s*(am|pm)\b|\d{1,2}\/\d{1,2}|\d{2,5}\s*(le|l\.e|egp|جنيه)/i.test(t) || /[:：]/.test(t.split(/\s*[,،;|]\s*/)[0]) || cleanName(t).split(/\s*[,،;|]\s*/)[0].split(/\s+/).length > 4);
+    if (!nameLine || sec === 'stop'){
+      out.dropped++; if (sec === 'stop' && !/\d{2,5}\s*(le|l\.e|egp|ج|جنيه)/i.test(t)) return;
+      /* details for the tournament */
+      if (!I.date){ var dd = spDate(t); if (dd) I.date = dd; }
+      if (!I.st){ var tt = spTimes(t); if (tt){ I.st = tt.st; I.et = tt.et; } }
+      var c1 = /(\d{1,2})\s*(courts?|ملاعب)\b/i.exec(arDig(t)); if (c1 && !I.courts && +c1[1] >= 1 && +c1[1] <= 12) I.courts = +c1[1]; else if (!I.courts && /ملعبين/.test(t)) I.courts = 2;
+      var f1 = /(\d{2,5})\s*(?:le\b|l\.e\.?|egp\b|ج\.?م|جنيه|pounds?)/i.exec(arDig(t)); if (f1 && !I.fee) I.fee = +f1[1];
+      var ml = /\(?\s*(\d{1,2})\s*(?:min|mins|minutes|دقيقة|د)\b/i.exec(arDig(t)); if (ml && !I.ovr && +ml[1] >= 6 && +ml[1] <= 60) I.ovr = +ml[1];
+      if (!I.venue && (/\uD83D\uDCCD/.test(raw) || /^\s*(venue|location|place|المكان|الملعب)\s*[:：]/i.test(t))){ var v = t.replace(/^\s*(venue|location|place|المكان|الملعب)\s*[:：]\s*/i, '').split(/\s*[|,،]\s*|\s+[-–]\s+/)[0].trim(); if (v && v.length <= 40 && !/\d+\s*courts?/i.test(v)) I.venue = v; }
+      if (!I.title && !gotName && sec === 'main'){ var tl = t.split(/\s*[,،]\s*/)[0].replace(/\b\d{1,2}[\/.]\d{1,2}(?:[\/.]\d{2,4})?\b/g, '').replace(/[()]/g, '').replace(/\s+(?:saturday|sunday|monday|tuesday|wednesday|thursday|friday|sat|sun|mon|tues?|wed|thu|thurs?|fri)\b(?!['’]).*$/i, '').replace(/\s+(?:السبت|الأحد|الاحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الاربعاء|الخميس|الجمعة|يوم)(?:\s.*)?$/, '').replace(/\s+\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,}.*$/, '').replace(/\s+/g, ' ').trim();
+        if (tl.length >= 4 && tl.length <= 50 && !/^(time|level|lvl|game open|registration|today|tomorrow)\b/i.test(tl) && !spTimes(tl) && !/^\d/.test(tl)) I.title = tl; }
+      return;
+    }
+    var rest = numbered ? m[2] : t; rest = cleanName(rest).replace(SP_TAIL, '').replace(/\s*[-–—]+\s*$/, '').trim(); if (!rest) { out.dropped++; return; }
+    var parts = rest.split(/\s*[,،;|]\s*/), nm0 = parts[0].trim(); if (!nm0 || nm0.split(/\s+/).length > 5 || /^[0-9٠-٩\s.\-:\/]+$/.test(nm0)){ out.dropped++; return; }
+    var k = normName(nm0); if (seen[k]){ var x = 2; while (seen[normName(nm0 + ' ' + x)]) x++; var nn = nm0 + ' ' + x; out.dups.push(nn); parts[0] = nn; k = normName(nn); }
+    seen[k] = 1; gotName = true; (sec === 'wait' ? out.wait : out.names).push(parts.join(', '));
+  });
+  return out;
+}
+/* ===== v14.js : smart paste, player identity checks, partner rules, arrival/leaving times, format advice,
+   time-based fees, editable archive details, full data reset ===== */
+/* ---------- format advice for the number of players, courts and time ---------- */
+function gcd(a, b){ while (b){ var t = b; b = a % b; a = t; } return a; }
+function advCard(){
+  var n = act().length, C = Math.max(1, +S.courts || 1); if (n < 4) return '';
+  var k = Math.min(C, Math.floor(n / 4)), per = 4 * k, q = n - per, dur = sessMin(), chg = +S.chg || 0, step = n / gcd(n, per), h = '';
+  var rec = q === 0 ? (n >= 8 ? 'Americano for a social night, Mexicano for close matches – everyone plays every round.' : 'Americano – everyone plays every round with a new partner.')
+    : '';
+  var idRest = q ? Math.ceil(q / per) : 0, idRun = q ? Math.ceil(per / q) : 0;
+  h += '<div class="big">💡 ' + esc(rec ? tr(rec) : tr('Americano (anyone with anyone)') + ' – ' + q + ' ' + tr('resting each match, rotated fairly.')) + '</div>';
+  if (q) h += '<div class="mut">' + (q % per === 0 ? tr('Players rest and play in turns, up to') + ' ' + (idRest + 1) + ' ' + tr('in a row, so the groups keep mixing.') : tr('Nobody rests more than') + ' ' + idRest + ' ' + tr('match(es) in a row; nobody plays more than') + ' ' + idRun + ' ' + tr('in a row.')) + '</div>';
+  if (n % 2 === 0 && n <= 4 * C + 2 && n >= 6) h += '<div class="mut">🤝 ' + tr('Also good: Americano Teams – pairs play everyone, then new pairs are drawn.') + '</div>';
+  if (C >= 2 && n >= 8 && q === 0) h += '<div class="mut">👑 ' + tr('Competitive group: King of the Court – winners move up a court.') + '</div>';
+  if (dur > 0){
+    var opts = [], Lnow = +S.ovr || (S.scoring.mode === 'sc' ? estLen() : 0);
+    for (var R = step; R <= 60 && opts.length < 4; R += step){ var L = Math.floor(dur / R) - chg; if (L < 6) break; if (L <= 45) opts.push({ R:R, L:L, g:R * per / n }); }
+    if (opts.length){
+      h += '<h4>⏱ ' + tr('Equal games for everyone in') + ' ' + hm(dur) + '</h4><div class="advo">' + opts.map(function(o){ var fit = Lnow && Lnow <= o.L;
+        return '<button type="button" class="advb' + (fit ? ' fit' : '') + '" onclick="A.advUse(' + o.R + ',' + o.L + ')"><b>' + o.R + ' ' + tr('matches') + '</b><span>≈ ' + o.L + ' ' + tr('min each') + '</span><span>' + tr('everyone plays') + ' ' + o.g + '</span></button>'; }).join('') + '</div>' +
+        '<p class="mut">' + tr('Tap an option to use it.') + (S.scoring.mode === 'sc' ? ' ' + tr('By score: a first-to-4 match usually takes 10–15 min, first-to-6 about 20–25 min.') : '') + '</p>';
+    }
+  } else h += '<p class="mut">' + tr('Set the start and finish time to see how many matches fit.') + '</p>';
+  return '<details class="card adv"' + (S.M.length ? '' : ' open') + '><summary><b>💡 ' + tr('Best format for') + ' ' + n + ' ' + tr('players') + ' · ' + C + ' ' + (C > 1 ? L10('courts','ملاعب') : L10('court','ملعب')) + '</b></summary>' + h + '</details>';
+}
+/* ---------- partner rules ---------- */
+function pairsCard(){
+  var P = S.pairs || { yes:[], no:[] }, yesOn = S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'amt', used = {};
+  var chip = function(kind, p, i){ return '<span class="chip on"><b>' + (kind === 'yes' ? '🤝 ' : '🚫 ') + nm(p[0]) + ' & ' + nm(p[1]) + '</b><i onclick="A.prDel(\'' + kind + '\',' + i + ')">✕</i></span>'; };
+  var h = '';
+  if (yesOn) h += '<h4>🤝 ' + tr('Always partners') + '</h4><div class="chips">' + ((P.yes || []).length ? P.yes.map(function(p, i){ return chip('yes', p, i); }).join('') : '<span class="mut">' + L10('None','مفيش') + '</span>') + '</div>' +
+    '<div class="row tb">' + pSel('pr_ya', used, 'Player 1') + pSel('pr_yb', used, 'Player 2') + btn('➕ ' + tr('Add'), 'A.prAdd(\'yes\')', 'sm pri') + '</div>';
+  else if (S.fmt === 'fx') h += '<p class="mut">' + tr('Fixed teams: choose partners in “Teams you choose” below.') + '</p>';
+  else h += '<p class="mut">' + tr('“Always partners” works in Americano formats and Fixed teams.') + '</p>';
+  h += '<h4>🚫 ' + tr('Never partners') + '</h4><div class="chips">' + ((P.no || []).length ? P.no.map(function(p, i){ return chip('no', p, i); }).join('') : '<span class="mut">' + L10('None','مفيش') + '</span>') + '</div>' +
+    '<div class="row tb">' + pSel('pr_na', used, 'Player 1') + pSel('pr_nb', used, 'Player 2') + btn('➕ ' + tr('Add'), 'A.prAdd(\'no\')', 'sm') + '</div>' +
+    (S.fmt === 'box' ? '<p class="mut">' + tr('Box league: groups follow the player list – put these players in different groups of 4.') + '</p>' : '');
+  var cnt = (yesOn ? (P.yes || []).length : 0) + (P.no || []).length;
+  return '<details class="card"><summary><b>🤝 ' + tr('Partners: always / never') + '</b>' + (cnt ? ' <span class="tag lv">' + cnt + '</span>' : '') + '</summary>' + h + '</details>';
+}
+/* ---------- same name = same player? ---------- */
+var KIDX = { k:'', m:null };
+function knownIdx(){ var key = HIST.length + ':' + (HIST.length ? HIST[HIST.length - 1].id : '') + ':' + Object.keys(R).length; if (KIDX.k === key && KIDX.m) return KIDX.m;
+  var m = {}; HIST.forEach(function(h){ var seen = {}; (h.ps || []).concat([].concat.apply([], (h.ms || []).map(function(x){ return x.a.concat(x.b); }))).forEach(function(n){ var k = normName(n); if (seen[k]) return; seen[k] = 1;
+    var e = m[k] || (m[k] = { n:n, s:0, last:null }); e.s++; if (!e.last || h.date > e.last.date) e.last = h; }); });
+  Object.keys(R).forEach(function(n){ var k = normName(n); if (!m[k]) m[k] = { n:n, s:0, last:null }; });
+  KIDX = { k:key, m:m }; return m; }
+function knownInfo(n){ return knownIdx()[normName(n)] || null; }
+function knownTxt(e){ if (!e) return ''; var s = e.s ? e.s + ' ' + (e.s === 1 ? L10('session','جلسة') : tr('sessions')) : tr('saved player'); if (e.last) s += ' · ' + L10('last','آخر مرة') + ' ' + new Date(e.last.date).toLocaleDateString(UI.lang === 'ar' ? 'ar-EG' : 'en-GB', { day:'numeric', month:'short' }) + (e.last.venue ? ' · ' + e.last.venue : ''); return s; }
+function idPending(){ var ok = S.idOk || {}; return parseP(S.raw).map(function(p){ return p.n; }).filter(function(n){ return !ok[normName(n)] && knownInfo(n); }); }
+function idCard(){
+  var L = idPending(); if (!L.length || !canManage()) return '';
+  return '<div class="idc"><div class="idh"><b>👥 ' + tr('Same players as before?') + '</b><span class="mut">' + tr('Tap “New player” if someone only has the same name.') + '</span>' + (L.length > 1 ? btn('✓ ' + tr('All the same'), 'A.idAll()', 'sm') : '') + '</div>' +
+    L.map(function(n){ var e = knownInfo(n); return '<div class="idr">' + pn(n) + '<span class="mut">' + esc(knownTxt(e)) + '</span><span class="acts">' + btn('✓ ' + L10('Same','نفس الشخص'), 'A.idSame(' + jsq(n) + ')', 'sm') + btn('🆕 ' + tr('New player'), 'A.idNew(' + jsq(n) + ')', 'sm ghost') + '</span></div>'; }).join('') + '</div>';
+}
+function uniqName(n){ var ex = {}; Object.keys(R).concat(parseP(S.raw).map(function(p){ return p.n; })).forEach(function(x){ ex[normName(x)] = 1; }); var i = 2; while (ex[normName(n + ' ' + i)]) i++; return n + ' ' + i; }
+function renameLine(oldN, newN){ var done = false; S.raw = S.raw.split(/\r?\n/).map(function(l){ if (done) return l; var parts = l.split(/\s*[,،;|]\s*/); if (normName(cleanName(parts[0])) !== normName(oldN)) return l; done = true; parts[0] = newN; return parts.join(', '); }).join('\n'); S.P = parseP(S.raw); return done; }
+/* ---------- attendance: arrival / leaving times ---------- */
+function attRow(p){
+  var n = p.n, a = (S.arr || {})[n] || '', d = (S.dep || {})[n] || '', fr = S.st && (a || d) ? firstRoundFor(n) : null, tags = '';
+  if (S.abs[n]) tags += '<span class="tag warn">' + tr('absent') + '</span>';
+  if (a && S.st) tags += '<span class="tag">⏰ ' + esc(a) + (fr != null ? ' → ' + tr('Round') + ' ' + (fr + 1) : '') + '</span>';
+  if (d && S.st) tags += '<span class="tag">🚪 ' + esc(d) + '</span>';
+  if (S.late[n]) tags += '<span class="tag warn">−' + latePen(S.late[n]) + '</span>';
+  return '<div class="arow2"><div class="an">' + pn(n) + tags + '</div><div class="ac">' +
+    '<label class="cb"><input type="checkbox"' + (S.abs[n] ? ' checked' : '') + ' onchange="A.abs(' + jsq(n) + ',this.checked)"> ' + tr('absent') + '</label>' +
+    '<label class="tmf"><span>⏰ ' + tr('Arrives') + '</span><input type="time" value="' + esc(a) + '" onchange="A.arr(' + jsq(n) + ',this.value)"></label>' +
+    '<label class="tmf"><span>🚪 ' + tr('Leaves') + '</span><input type="time" value="' + esc(d) + '" onchange="A.dep(' + jsq(n) + ',this.value)"></label>' +
+    '<label class="ltw"><input class="lt" type="number" inputmode="numeric" min="0" max="180" placeholder="0" value="' + (S.late[n] || '') + '" onchange="A.late(' + jsq(n) + ',this.value)"><span>' + tr('min late (penalty)') + '</span></label>' +
+    (S.M.length && !S.abs[n] ? btn('🚑 ' + L10('Left','مشي'), 'A.leftEarly(' + jsq(n) + ')', 'sm ghost') : '') + '</div></div>';
+}
+function attCard(){
+  var wl = waitlist(), nAbs = Object.keys(S.abs).filter(function(k){ return S.abs[k]; }).length, nT = Object.keys(S.arr || {}).length + Object.keys(S.dep || {}).length;
+  var o = openRound(), lr = lastRound(), opts = [];
+  for (var r = o; r <= Math.max(o, lr + 1) && opts.length < 30; r++) opts.push([r, r === o ? tr('Round') + ' ' + (r + 1) + ' – ' + tr('first round not played yet') : tr('Round') + ' ' + (r + 1) + ' (' + tr('keep rounds before it') + ')']);
+  var fr = UI.updFrom != null && UI.updFrom >= o && UI.updFrom <= lr + 1 ? UI.updFrom : o;
+  return '<details class="card"' + (UI.attOpen ? ' open' : '') + ' ontoggle="UI.attOpen=this.open"><summary><b>🙋 ' + tr('Attendance') + '</b> <span class="mut">' + nAbs + ' ' + tr('absent') + (nT ? ' · ' + nT + ' ' + tr('times set') : '') + '</span></summary>' +
+    (S.st ? '<p class="mut">' + tr('Arrives / Leaves: the player only plays rounds inside his time. Games are shared by the time each player is there.') + '</p>' : '<div class="warn">⏰ ' + tr('Set the start time (Setup → Format → Start time) to use arrival and leaving times.') + '</div>') +
+    '<div class="att2">' + S.P.map(attRow).join('') + '</div>' + (wl.length ? '<div class="mut">' + tr('Waitlist') + ': ' + wl.map(nm).join(', ') + '</div>' : '') +
+    (S.M.length ? fld(tr('Apply changes from'), '<select onchange="UI.updFrom=+this.value">' + opts.map(function(x){ return '<option value="' + x[0] + '"' + (x[0] === fr ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select>') : '') +
+    '<div class="row">' + btn('🔄 ' + tr('Update schedule'), 'A.upd()', 'pri') + '</div><p class="mut">' + tr('Press again to try another schedule – only options that are just as fair are shown.') + '</p></details>';
+}
+/* ---------- fees ---------- */
+function presentMin(n){ var full = sessMin(); if (!full) return 0; var s = 0, e = full, a = relMin((S.arr || {})[n]), d = relMin((S.dep || {})[n]);
+  if (a != null) s = Math.max(0, Math.min(full, a)); if (d != null) e = Math.max(0, Math.min(full, d));
+  if (S.left && S.left[n] != null){ var lt = rStart(S.left[n]) + genL(); e = Math.min(e, Math.max(0, lt)); }
+  return Math.max(0, e - s); }
+function feeProrate(n){ if (!S.feeTime) return false; var f = (S.feeOk || {})[n]; if (f != null) return !!f; return !!((S.arr || {})[n] || (S.dep || {})[n] || (S.left && S.left[n] != null)); }
+function feeShares(){
+  var inn = act().map(function(p){ return p.n; }), left = Object.keys(S.left || {}).filter(function(n){ return S.abs[n] && S.P.some(function(p){ return p.n === n; }); });
+  var payers = inn.concat(left.filter(function(n){ return inn.indexOf(n) < 0; })), absN = S.P.filter(function(p){ return S.abs[p.n] && payers.indexOf(p.n) < 0; }).map(function(p){ return p.n; });
+  var full = sessMin(), nsf = +S.nsf || 0, rows = [], w = {}, sw = 0;
+  payers.forEach(function(n){ var pr = feeProrate(n) && full > 0, mn = pr ? presentMin(n) : full; w[n] = pr ? mn / full : 1; sw += w[n]; rows.push({ n:n, min:pr ? mn : null, w:w[n] }); });
+  if (S.feeMode === 'pp'){ var fpp = +S.fpp || 0; rows.forEach(function(r){ r.a = Math.round(fpp * r.w); }); }
+  else { var pool = Math.max(0, (+S.cost || 0) - nsf * absN.length), raw = rows.map(function(r){ return sw ? pool * r.w / sw : 0; }), fl = raw.map(Math.floor), rem = Math.round(pool - sum(fl));
+    raw.map(function(v, i){ return [v - fl[i], i]; }).sort(function(a, b){ return b[0] - a[0]; }).slice(0, Math.max(0, rem)).forEach(function(x){ fl[x[1]]++; }); rows.forEach(function(r, i){ r.a = fl[i]; }); }
+  absN.forEach(function(n){ rows.push({ n:n, abs:1, a:nsf, min:null, w:0 }); });
+  var tot = sum(rows.map(function(r){ return r.a; })), paid = sum(rows.filter(function(r){ return S.paid[r.n]; }).map(function(r){ return r.a; }));
+  return { rows:rows, tot:tot, paid:paid, full:full };
+}
+function feeCard(open){
+  var F = feeShares(), pp = S.feeMode === 'pp', nPaid = F.rows.filter(function(r){ return S.paid[r.n]; }).length;
+  var h = fld(tr('How do you charge?'), seg('feeMode', pp ? 'pp' : 'tot', [['tot', '💵 ' + tr('Court total – split')], ['pp', '👤 ' + tr('Fixed fee per player')]])) +
+    '<div class="grid2">' + (pp ? fld(tr('Fee per player (EGP)'), inp('fpp', S.fpp || '')) : fld(tr('Total court fee (EGP)'), inp('cost', S.cost || ''))) + fld(tr('Fee for absent players'), inp('nsf', S.nsf || '')) + '</div>' +
+    '<label class="cb"><input type="checkbox"' + (S.feeTime ? ' checked' : '') + ' onchange="A.f(\'feeTime\',this.checked?1:0,\'s\',1)"> ⏱ ' + tr('Charge late arrivals / early leavers for the time they played (only if they told you)') + '</label>' +
+    (S.feeTime && !sessMin() ? '<div class="warn">' + tr('Set the start and finish time first.') + '</div>' : '') +
+    '<div class="fees">' + F.rows.map(function(r){ var pr = S.feeTime && !r.abs && ((S.arr || {})[r.n] || (S.dep || {})[r.n] || (S.left && S.left[r.n] != null));
+      return '<div class="frow"><span class="fn">' + pn(r.n) + (r.abs ? ' <span class="tag warn">' + tr('absent') + '</span>' : '') + (r.min != null ? ' <span class="tag">⏱ ' + hm(r.min) + '</span>' : '') + '</span>' +
+        (pr ? '<label class="cb sm"><input type="checkbox"' + (feeProrate(r.n) ? ' checked' : '') + ' onchange="A.feeOk(' + jsq(r.n) + ',this.checked)"> ' + tr('told us') + '</label>' : '') +
+        '<b class="fa">' + r.a + ' EGP</b><label class="cb"><input type="checkbox"' + (S.paid[r.n] ? ' checked' : '') + ' onchange="A.paid(' + jsq(r.n) + ',this.checked);render()"> ' + tr('paid') + '</label></div>'; }).join('') + '</div>' +
+    '<div class="big">' + L10('Total','الإجمالي') + ': <b>' + F.tot + ' EGP</b> · ' + tr('Collected') + ': <b>' + F.paid + '</b> (' + nPaid + '/' + F.rows.length + ')</div>' +
+    '<details class="sub"><summary>🧾 ' + tr('Expenses (for the dashboard)') + '</summary><div class="grid3">' + fld(tr('Balls'), inp('exp.balls', (S.exp || {}).balls || '')) + fld(tr('Water'), inp('exp.water', (S.exp || {}).water || '')) + fld(tr('Other'), inp('exp.other', (S.exp || {}).other || '')) + '</div></details>' +
+    '<div class="row">' + btn('📋 ' + tr('Copy summary'), 'A.copyFee()') + (role() === 'owner' ? btn('➕ ' + tr('Add tonight to payments'), 'A.ledgerAdd()') : '') + '</div>';
+  return '<details class="card"' + (open ? ' open' : '') + '><summary><b>💵 ' + tr('Fees') + '</b> <span class="mut">' + F.tot + ' EGP · ' + nPaid + '/' + F.rows.length + ' ' + tr('paid') + '</span></summary>' + h + '</details>';
+}
+/* ---------- archived sessions: edit name, venue and date ---------- */
+function hEditDlg(id){
+  var h = HIST.filter(function(x){ return x.id === id; })[0]; if (!h) return;
+  var vs = venuesAll(); if (h.venue && vs.map(normName).indexOf(normName(h.venue)) < 0) vs.unshift(h.venue);
+  var d = new Date(h.date), ds = ymd(d);
+  dlgShow({ title:'✏️ ' + tr('Edit archived session'), html:fld(tr('Session name'), '<input id="he_n" type="text" dir="auto" value="' + esc(h.name || '') + '">') +
+    fld(tr('Venue'), '<select id="he_v"><option value="">' + tr('– No venue –') + '</option>' + vs.map(function(v){ return '<option value="' + esc(v) + '"' + (normName(v) === normName(h.venue || '') ? ' selected' : '') + '>📍 ' + esc(v) + '</option>'; }).join('') + '</select>') +
+    fld(tr('or a new venue'), '<input id="he_nv" type="text" dir="auto" placeholder="Padel Street">') + fld(tr('Date'), '<input id="he_d" type="date" value="' + ds + '">'), ok:tr('Save'),
+    onOk:function(){ var nn = cleanName(($('he_n') || {}).value || '') || h.name, nv = String(($('he_nv') || {}).value || '').trim().slice(0, 60), vv = nv || ($('he_v') || {}).value || '', dv = ($('he_d') || {}).value || ds;
+      h.name = nn; h.venue = vv; if (/^\d{4}-\d{2}-\d{2}$/.test(dv) && dv !== ds){ var nd = new Date(dv + 'T00:00'); nd.setHours(d.getHours(), d.getMinutes(), d.getSeconds()); h.date = nd.getTime(); } h.upd = Date.now();
+      if (nv){ X.venues = X.venues || []; if (!X.venues.some(function(x){ return normName(x) === normName(nv); })) X.venues.push(nv); saveX(); }
+      if (S.tid === h.tid && !ARCH){ S.title = nn; S.venue = vv; saveS(); } else { var sl = lsGet('pm_s_' + h.tid, null); if (sl){ sl.title = nn; sl.venue = vv; lsSet('pm_s_' + h.tid, sl); } }
+      if (ARCH && ARCH.h && ARCH.h.id === h.id){ S.title = nn; S.venue = vv; }
+      KIDX.k = ''; saveH(); toast(tr('Saved')); render(); } });
+}
+/* ---------- reset all data (owner) ---------- */
+var RESET_KEEP_X = ['tpl', 'payNote', 'venues', 'pin', 'evAuto', 'payAuto', 'pkgs', 'coach'];
+function wipeLocal(g){
+  g = g || ['T', 'P', 'M'];
+  if (g.indexOf('T') >= 0){ var ids = HIST.map(function(h){ return h.id; }); if (ids.length) hdelAdd(ids);
+    Object.keys(SLOTS).forEach(function(k){ try { LS && LS.removeItem('pm_s_' + k); } catch(e){} }); SLOTS = {}; HIST = []; LG = []; S = defS();
+    lsSet('pm_slots', SLOTS); lsSet('pm_hist', HIST); lsSet('pm_lgs', LG); lsSet('pm_S', S); }
+  if (g.indexOf('P') >= 0){ R = {}; PHOTOS = {}; X.pht = {}; X.refs = {}; lsSet('pm_roster', R); lsSet('pm_ph', PHOTOS); }
+  if (g.indexOf('M') >= 0){ var keep = {}; RESET_KEEP_X.forEach(function(k){ if (X[k] !== undefined) keep[k] = X[k]; }); var pht = X.pht, refs = X.refs, cfg = X.book && X.book.cfg;
+    X = keep; X.pht = pht || {}; X.refs = refs || {}; if (cfg) X.book = { cfg:cfg, res:[] }; }
+  fixX(); if (typeof fixX2 === 'function') fixX2(); if (typeof fixX3 === 'function') fixX3(); if (typeof fixPay === 'function') fixPay();
+  X.upd = Date.now(); lsSet('pm_x', X); RT = null; BG = null; KIDX.k = '';
+}
+function resetAll(g){
+  var d = remote(), at = Date.now();
+  try { download('contrapared-backup-before-reset-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ S:S, R:R, HIST:HIST, LG:LG, X:X, SLOTS:SLOTS }, null, 1), 'application/json'); } catch(e){}
+  var tids = Object.keys(SLOTS), lgs = LG.map(function(l){ return l.id; });
+  wipeLocal(g); lsSet('pm_epoch', at);
+  if (d){ try {
+    if (g.indexOf('T') >= 0){ d.set('hist', []); d.set('slots', {}); d.set('cur', ''); if (d.del){ tids.forEach(function(t){ d.del('s_' + t); }); lgs.forEach(function(l){ d.del('lg_' + l); }); } }
+    if (g.indexOf('P') >= 0){ d.set('roster', {}); d.set('ph', {}); }
+    d.set('x', X); d.set('epoch', { at:at, g:g });
+  } catch(e){} }
+  if (typeof PUB !== 'undefined') PUB.dirty = 1;
+  saveS(); toast(tr('All data was reset – a backup file was downloaded first')); UI.tab = 'setup'; saveUI(); render();
+}
+function resetCard(){
+  if (role() !== 'owner') return '';
+  return '<details class="card"><summary><b>🧨 ' + tr('Reset all data') + '</b></summary><p class="mut">' + tr('Clears test data after you go live. A backup file is downloaded first. Your account, club and settings stay.') + '</p>' +
+    '<label class="cb"><input type="checkbox" id="rs_t" checked> ' + tr('Tournaments, archive and leagues') + '</label><label class="cb"><input type="checkbox" id="rs_p" checked> ' + tr('Players, levels and photos') + '</label><label class="cb"><input type="checkbox" id="rs_m" checked> ' + tr('Payments, wallets, bookings and events') + '</label>' +
+    fld(tr('Type RESET to confirm'), '<input id="rs_c" type="text" autocomplete="off">') + '<div class="row">' + btn('🧨 ' + tr('Reset now'), 'A.resetGo()', 'danger') + '</div></details>';
+}
+/* ---------- paste a WhatsApp message ---------- */
+function applyPaste(t, replace){
+  var sp = smartParse(t), first = function(l){ return normName(cleanName(String(l).split(/\s*[,،;|]\s*/)[0])); };
+  var cur = replace ? [] : (S.raw.trim() ? S.raw.split(/\r?\n/).filter(function(l){ return l.trim(); }) : []), have = {}, add = [], addW = [];
+  cur.forEach(function(l){ have[first(l)] = 1; });
+  sp.names.forEach(function(l){ var k = first(l); if (!have[k]){ have[k] = 1; add.push(l); } });
+  sp.wait.forEach(function(l){ var k = first(l); if (!have[k]){ have[k] = 1; addW.push(l); } });
+  if (!add.length && !addW.length && !replace){ toast('No new names found'); return; }
+  S.raw = cur.concat(add, addW).join('\n'); S.P = parseP(S.raw);
+  if (addW.length && cur.length + add.length >= 4) S.cap = cur.length + add.length;
+  saveS(); render();
+  toast(S.P.length + ' ' + tr('players') + (addW.length ? ' · ' + addW.length + ' ' + tr('on the waitlist') : '') + (sp.dups.length ? ' · ' + tr('same name twice – renamed') + ': ' + sp.dups.join(', ') : ''));
+  var I = sp.info, lines = [];
+  if (I.title && I.title !== S.title) lines.push('🏷 ' + I.title);
+  if (I.date && I.date !== S.date) lines.push('📅 ' + dstr(I.date + 'T12:00'));
+  if (I.st && (I.st !== S.st || I.et !== S.et)) lines.push('⏰ ' + I.st + (I.et ? ' – ' + I.et : ''));
+  if (I.venue && normName(I.venue) !== normName(S.venue || '')) lines.push('📍 ' + I.venue);
+  if (I.courts && I.courts !== +S.courts) lines.push('🎾 ' + I.courts + ' ' + (I.courts > 1 ? L10('courts','ملاعب') : L10('court','ملعب')));
+  if (I.fee && !(S.feeMode === 'pp' && +S.fpp === I.fee)) lines.push('💵 ' + I.fee + ' EGP ' + tr('per player'));
+  if (I.ovr && I.ovr !== +S.ovr) lines.push('⏱ ' + I.ovr + ' ' + tr('min per match'));
+  if (lines.length) setTimeout(function(){ dlgShow({ title:tr('Also found in the message'), msg:lines.join('\n'), ok:tr('Apply'), cancel:tr('Skip'), onOk:function(){
+    if (I.title) S.title = I.title; if (I.date) S.date = I.date; if (I.st){ S.st = I.st; if (I.et) S.et = I.et; if (timeKnown()) S.dur = sessMin(); }
+    if (I.venue){ S.venue = I.venue; X.venues = X.venues || []; if (!X.venues.some(function(v){ return normName(v) === normName(I.venue); })){ X.venues.push(I.venue); saveX(); } }
+    if (I.courts) S.courts = I.courts; if (I.fee){ S.feeMode = 'pp'; S.fpp = I.fee; } if (I.ovr) S.ovr = I.ovr;
+    saveS(); render(); toast(tr('Saved')); } }); }, 350);
+}
+/* ---------- actions ---------- */
+var _f14 = A.f, _gen14 = A.gen, _join14 = A.join;
+Object.assign(A, {
+  f:function(path, v, type, rr){ var x = _f14.apply(A, arguments);
+    if (path === 'st' || path === 'et'){ if (timeKnown()) S.dur = sessMin(); saveS(); render(); }
+    else if (/^(fpp|feeTime|feeMode|ovr|rnd|dur|chg)$/.test(path)){ saveS(); render(); }
+    return x; },
+  gen:function(resh){ var r = generate({ reshuffle:!!resh }); if (r.err){ say(r.err); return; } if (r.same){ say(r.msgs[0]); return; }
+    saveS(); saveR(); toast(r.msgs && r.msgs.length ? r.msgs[0] : 'Schedule ready'); render(); },
+  upd:function(){ var o = openRound(), fr = UI.updFrom != null && UI.updFrom > o && UI.updFrom <= lastRound() + 1 ? UI.updFrom : null;
+    var r = generate({ update:1, fromR:fr }); if (r.err){ say(r.err); return; } if (r.same){ say(r.msgs[0]); return; }
+    saveS(); toast((r.msgs && r.msgs[0]) || 'Schedule updated'); render(); },
+  abs:function(n, v){ var o = openRound(); S.away = S.away || {}; var L = S.away[n] || [];
+    if (v){ S.abs[n] = 1; if (S.M.length && !(L.length && L[L.length - 1][1] == null)) L.push([o, null]); }
+    else { delete S.abs[n]; if (L.length && L[L.length - 1][1] == null){ L[L.length - 1][1] = o; if (L[L.length - 1][1] <= L[L.length - 1][0]) L.pop(); } }
+    if (L.length) S.away[n] = L; else delete S.away[n]; saveS(); render(); },
+  leftEarly:function(n){ if (!ask(n + ': ' + 'left / injured? The rest of the schedule will be rebuilt.')) return; var o = openRound();
+    S.abs[n] = 1; S.left[n] = currentRound(); S.away = S.away || {}; var L = S.away[n] = S.away[n] || []; if (!(L.length && L[L.length - 1][1] == null)) L.push([o, null]);
+    var r = generate({ update:1 }); saveS(); render(); toast(r.err ? r.err : n + ' – ' + 'schedule rebuilt'); },
+  arr:function(n, v){ S.arr = S.arr || {}; if (tMin(v) != null) S.arr[n] = v; else delete S.arr[n]; saveS(); render();
+    if (S.arr[n] && S.st){ var fr = firstRoundFor(n); toast(n + ' – ' + (fr != null ? tr('plays from round') + ' ' + (fr + 1) : tr('arrives after the last round')) + (S.M.length ? ' · ' + tr('press Update schedule') : '')); } },
+  dep:function(n, v){ S.dep = S.dep || {}; if (tMin(v) != null) S.dep[n] = v; else delete S.dep[n]; saveS(); render(); if (S.dep[n] && S.M.length) toast(tr('press Update schedule')); },
+  feeOk:function(n, v){ S.feeOk = S.feeOk || {}; S.feeOk[n] = v ? 1 : 0; saveS(); render(); },
+  copyFee:function(){ var F = feeShares(); copyText(tr('Court fee') + ' – ' + (S.title || 'Padel') + '\n' + (S.feeMode === 'pp' ? tr('Per player') + ': ' + (+S.fpp || 0) : L10('Total','الإجمالي') + ': ' + (+S.cost || 0)) + ' EGP\n' +
+    F.rows.map(function(r){ return (S.paid[r.n] ? '✅ ' : '⬜ ') + r.n + ' – ' + r.a + ' EGP' + (r.min != null ? ' (' + hm(r.min) + ')' : '') + (r.abs ? ' (' + tr('absent') + ')' : ''); }).join('\n')); },
+  pasteList:function(){ var done = function(t){ if (!t || !t.trim()){ var el = $('raw'); if (el) el.focus(); toast('Paste the list into the box'); return; } applyPaste(t, false); };
+    try { navigator.clipboard.readText().then(done, function(){ done(''); }); } catch(e){ done(''); } },
+  cleanRaw:function(){ if (!S.raw.trim()) return; applyPaste(S.raw, true); },
+  raw:function(v, commit){ if (commit){ var sp = smartParse(v); if (sp.numbered && sp.dropped){ applyPaste(v, true); return; } v = v.split(/\r?\n/).map(cleanName).filter(Boolean).join('\n'); }
+    S.raw = v; S.P = parseP(v); if (commit){ saveS(); render(); } else lsSet('pm_S', S); },
+  advUse:function(R0, L0){ if (S.scoring.mode === 'sc'){ S.rnd = R0; S.ovr = L0; } else { S.ovr = L0; } saveS(); render(); toast(R0 + ' ' + tr('matches') + ' · ≈' + L0 + ' ' + tr('min each') + ' – ' + tr('press Generate schedule')); },
+  prAdd:function(kind){ var a = (($('pr_' + (kind === 'yes' ? 'y' : 'n') + 'a') || {}).value || ''), b = (($('pr_' + (kind === 'yes' ? 'y' : 'n') + 'b') || {}).value || '');
+    if (!a || !b || a === b){ say('Choose 2 different players'); return; } S.pairs = S.pairs || { yes:[], no:[] }; S.pairs.yes = S.pairs.yes || []; S.pairs.no = S.pairs.no || [];
+    var k = pk(a, b), has = function(L){ return L.some(function(p){ return pk(p[0], p[1]) === k; }); };
+    if (has(S.pairs.yes) || has(S.pairs.no)){ say('These two already have a rule'); return; }
+    if (kind === 'yes' && S.pairs.yes.some(function(p){ return p.indexOf(a) >= 0 || p.indexOf(b) >= 0; })){ say('A player can have only one “always” partner'); return; }
+    S.pairs[kind].push([a, b]); saveS(); render(); toast(S.M.length ? (S.M.some(function(m){ return hasScore(S.res[m.id]); }) ? tr('press Update schedule') : tr('press Generate schedule')) : tr('Saved')); },
+  prDel:function(kind, i){ if (S.pairs && S.pairs[kind]){ S.pairs[kind].splice(+i, 1); saveS(); render(); } },
+  idSame:function(n){ S.idOk = S.idOk || {}; S.idOk[normName(n)] = 1; saveS(); render(); },
+  idAll:function(){ S.idOk = S.idOk || {}; idPending().forEach(function(n){ S.idOk[normName(n)] = 1; }); saveS(); render(); },
+  idNew:function(n){ var e = knownInfo(n), sug = uniqName(n);
+    dlgShow({ title:'🆕 ' + tr('New player'), msg:tr('There is already a player called') + ' ' + n + (e && e.last ? ' (' + knownTxt(e) + ')' : '') + '.\n' + tr('Give the new player a different name, e.g. with the surname.'), input:{ type:'text', val:sug }, ok:tr('Create profile'),
+      onOk:function(v){ var nn = cleanName(v || ''); if (!nn){ return; } if (knownInfo(nn) || parseP(S.raw).some(function(p){ return normName(p.n) === normName(nn); })){ say('That name is already used – choose another one.'); return; }
+        var side = sideOf(n), g = (playerOf(n) || {}).g || ''; renameLine(n, nn); R[nn] = { s:side || 'F', g:g, lv:'', at:Date.now() }; S.idOk = S.idOk || {}; S.idOk[normName(nn)] = 1; KIDX.k = '';
+        saveR(); saveS(); render(); setTimeout(function(){ dlgShow({ title:'📷 ' + nn, msg:tr('Add a photo so everyone can tell the two players apart?'), ok:tr('Add photo'), cancel:tr('Later'),
+          onOk:function(){ pickPhoto(function(big, sm){ setPhoto(nn, big, sm); render(); toast(tr('Photo saved')); }); } }); }, 300); } }); },
+  hEdit:function(id){ if (!canManage()) return; hEditDlg(id); },
+  resetGo:function(){ if (role() !== 'owner'){ say('Not allowed for your access level'); return; }
+    var g = []; if (($('rs_t') || {}).checked) g.push('T'); if (($('rs_p') || {}).checked) g.push('P'); if (($('rs_m') || {}).checked) g.push('M');
+    if (!g.length){ say('Tick what to reset'); return; } if (String(($('rs_c') || {}).value || '').trim().toUpperCase() !== 'RESET'){ say('Type RESET to confirm'); return; }
+    dlgShow({ title:'🧨 ' + tr('Reset all data'), msg:tr('This cannot be undone (a backup file is downloaded first). Continue?'), ok:tr('Reset now'), onOk:function(){ resetAll(g); } }); },
+  join:function(st){ var V = LIVEVIEW, n = cleanName(($('jn') || {}).value || ''); if (!n || st !== 'in' || !V) return _join14.apply(A, arguments);
+    var m = V.d || {}, kn = m.kn || {}, k = normName(n), ok = lsGet('pm_me_ok', {}) || {};
+    if (ok[k]) return _join14.apply(A, arguments);
+    var e = kn[k], onList = (m.list || []).some(function(x){ return normName(x) === k; });
+    if (!e && !onList){ ok[k] = 1; lsSet('pm_me_ok', ok); return _join14.apply(A, arguments); }
+    var q = e ? L10('Are you the','إنت') + ' ' + (e[0] || n) + ' ' + L10('who played','اللي لعب') + (e[1] ? ' ' + L10('on','يوم') + ' ' + dstr(e[1] + 'T12:00') : '') + (e[2] ? ' ' + L10('at','في') + ' ' + e[2] : '') + '?' : n + ' ' + tr('is already on the list. Is that you?');
+    dlgShow({ title:'👤 ' + n, msg:q, ok:tr('Yes, that is me'), cancel:tr('No, I am someone else'),
+      onOk:function(){ var o = lsGet('pm_me_ok', {}) || {}; o[k] = 1; lsSet('pm_me_ok', o); A.join(st); },
+      onCancel:function(){ setTimeout(function(){ dlgShow({ title:'🆕 ' + tr('New player'), msg:tr('Add your surname or a nickname so the organizer does not mix you up with the other') + ' ' + n + '.', input:{ type:'text', val:n + ' ', ph:n + ' …' }, ok:tr('Sign up'),
+        onOk:function(v){ var nn = cleanName(v || ''); if (!nn || normName(nn) === k || kn[normName(nn)] || (m.list || []).some(function(x){ return normName(x) === normName(nn); })){ say('Please choose a name that is different from the existing players.'); return; }
+          var el = $('jn'); if (el) el.value = nn; var o2 = lsGet('pm_me_ok', {}) || {}; o2[normName(nn)] = 1; lsSet('pm_me_ok', o2); A.join(st); } }); }, 60); } }); }
+});
+['join'].forEach(function(k){ LOCK_ALLOW[k] = 1; SCORE_ALLOW[k] = 1; VIEW_ALLOW[k] = 1; });
+if (typeof ARCH_ALLOW !== 'undefined'){ ARCH_ALLOW.hEdit = 1; ARCH_ALLOW.advUse = 0; }
+ROLE_DENY.creator.resetGo = 1; ROLE_DENY.creator.hEdit = 0;
+wrapActs(A); gateActs(A);
+(function(){ var O = {
+"Americano – new partner every match":"أمريكانو – شريك جديد كل ماتش",
+"Americano Teams – fixed pairs, then new pairs":"أمريكانو فرق – ثنايات ثابتة وبعدين ثنايات جديدة",
+"Mixed Americano – man + woman":"أمريكانو مختلط – راجل + ست",
+"Mexicano – matches by ranking":"مكسيكانو – الماتشات حسب الترتيب",
+"King of the Court – winners move up":"ملك الملعب – الكسبان يطلع ملعب",
+"Box league – groups of 4":"دوري المجموعات – مجموعات من 4",
+"Fixed teams – same partner all session":"فرق ثابتة – نفس الشريك طول الجلسة",
+"Other formats":"أنظمة تانية","Finish time":"ميعاد النهاية","Total time":"الوقت كله",
+"Best format for":"أنسب نظام لـ",
+"Players rest and play in turns, up to":"اللاعيبة بيرتاحوا ويلعبوا بالدور، لحد",
+"in a row, so the groups keep mixing.":"ورا بعض، عشان المجموعات تفضل تتغير.",
+"Nobody rests more than":"محدش بيرتاح أكتر من",
+"match(es) in a row; nobody plays more than":"ماتش ورا بعض، ومحدش بيلعب أكتر من",
+"in a row.":"ورا بعض.",
+"Also good: Americano Teams – pairs play everyone, then new pairs are drawn.":"كمان حلو: أمريكانو فرق – كل ثنائي يلعب مع الكل، وبعدين ثنايات جديدة.",
+"Competitive group: King of the Court – winners move up a court.":"لمجموعة تنافسية: ملك الملعب – الكسبان يطلع ملعب.",
+"Equal games for everyone in":"ماتشات متساوية للكل في",
+"min each":"دقيقة للماتش","everyone plays":"كل واحد يلعب",
+"Tap an option to use it.":"دوس على اختيار عشان تستخدمه.",
+"By score: a first-to-4 match usually takes 10–15 min, first-to-6 about 20–25 min.":"بالنتيجة: ماتش لحد 4 بياخد عادة 10–15 دقيقة، ولحد 6 حوالي 20–25 دقيقة.",
+"Set the start and finish time to see how many matches fit.":"حط ميعاد البداية والنهاية عشان تشوف كام ماتش هيلحق.",
+"Always partners":"شركاء دايماً","Never partners":"ممنوع يبقوا شركاء",
+"Fixed teams: choose partners in “Teams you choose” below.":"الفرق الثابتة: اختار الشركاء من «الفرق اللي بتختارها» تحت.",
+"“Always partners” works in Americano formats and Fixed teams.":"«شركاء دايماً» بيشتغل في أنظمة الأمريكانو والفرق الثابتة.",
+"Box league: groups follow the player list – put these players in different groups of 4.":"دوري المجموعات: المجموعات ماشية بترتيب القايمة – حط اللاعيبة دول في مجموعات مختلفة من 4.",
+"Partners: always / never":"الشركاء: دايماً / ممنوع",
+"saved player":"لاعب محفوظ",
+"Same players as before?":"نفس اللاعيبة اللي قبل كده؟",
+"Tap “New player” if someone only has the same name.":"دوس «لاعب جديد» لو حد اسمه بس زي اسم لاعب تاني.",
+"All the same":"كلهم نفس الأشخاص","New player":"لاعب جديد",
+"Arrives":"بيوصل","Leaves":"بيمشي","min late (penalty)":"دقايق تأخير (خصم)",
+"first round not played yet":"أول جولة لسه متلعبتش","keep rounds before it":"اللي قبلها يفضل زي ما هو",
+"Arrives / Leaves: the player only plays rounds inside his time. Games are shared by the time each player is there.":"بيوصل / بيمشي: اللاعب بيلعب الجولات اللي في وقته بس، والماتشات بتتقسم حسب وقت وجود كل لاعب.",
+"Set the start time (Setup → Format → Start time) to use arrival and leaving times.":"حط ميعاد البداية (التجهيز ← النظام ← ميعاد البداية) عشان تستخدم مواعيد الوصول والمشي.",
+"Apply changes from":"طبّق التغييرات من",
+"Press again to try another schedule – only options that are just as fair are shown.":"دوس تاني عشان تجرب جدول تاني – بيظهر بس اللي عادل بنفس الدرجة.",
+"How do you charge?":"بتحاسب إزاي؟","Court total – split":"إيجار الملعب كله – يتقسم",
+"Fixed fee per player":"مبلغ ثابت على كل لاعب","Fee per player (EGP)":"المبلغ على كل لاعب (جنيه)",
+"Total court fee (EGP)":"إيجار الملعب كله (جنيه)",
+"Charge late arrivals / early leavers for the time they played (only if they told you)":"حاسب اللي اتأخر أو مشي بدري على الوقت اللي لعبه (بس لو بلّغك)",
+"Set the start and finish time first.":"حط ميعاد البداية والنهاية الأول.",
+"told us":"بلّغ","Collected":"اتحصّل","Fees":"الفلوس","Court fee":"إيجار الملعب",
+"Edit archived session":"عدّل جلسة متأرشفة","or a new venue":"أو ملعب جديد","Edit details":"عدّل التفاصيل",
+"Reset all data":"امسح كل البيانات",
+"Clears test data after you go live. A backup file is downloaded first. Your account, club and settings stay.":"بيمسح بيانات التجربة بعد ما تشتغل فعلياً. بيتنزل ملف نسخة احتياطية الأول، وحسابك والنادي والإعدادات بيفضلوا.",
+"Tournaments, archive and leagues":"البطولات والأرشيف والدوريات","Players, levels and photos":"اللاعيبة والمستويات والصور",
+"Payments, wallets, bookings and events":"الفلوس والمحافظ والحجوزات والإيفنتات",
+"Type RESET to confirm":"اكتب RESET للتأكيد","Reset now":"امسح دلوقتي",
+"This cannot be undone (a backup file is downloaded first). Continue?":"مفيش رجوع في الخطوة دي (بيتنزل ملف نسخة احتياطية الأول). تكمّل؟",
+"All data was reset – a backup file was downloaded first":"كل البيانات اتمسحت – واتنزل ملف نسخة احتياطية الأول",
+"on the waitlist":"في قايمة الانتظار","same name twice – renamed":"نفس الاسم متكرر – اتغيّر",
+"Also found in the message":"لقيت كمان في الرسالة","per player":"على كل لاعب","min per match":"دقيقة للماتش",
+"Apply":"طبّق","Skip":"تخطّي","plays from round":"بيلعب من جولة","arrives after the last round":"بيوصل بعد آخر جولة",
+"press Update schedule":"دوس حدّث الجدول","press Generate schedule":"دوس اعمل الجدول",
+"There is already a player called":"فيه لاعب اسمه",
+"Give the new player a different name, e.g. with the surname.":"ادّي اللاعب الجديد اسم مختلف، مثلاً بالاسم التاني.",
+"Create profile":"اعمل بروفايل","Add a photo so everyone can tell the two players apart?":"تضيف صورة عشان الكل يفرّق بين اللاعبين؟",
+"Add photo":"ضيف صورة","Later":"بعدين","Photo saved":"الصورة اتحفظت",
+"is already on the list. Is that you?":"موجود في القايمة. ده إنت؟","Yes, that is me":"أيوه، ده أنا","No, I am someone else":"لأ، أنا حد تاني",
+"Add your surname or a nickname so the organizer does not mix you up with the other":"ضيف اسمك التاني أو اسم شهرة عشان المنظم ميلخبطش بينك وبين",
+"read only":"للعرض بس",
+"This archived tournament is read-only – use ✏️ Edit details to change its name, venue or date":"البطولة المتأرشفة دي للعرض بس – استخدم ✏️ عدّل التفاصيل عشان تغيّر الاسم أو الملعب أو التاريخ",
+"Signed in as":"داخل باسم","your sign-up is linked to your account":"تسجيلك مربوط بحسابك",
+"Have an account? Sign in on this phone first so your profile stays yours.":"عندك حساب؟ ادخل الأول على الموبايل ده عشان البروفايل يفضل بتاعك.",
+"Sign in / create account":"ادخل / اعمل حساب",
+"Americano (anyone with anyone)":"أمريكانو (أي حد مع أي حد)","resting each match, rotated fairly.":"بيرتاحوا كل ماتش، بالدور وبعدل.",
+"Americano for a social night, Mexicano for close matches – everyone plays every round.":"أمريكانو لليلة اجتماعية، ومكسيكانو لماتشات متقاربة – الكل بيلعب كل جولة.",
+"These two already have a rule":"الاتنين دول ليهم قاعدة بالفعل","A player can have only one “always” partner":"اللاعب ليه شريك «دايماً» واحد بس",
+"That name is already used – choose another one.":"الاسم ده مستخدم – اختار اسم تاني.",
+"No new names found":"ملقيتش أسامي جديدة","Tick what to reset":"علّم على اللي عايز تمسحه",
+"Same players as before":"نفس اللاعيبة اللي قبل كده",
+"(fair share of the time each player is there)":"(حسب الوقت اللي كل لاعب موجود فيه)",
+"Games are unequal – difference of":"الماتشات مش متساوية – الفرق","(after time present)":"(بعد حساب وقت الوجود)",
+"round(s) in a row":"جولة ورا بعض","Longest on court:":"أطول لعب متواصل:",
+"Partners: no avoidable repeats":"الشركاء: مفيش تكرار كان ممكن نتفاداه",
+"repeats are unavoidable with":"تكرار لازم يحصل مع","players and this many matches":"لاعيبة وبالعدد ده من الماتشات",
+"more than the minimum":"أكتر من أقل حاجة ممكنة","repeats in":"تكرار في","pairings":"شراكة",
+"Never-partners paired:":"اتحطوا شركاء وهم ممنوعين:","Always-partners split:":"اتفصلوا وهم شركاء دايماً:",
+"This is already the fairest rotation for these players – no other schedule is just as fair, so it was kept.":"ده أعدل دور ممكن للاعيبة دول – مفيش جدول تاني عادل بنفس الدرجة، فسيبناه زي ما هو.",
+"Another schedule that is just as fair":"جدول تاني عادل بنفس الدرجة",
+"rounds in your session time (about":"جولة في وقت الجلسة (حوالي","min per match)":"دقيقة للماتش)",
+"Games are shared by the time each player is there (late arrivals and early leavers)":"الماتشات بتتقسم حسب وقت وجود كل لاعب (اللي اتأخر واللي مشي بدري)",
+
+"Americano – everyone plays every round with a new partner.":"أمريكانو – الكل بيلعب كل جولة مع شريك جديد."
+}; for (var k in O) AR[k] = O[k]; AR_RE = null; })();
+
+/* ---------- arrival / leaving times typed next to a name: "Wigo from 12 am", "Menna 11pm-12am", "Ali till 1:30" ---------- */
+var PT_T = '(\\d{1,2})(?:[:.](\\d{2}))?\\s*(a\\.?m\\.?|p\\.?m\\.?|صباحا|صباحاً|مساء|مساءً|ص|م)?';
+var PT_RE = [
+  [new RegExp('^(.*?)\\s*[\\(\\[]?\\s*(?:from\\s+|من\\s+)?' + PT_T + '\\s*(?:-|–|—|to|till|until|>|لحد|لغاية|ل)\\s*' + PT_T + '\\s*[\\)\\]]?\\s*$', 'i'), 'ad'],
+  [new RegExp('^(.*?)\\s*[\\(\\[]?\\s*(?:starting\\s+from|starts?\\s+(?:at|from)|starts?|from|arrives?(?:\\s+at)?|arriving(?:\\s+at)?|after|late(?:\\s+till)?|comes?\\s+at|من|بعد|هيوصل|يوصل|جاي)\\s+(?:at\\s+|الساعة\\s+|الساعه\\s+)?' + PT_T + '\\s*[\\)\\]]?\\s*$', 'i'), 'a'],
+  [new RegExp('^(.*?)\\s*[\\(\\[]?\\s*(?:till|until|leaves?(?:\\s+at)?|leaving(?:\\s+at)?|to|لحد|لغاية|هيمشي|يمشي)\\s+(?:at\\s+|الساعة\\s+|الساعه\\s+)?' + PT_T + '\\s*[\\)\\]]?\\s*$', 'i'), 'd'],
+  [new RegExp('^(.*?\\D)\\s+(\\d{1,2})(?:[:.](\\d{2}))?\\s*(a\\.?m\\.?|p\\.?m\\.?)\\s*$', 'i'), 'a']
+];
+function ptHM(h, m, ap, st){
+  h = +h; m = +(m || 0); if (h > 24 || m > 59) return null; if (h === 24) h = 0; ap = String(ap || '').toLowerCase().replace(/\./g, '');
+  var pad = function(x){ return ('0' + x).slice(-2); };
+  if (/^(pm|م|مساء|مساءً)$/.test(ap)){ if (h < 12) h += 12; }
+  else if (/^(am|ص|صباحا|صباحاً)$/.test(ap)){ if (h === 12) h = 0; }
+  else if (h <= 12 && tMin(st) != null){ var dur = sessMin() || 180, best = null, bd = 1e9;
+    [h % 12, h % 12 + 12].forEach(function(c){ var s = tMin(st), d = c * 60 + m - s; if (d < -360) d += 1440; else if (d > 1080) d -= 1440; var dist = d < 0 ? -d : d > dur ? d - dur : 0; if (dist < bd){ bd = dist; best = c; } }); h = best; }
+  return pad(h) + ':' + pad(m);
+}
+/* returns the text without the times, and { name -> {a, d} } */
+function pullTimes(text, numberedOnly, st){
+  st = st || S.st; var found = [];
+  var out = String(text || '').split(/\r?\n/).map(function(line){
+    var mm = /^(\s*\d{1,3}\s*[-.)]\s*)(.*)$/.exec(line), pre = mm ? mm[1] : '', body = mm ? mm[2] : line;
+    if (numberedOnly && !mm) return line;
+    var side = '', sm = /^(.*?)(\s*[,،]\s*(?:l|r|left|right|m|w|f|شمال|يمين)\s*)$/i.exec(body); if (sm){ body = sm[1]; side = sm[2]; }
+    for (var i = 0; i < PT_RE.length; i++){ var r = PT_RE[i][0].exec(body); if (!r) continue; var nm0 = r[1].replace(/[\s,،:\-–(]+$/, '').trim(); if (!nm0 || /^\d/.test(nm0) || nm0.length > 40) continue;
+      var a = null, d = null;
+      if (PT_RE[i][1] === 'ad'){ a = ptHM(r[2], r[3], r[4] || r[7], st); d = ptHM(r[5], r[6], r[7], st); }
+      else if (PT_RE[i][1] === 'a') a = ptHM(r[2], r[3], r[4], st); else d = ptHM(r[2], r[3], r[4], st);
+      if (!a && !d) continue; found.push({ n:nm0, a:a, d:d }); return pre + nm0 + side; }
+    return line; }).join('\n');
+  return { text:out, found:found };
+}
+function applyTimes(found){
+  if (!found || !found.length) return []; S.arr = S.arr || {}; S.dep = S.dep || {}; var done = [];
+  found.forEach(function(f){ var key = normName(cleanName(f.n)), p = S.P.filter(function(x){ return normName(x.n) === key; })[0]; if (!p) return;
+    if (f.a) S.arr[p.n] = f.a; if (f.d) S.dep[p.n] = f.d; done.push(p.n + (f.a ? ' ⏰ ' + f.a : '') + (f.d ? ' \uD83D\uDEAA ' + f.d : '')); });
+  return done;
+}
+(function(){
+  var _raw = A.raw, _ap = applyPaste;
+  A.raw = function(v, commit){ if (!commit) return _raw.apply(A, arguments); var pt = pullTimes(v, false); var r = _raw.call(A, pt.text, true); var d = applyTimes(pt.found); if (d.length){ saveS(); render(); toast(d.join(' · ')); } return r; };
+  applyPaste = function(t, replace){ var sp0 = smartParse(t), pt = pullTimes(t, true, S.st || (sp0.info && sp0.info.st)); var r = _ap(pt.text, replace); var d = applyTimes(pt.found); if (d.length){ saveS(); render(); setTimeout(function(){ toast(d.join(' · ')); }, 2400); } return r; };
+})();
+/* ---------- Setup: who comes late / leaves early, before the schedule is made ---------- */
+function timesCard(){
+  var ps = act(); if (ps.length < 4) return '';
+  var nT = ps.filter(function(p){ return (S.arr || {})[p.n] || (S.dep || {})[p.n]; }).length, L = genL();
+  var h = '<details class="card"' + (nT || UI.tmOpen ? ' open' : '') + ' ontoggle="UI.tmOpen=this.open"><summary><b>⏰ ' + tr('Late arrivals / early leavers') + '</b> <span class="mut">' + (nT ? nT + ' ' + tr('times set') : '') + '</span></summary>';
+  if (!S.st) return h + '<div class="warn">⏰ ' + tr('Set the start time (Setup → Format → Start time) to use arrival and leaving times.') + '</div></details>';
+  h += '<p class="mut">' + tr('Set the times before you make the schedule – the player is planned in from the right round. You can also type it in the list, e.g. “Wigo from 12 am” or “Menna 11pm-12am”.') +
+    (S.scoring.mode === 'sc' ? ' ' + tr('By score the round times are an estimate') + ' (~' + L + ' ' + tr('min per match') + (+S.chg ? ' + ' + S.chg : '') + ').' : '') + '</p><div class="att2">';
+  ps.forEach(function(p){ var n = p.n, a = (S.arr || {})[n] || '', d = (S.dep || {})[n] || '', info = '';
+    if (a || d){ var f = null, l = null; for (var r = 0; r < 60; r++){ if (availAt(n, r, L)){ if (f == null) f = r; l = r; } else if (f != null && d) break; }
+      info = f == null ? '<span class="tag warn">' + tr('no full round in his time') + '</span>' : '<span class="tag">' + tr('Round') + ' ' + (f + 1) + ' (~' + fmtMin(rStart(f, L)) + ')' + (d && l != null ? ' → ' + (l + 1) : '') + '</span>'; }
+    h += '<div class="arow2"><div class="an">' + pn(n) + info + '</div><div class="ac">' +
+      '<label class="tmf"><span>⏰ ' + tr('Arrives') + '</span><input type="time" value="' + esc(a) + '" onchange="A.arr(' + jsq(n) + ',this.value)"></label>' +
+      '<label class="tmf"><span>\uD83D\uDEAA ' + tr('Leaves') + '</span><input type="time" value="' + esc(d) + '" onchange="A.dep(' + jsq(n) + ',this.value)"></label></div></div>'; });
+  return h + '</div></details>';
+}
+(function(){ var O = {
+"Late arrivals / early leavers":"اللي جاي متأخر / ماشي بدري",
+"Set the times before you make the schedule – the player is planned in from the right round. You can also type it in the list, e.g. “Wigo from 12 am” or “Menna 11pm-12am”.":"حط المواعيد قبل ما تعمل الجدول – اللاعب هيتحط من الجولة الصح. وممكن تكتبها في القايمة، مثلاً «Wigo from 12 am» أو «Menna 11pm-12am».",
+"By score the round times are an estimate":"بالنتيجة مواعيد الجولات تقريبية",
+"no full round in his time":"مفيش جولة كاملة في وقته",
+"not here yet / left":"لسه موصلش / مشي"
+}; for (var k in O) AR[k] = O[k]; AR_RE = null; })();
 wrapActs(A); gateActs(A);
 
 /* ===== boot.js ===== */
