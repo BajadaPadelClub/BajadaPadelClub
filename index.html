@@ -373,6 +373,11 @@ b.me{color:var(--acc)}
 .welcome .wmascot{float:right;width:120px;height:120px;margin:-6px -6px 6px 10px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 @media(max-width:360px){.welcome .wmascot{width:84px;height:84px}}
 [dir=rtl] .welcome .wmascot{float:left;margin:-6px 10px 6px -6px}
+.vmrow input,.vmitem input{flex:1;min-width:0}.vmitem{padding:6px 0;border-bottom:1px solid var(--bd)}.vmitem:last-of-type{border:0}
+.prmode{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.prmode label{flex:1 1 150px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;font-size:13px;cursor:pointer;line-height:1.3}.prmode input[type=radio]{width:18px!important;height:18px!important;min-height:0!important;margin:0;padding:0;flex:none;accent-color:var(--acc)}.prmode label:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.cub{font-size:12.5px}.sureq{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:13.5px}
+.jph{display:flex;align-items:center;gap:12px;margin:6px 0 10px}.jph img,.jph span{width:72px;height:72px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--in);font-size:28px;border:2px solid var(--acc)}
+.jme{display:flex;align-items:center;gap:12px;margin-bottom:10px}.jme img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}.jme>div{flex:1;min-width:0}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -936,8 +941,8 @@ function availAt(n, r, L){
 /* round from which a player can play (for the attendance screen) */
 function firstRoundFor(n){ var L = genL(); for (var r = 0; r < 60; r++) if (availAt(n, r, L)) return r; return null; }
 /* "always partners" and "never partners" rules for the players taking part */
-function pairRules(names){ var inN = {}; (names || []).forEach(function(n){ inN[n] = 1; }); var P = S.pairs || {}, r = { no:{}, mate:{}, units:[] };
-  (P.no || []).forEach(function(p){ if (p && p[0] && p[1] && p[0] !== p[1]) r.no[pk(p[0], p[1])] = 1; });
+function pairRules(names){ var inN = {}; (names || []).forEach(function(n){ inN[n] = 1; }); var P = S.pairs || {}, r = { no:{}, noEnd:{}, mate:{}, units:[] };
+  (P.no || []).forEach(function(p){ if (p && p[0] && p[1] && p[0] !== p[1]){ r.no[pk(p[0], p[1])] = 1; if (p[2] === 'end') r.noEnd[pk(p[0], p[1])] = 1; } });
   if (S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'amt') (P.yes || []).forEach(function(p){ if (!p || !p[0] || !p[1] || p[0] === p[1] || !inN[p[0]] || !inN[p[1]] || r.mate[p[0]] || r.mate[p[1]]) return; r.mate[p[0]] = p[1]; r.mate[p[1]] = p[0]; r.units.push([p[0], p[1]]); });
   return r; }
 /* games each player should have had for the rounds he was there (share of the places on court) and the games he had */
@@ -950,6 +955,7 @@ function expShare(kept, names, L){
     if (r < 0){ names.forEach(function(n){ e[n] += cnt / Math.max(1, names.length); g[n] += on[n] || 0; }); return; }
     var av = names.filter(function(n){ return on[n] || availAt(n, r, L); }), extra = Object.keys(on).filter(function(n){ return !inN[n]; }).length, share = cnt / Math.max(1, av.length + extra);
     av.forEach(function(n){ e[n] += share; if (on[n]){ g[n] += on[n]; run[n]++; rs[n] = 0; } else { rs[n]++; run[n] = 0; } });
+    if (S.cu) names.forEach(function(n){ if (av.indexOf(n) < 0 && !on[n] && cuLate(n, r, L)) e[n] += share; });
   });
   return { e:e, g:g, rs:rs, run:run };
 }
@@ -987,7 +993,10 @@ function amEngine(names, rounds, startR, hist, rnd, opt){
   opt = opt || {}; var T = tally(hist, names), C = Math.max(1, +S.courts || 1), out = [], seq = T.t, L = opt.L || genL();
   var mixed = S.fmt === 'mx' || opt.mixed, PR = PRULES || pairRules(names), units = mixed ? [] : PR.units;
   var X0 = expShare(opt.kept || [], names, L), E = X0.e, G = X0.g, RS = X0.rs, RUN = X0.run;
+  var NE = Object.keys(PR.noEnd || {}), endFrom = rounds - Math.max(1, Math.round(rounds * 0.25));
+  try {
   for (var r = 0; r < rounds; r++){
+    NE.forEach(function(k0){ if (r >= endFrom) delete PR.no[k0]; else PR.no[k0] = 1; });
     var rr = startR + r, av = names.filter(function(n){ return availAt(n, rr, L); }), k = Math.min(C, Math.floor(av.length / 4));
     if (!k) continue;   /* fewer than 4 players available in this round */
     var sc = {}, nz = (+opt.noise || 0) * Math.max(0, 1 - r / Math.max(1, rounds * 0.75)); av.forEach(function(n){ sc[n] = [E[n] - G[n] + (nz ? (rnd() - 0.5) * nz : 0), RS[n] || 0, RUN[n] || 0]; });
@@ -1012,7 +1021,9 @@ function amEngine(names, rounds, startR, hist, rnd, opt){
     roundTally(T, rt);
     var share = k * 4 / av.length;
     av.forEach(function(n){ E[n] += share; if (on[n]){ G[n]++; RUN[n] = (RUN[n] || 0) + 1; RS[n] = 0; } else { RS[n] = (RS[n] || 0) + 1; RUN[n] = 0; } });
+    if (S.cu) names.forEach(function(n){ if (av.indexOf(n) < 0 && cuLate(n, rr, L)) E[n] += share; });
   }
+  } finally { NE.forEach(function(k0){ PR.no[k0] = 1; }); }
   return out;
 }
 /* ---------- schedule quality: rotation first (equal share, no long rests or long runs), then partners, sides, opponents ---------- */
@@ -1046,7 +1057,7 @@ function schedQuality(kept, fresh, names, L, PR){
   return { rot:rot, cost:1e6 * (nv + us) + 1e4 * rot + 100 * repEx + 30 * clash + oppSq / 4, spread:spread, spreadPen:spreadPen, rOver:rOver, mRest:mRest, mRun:mRun, rep:rep, minRep:minRep, repEx:repEx, slots:slots, nv:nv, us:us, clash:clash, e:e, g:g };
 }
 function schedHash(ms){ var s = (ms || []).map(function(m){ return m.r + '|' + m.c + '|' + sigOf(m); }).sort().join(';'); return hash(s) + ':' + s.length; }
-function genSig(kept, names){ return JSON.stringify([S.fmt, S.courts, S.sideMode, S.bal, S.scoring.mode, S.plan && S.plan.slots, kept.map(function(m){ return m.id + ':' + (hasScore(S.res[m.id]) ? 1 : 0); }), names, S.arr || {}, S.dep || {}, S.away || {}, S.joinR || {}, S.pairs || {}, S.st, S.used]); }
+function genSig(kept, names){ return JSON.stringify([S.fmt, S.courts, S.sideMode, S.bal, S.scoring.mode, S.plan && S.plan.slots, kept.map(function(m){ return m.id + ':' + (hasScore(S.res[m.id]) ? 1 : 0); }), names, S.arr || {}, S.dep || {}, S.away || {}, S.cu || {}, S.joinR || {}, S.pairs || {}, S.st, S.used]); }
 function candN(rounds, k){ var w = Math.max(1, (+rounds || 1) * Math.max(1, k)); return Math.max(8, Math.min(60, Math.floor(1200 / w) + 6)); }
 /* try several schedules and keep the fairest; pressing Update / Reshuffle again gives a DIFFERENT schedule that is just as fair, or says none exists */
 function pickSchedule(eng, kept, names, opts, seedB){
@@ -1978,7 +1989,7 @@ function vLog(){
   var ph = curPh(), mine = S.pre.map(function(p, i){ return [p, i]; }).filter(function(x){ return x[0].ph == null || x[0].ph === ph; });
   h += crd('📜 Logged matches (' + mine.length + ')', mine.length ? mine.map(function(x){ var p = x[0], i = x[1]; return '<div class="pre"><span class="tag">' + (p.rd == null ? 'before' : 'R' + (p.rd + 1)) + '</span> ' + teamH(p.t[0]) + ' <b>' + esc(scoreText(p.r)) + '</b> ' + teamH(p.t[1]) +
     ' <span class="acts">' + btn('Edit', 'A.logEdit(' + i + ')', 'sm ghost') + btn('✕', 'A.logDel(' + i + ')', 'sm danger') + '</span></div>'; }).join('') : '<p class="mut">Nothing logged yet.</p>');
-  var lst = stand(); h += crd('🏆 Ranking', standTable(lst) + rankNote(lst) + '<div class="row">' + btn('Copy ranking', 'A.copyRank()') + '</div>');
+  var lst = stand(); h += crd('🏆 Ranking', standTable(lst) + rankNote(lst) + '<div class="row">' + btn('Copy ranking', 'A.copyRank()') + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()') + '</div>');
   return h;
 }
 
@@ -2032,7 +2043,7 @@ function vBoard(){
   h += scCard();
   if (canManage()) h += crd('📡 Live view & player pages', '<p class="mut">' + (BUILD === 'apk' ? 'Website version only.' : BUILD === 'web' ? 'Needs the online database.' : '') + '</p><div class="row">' + btn(S.liveOn ? '⏹ Stop' : '▶ Start', 'A.liveT()', S.liveOn ? 'danger' : 'pri') + btn('Copy link', 'A.copy(liveLink())') + btn('📺 Display link', 'A.copy(linkFor(\'disp\',{c:liveCode()}))', 'ghost') + '</div>' + (S.liveOn ? '<div id="qr" class="qr">' + qrSvg(liveLink()) + '</div>' +
     '<details class="sub"><summary>👤 ' + 'Player links' + '</summary><div class="row"><select id="plk">' + act().map(function(p){ return '<option value="' + esc(p.n) + '">' + esc(p.n) + '</option>'; }).join('') + '</select>' + btn('🔗 ' + tr('Copy link'), 'A.copy(meLink($(\'plk\').value))', 'sm') + btn('💬 WhatsApp', 'A.sendMe($(\'plk\').value)', 'sm') + '</div><div class="row">' + btn('📤 Send all links', 'A.sendAllMe()', 'sm') + '</div></details>' : ''));
-  h += crd('📤 Share results', '<div class="row">' + btn('🖼 Share results picture', 'A.shareRes()', 'pri') + btn('Copy ranking', 'A.copyRank()') + '</div>');
+  h += crd('📤 Share results', '<div class="row">' + btn('🖼 Share results picture', 'A.shareRes()', 'pri') + btn('Copy ranking', 'A.copyRank()') + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()') + '</div>');
   return h;
 }
 function qrSvg(t){ try { if (typeof qrcode === 'undefined') return '<p class="mut">QR code library not loaded (offline). Use Copy link.</p>'; var q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag(4, 8); } catch(e){ return '<p class="mut">Link too long for a QR code. Use Copy link.</p>'; } }
@@ -6904,13 +6915,14 @@ function advCard(){
 /* ---------- partner rules ---------- */
 function pairsCard(){
   var P = S.pairs || { yes:[], no:[] }, yesOn = S.fmt === 'am' || S.fmt === 'mx' || S.fmt === 'amt', used = {};
-  var chip = function(kind, p, i){ return '<span class="chip on"><b>' + (kind === 'yes' ? '🤝 ' : '🚫 ') + nm(p[0]) + ' & ' + nm(p[1]) + '</b><i onclick="A.prDel(\'' + kind + '\',' + i + ')">✕</i></span>'; };
+  var chip = function(kind, p, i){ return '<span class="chip on"><b>' + (kind === 'yes' ? '🤝 ' : p[2] === 'end' ? '⏳ ' : '🚫 ') + nm(p[0]) + ' & ' + nm(p[1]) + (p[2] === 'end' ? ' <small>(' + L10('last games only', 'آخر الماتشات بس') + ')</small>' : '') + '</b><i onclick="A.prDel(\'' + kind + '\',' + i + ')">✕</i></span>'; };
   var h = '';
   if (yesOn) h += '<h4>🤝 ' + tr('Always partners') + '</h4><div class="chips">' + ((P.yes || []).length ? P.yes.map(function(p, i){ return chip('yes', p, i); }).join('') : '<span class="mut">' + L10('None','مفيش') + '</span>') + '</div>' +
     '<div class="row tb">' + pSel('pr_ya', used, 'Player 1') + pSel('pr_yb', used, 'Player 2') + btn('➕ ' + tr('Add'), 'A.prAdd(\'yes\')', 'sm pri') + '</div>';
   else if (S.fmt === 'fx') h += '<p class="mut">' + tr('Fixed teams: choose partners in “Teams you choose” below.') + '</p>';
   else h += '<p class="mut">' + tr('“Always partners” works in Americano formats and Fixed teams.') + '</p>';
   h += '<h4>🚫 ' + tr('Never partners') + '</h4><div class="chips">' + ((P.no || []).length ? P.no.map(function(p, i){ return chip('no', p, i); }).join('') : '<span class="mut">' + L10('None','مفيش') + '</span>') + '</div>' +
+    '<div class="prmode" role="radiogroup"><label><input type="radio" name="pr_nm" value="never" checked> 🚫 ' + L10('Never together', 'ميلعبوش مع بعض خالص') + '</label><label><input type="radio" name="pr_nm" value="end" id="pr_nend"> ⏳ ' + L10('Together only in the last games', 'مع بعض في آخر الماتشات بس') + '</label></div>' +
     '<div class="row tb">' + pSel('pr_na', used, 'Player 1') + pSel('pr_nb', used, 'Player 2') + btn('➕ ' + tr('Add'), 'A.prAdd(\'no\')', 'sm') + '</div>' +
     (S.fmt === 'box' ? '<p class="mut">' + tr('Box league: groups follow the player list – put these players in different groups of 4.') + '</p>' : '');
   var cnt = (yesOn ? (P.yes || []).length : 0) + (P.no || []).length;
@@ -6942,7 +6954,7 @@ function attRow(p){
   if (S.late[n]) tags += '<span class="tag warn">−' + latePen(S.late[n]) + '</span>';
   return '<div class="arow2"><div class="an">' + pn(n) + tags + '</div><div class="ac">' +
     '<label class="cb"><input type="checkbox"' + (S.abs[n] ? ' checked' : '') + ' onchange="A.abs(' + jsq(n) + ',this.checked)"> ' + tr('absent') + '</label>' +
-    '<label class="tmf"><span>⏰ ' + tr('Arrives') + '</span><input type="time" value="' + esc(a) + '" onchange="A.arr(' + jsq(n) + ',this.value)"></label>' +
+    '<label class="tmf"><span>⏰ ' + tr('Arrives') + '</span><input type="time" value="' + esc(a) + '" onchange="A.arr(' + jsq(n) + ',this.value)"></label>' + cuBox(n) +
     '<label class="tmf"><span>🚪 ' + tr('Leaves') + '</span><input type="time" value="' + esc(d) + '" onchange="A.dep(' + jsq(n) + ',this.value)"></label>' +
     '<label class="ltw"><input class="lt" type="number" inputmode="numeric" min="0" max="180" placeholder="0" value="' + (S.late[n] || '') + '" onchange="A.late(' + jsq(n) + ',this.value)"><span>' + tr('min late (penalty)') + '</span></label>' +
     (S.M.length && !S.abs[n] ? btn('🚑 ' + L10('Left','مشي'), 'A.leftEarly(' + jsq(n) + ')', 'sm ghost') : '') + '</div></div>';
@@ -7100,7 +7112,7 @@ Object.assign(A, {
     var k = pk(a, b), has = function(L){ return L.some(function(p){ return pk(p[0], p[1]) === k; }); };
     if (has(S.pairs.yes) || has(S.pairs.no)){ say('These two already have a rule'); return; }
     if (kind === 'yes' && S.pairs.yes.some(function(p){ return p.indexOf(a) >= 0 || p.indexOf(b) >= 0; })){ say('A player can have only one “always” partner'); return; }
-    S.pairs[kind].push([a, b]); saveS(); render(); toast(S.M.length ? (S.M.some(function(m){ return hasScore(S.res[m.id]); }) ? tr('press Update schedule') : tr('press Generate schedule')) : tr('Saved')); },
+    S.pairs[kind].push(kind === 'no' && ($('pr_nend') || {}).checked ? [a, b, 'end'] : [a, b]); saveS(); render(); toast(S.M.length ? (S.M.some(function(m){ return hasScore(S.res[m.id]); }) ? tr('press Update schedule') : tr('press Generate schedule')) : tr('Saved')); },
   prDel:function(kind, i){ if (S.pairs && S.pairs[kind]){ S.pairs[kind].splice(+i, 1); saveS(); render(); } },
   idSame:function(n){ S.idOk = S.idOk || {}; S.idOk[normName(n)] = 1; saveS(); render(); },
   idAll:function(){ S.idOk = S.idOk || {}; idPending().forEach(function(n){ S.idOk[normName(n)] = 1; }); saveS(); render(); },
@@ -7276,7 +7288,7 @@ function timesCard(){
     if (a || d){ var f = null, l = null; for (var r = 0; r < 60; r++){ if (availAt(n, r, L)){ if (f == null) f = r; l = r; } else if (f != null && d) break; }
       info = f == null ? '<span class="tag warn">' + tr('no full round in his time') + '</span>' : '<span class="tag">' + tr('Round') + ' ' + (f + 1) + ' (~' + fmtMin(rStart(f, L)) + ')' + (d && l != null ? ' → ' + (l + 1) : '') + '</span>'; }
     h += '<div class="arow2"><div class="an">' + pn(n) + info + '</div><div class="ac">' +
-      '<label class="tmf"><span>⏰ ' + tr('Arrives') + '</span><input type="time" value="' + esc(a) + '" onchange="A.arr(' + jsq(n) + ',this.value)"></label>' +
+      '<label class="tmf"><span>⏰ ' + tr('Arrives') + '</span><input type="time" value="' + esc(a) + '" onchange="A.arr(' + jsq(n) + ',this.value)"></label>' + cuBox(n) +
       '<label class="tmf"><span>\uD83D\uDEAA ' + tr('Leaves') + '</span><input type="time" value="' + esc(d) + '" onchange="A.dep(' + jsq(n) + ',this.value)"></label></div></div>'; });
   return h + '</div></details>';
 }
@@ -7769,6 +7781,140 @@ function lookMini(){ var acc = (UI.acc || '').toLowerCase();
 "Follow your matches":"تابع ماتشاتك","Now playing":"بتلعب دلوقتي","You play next":"عليك الدور","with":"مع","No more matches for you tonight.":"مفيش ماتشات تانية ليك الليلة.","Your place":"ترتيبك","pts":"نقطة",
 "Full schedule":"الجدول كامل","rounds":"جولات","matches scored":"ماتش متسجل","Name":"الاسم","Pts":"النقط","Close round":"اقفل جولة","Round closed":"الجولة اتقفلت"
 }; for (var k in O) if (!AR[k]) AR[k] = O[k]; AR_RE = null; })();
+wrapActs(A); gateActs(A);
+
+/* ===== v23: venue map links, share session, never-partners "end only", late catch-up, sign-up accounts ===== */
+function vmapOf(v){ var m = X.vmap || {}; return v ? (m[normName(v)] || '') : ''; }
+function okMapUrl(u){ u = String(u || '').trim(); if (!u) return ''; if (!/^https:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  return /^https:\/\/([a-z0-9-]+\.)*(google\.[a-z.]+|goo\.gl|g\.co|maps\.apple\.com|apple\.co|waze\.com)(\/|$)/i.test(u) ? u.slice(0, 400) : null; }
+var _venueSel23 = venueSel;
+venueSel = function(tgt, cur){ var h = _venueSel23(tgt, cur); if (tgt !== 'S') return h;
+  var mp = vmapOf(cur);
+  if (cur) h += '<div class="row vmrow"><input type="url" inputmode="url" dir="ltr" placeholder="' + esc(L10('📍 Google Maps link of this venue', '📍 لينك جوجل ماب للمكان')) + '" value="' + esc(mp) + '" onchange="A.vmapSet(' + jsq(cur) + ',this.value)">' +
+    (mp ? '<a class="btn sm ghost" href="' + esc(mp) + '" target="_blank" rel="noopener">🗺</a>' : '') + '</div>';
+  var L = venuesAll();
+  if (L.length) h += '<details class="sub vmgr"><summary>📍 ' + L10('Venues & map links', 'الأماكن ولينكات الخريطة') + ' <span class="tag">' + L.length + '</span></summary>' +
+    L.map(function(v){ var u = vmapOf(v), own = (X.venues || []).some(function(x){ return normName(x) === normName(v); });
+      return '<div class="vmitem"><b class="nt">📍 ' + esc(v) + '</b><div class="row"><input type="url" inputmode="url" dir="ltr" placeholder="https://maps.app.goo.gl/…" value="' + esc(u) + '" onchange="A.vmapSet(' + jsq(v) + ',this.value)">' +
+        (u ? '<a class="btn sm ghost" href="' + esc(u) + '" target="_blank" rel="noopener">🗺</a>' : '') + (own ? btn('🗑', 'A.venueDel(' + jsq(v) + ')', 'sm ghost') : '') + '</div></div>'; }).join('') +
+    '<p class="mut">' + L10('The link is added at the end of every shared session message.', 'اللينك بيتحط في آخر كل رسالة بتشاركها للجلسة.') + '</p></details>';
+  return h; };
+Object.assign(A, {
+  vmapSet:function(v, u){ var ok = okMapUrl(u); if (ok === null){ say(L10('Paste a Google Maps (or Apple Maps / Waze) link', 'حط لينك جوجل ماب (أو Apple Maps / Waze)')); render(); return; }
+    X.vmap = X.vmap || {}; if (ok) X.vmap[normName(v)] = ok; else delete X.vmap[normName(v)];
+    X.venues = X.venues || []; if (ok && !X.venues.some(function(x){ return normName(x) === normName(v); })) X.venues.push(v);
+    saveX(); render(); toast(ok ? L10('Map link saved', 'اتحفظ لينك الخريطة') : L10('Map link removed', 'اتشال اللينك')); },
+  venueDel:function(v){ if (!ask(L10('Remove this venue from the list?', 'تشيل المكان ده من القايمة؟') + ' ' + v)) return; X.venues = (X.venues || []).filter(function(x){ return normName(x) !== normName(v); }); if (X.vmap) delete X.vmap[normName(v)]; saveX(); render(); },
+  shareSess:function(){ showText(sessShareText(), '📤 ' + L10('Share session', 'شارك الجلسة')); },
+  cu:function(n, v){ S.cu = S.cu || {}; if (v) S.cu[n] = 1; else delete S.cu[n]; saveS(); render();
+    toast(n + ' – ' + (v ? L10('will catch up the games he missed', 'هيعوّض الماتشات اللي فاتته') : L10('plays from now with the schedule', 'هيلعب مع الجدول من دلوقتي')) + (S.M.length ? ' · ' + tr('press Update schedule') : '')); },
+  suReq:function(v){ S.suReq = v ? 1 : 0; saveS(); suPublish(); render(); }
+});
+/* ---------- share session message: venue first, players, schedule, live link, location last ---------- */
+function sessShareText(){
+  var ar = UI.lang === 'ar', L = [], v = S.venue, mp = vmapOf(v), ps = act();
+  if (v) L.push('🏟️ ' + v);
+  L.push('🎾 ' + (S.title || (ar ? 'جلسة بادل' : 'Padel session')) + (S.date ? ' – ' + dstr(S.date + 'T12:00') : ''));
+  if (S.st) L.push('⏰ ' + S.st + (S.et ? ' – ' + S.et : ''));
+  L.push(''); L.push('👥 ' + (ar ? 'اللاعيبة' : 'Players') + ' (' + ps.length + ')');
+  ps.forEach(function(p, i){ var a = (S.arr || {})[p.n], d = (S.dep || {})[p.n]; L.push((i + 1) + '. ' + p.n + (a ? ' ⏰' + a : '') + (d ? ' 🚪' + d : '')); });
+  if (S.M.length){ var byR = {}, rs = []; S.M.forEach(function(m){ if (m.r == null || !m.t) return; if (!byR[m.r]){ byR[m.r] = []; rs.push(m.r); } byR[m.r].push(m); });
+    rs.sort(function(a, b){ return a - b; });
+    if (rs.length){ L.push(''); L.push('📋 ' + (ar ? 'الجدول' : 'Schedule'));
+      rs.forEach(function(r){ var ms = byR[r].slice().sort(function(a, b){ return (a.c || 0) - (b.c || 0); }), on = {};
+        L.push((ar ? 'جولة ' : 'Round ') + (r + 1) + (S.st ? ' (~' + fmtMin(rStart(r)) + ')' : '') + ((S.rdone || {})[r] ? ' ✅' : ''));
+        ms.forEach(function(m){ m.t[0].concat(m.t[1]).forEach(function(n){ on[n] = 1; });
+          L.push('  ' + (ms.length > 1 ? (ar ? 'ملعب ' : 'C') + ((m.c || 0) + 1) + ': ' : '') + m.t[0].join(' & ') + ' vs ' + m.t[1].join(' & ') + (hasScore(S.res[m.id]) ? ' ✔' : '')); });
+        var rest = ps.filter(function(p){ return !on[p.n] && availAt(p.n, r); }).map(function(p){ return p.n; });
+        if (rest.length) L.push('  ' + (ar ? '☕ راحة: ' : '☕ Rest: ') + rest.join(', ')); }); } }
+  if (S.liveOn) { L.push(''); L.push('📡 ' + (ar ? 'متابعة مباشرة: ' : 'Live: ') + liveLink()); }
+  if (mp || v){ L.push(''); L.push('📍 ' + (ar ? 'المكان: ' : 'Location: ') + (mp || v)); }
+  return L.join('\n');
+}
+var _suInvite23 = suInvite;
+suInvite = function(){ var t = _suInvite23(), v = S.venue, mp = vmapOf(v); if (v) t = '🏟️ ' + v + '\n' + t; if (mp) t += '\n\n📍 ' + L10('Location: ', 'المكان: ') + mp; return t; };
+var _suMeta23 = suMeta;
+suMeta = function(){ var m = _suMeta23(); m.vm = vmapOf(S.venue); m.req = S.suReq === 0 ? 0 : 1; return m; };
+var _suCard23 = suCard;
+suCard = function(){ var h = _suCard23(), i = h.indexOf('</summary>'); if (i < 0) return h; i += 10;
+  return h.slice(0, i) + '<label class="cb sureq"><input type="checkbox"' + (S.suReq === 0 ? '' : ' checked') + ' onchange="A.suReq(this.checked)"> 🔐 ' + L10('Players must sign in with a unique username + photo', 'اللاعب لازم يسجّل دخول باسم مستخدم مش متكرر + صورة') + '</label>' +
+    '<div class="row">' + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()', 'sm') + '</div>' + h.slice(i); };
+/* ---------- late arrivals: catch up missed games (if agreed) ---------- */
+function cuLate(n, r, L){ if (!S.cu || !S.cu[n]) return false; if (S.joinR && S.joinR[n] != null && r < S.joinR[n]) return true;
+  if (tMin(S.st) == null) return false; var a = relMin((S.arr || {})[n]); return a != null && rStart(r, L || genL()) < a; }
+function cuBox(n){ var a = (S.arr || {})[n], jr = (S.joinR || {})[n]; if (!a && !(jr > 0) && !(S.cu && S.cu[n])) return '';
+  return '<label class="cb cub" title="' + esc(L10('If the group agrees, he plays more until he has the same number of games as the others', 'لو الكل موافق، يلعب أكتر لحد ما يبقى عدد ماتشاته زي الباقي')) + '"><input type="checkbox"' + (S.cu && S.cu[n] ? ' checked' : '') + ' onchange="A.cu(' + jsq(n) + ',this.checked)"> 🔁 ' + L10('Catch up missed games', 'يعوّض الماتشات اللي فاتته') + '</label>'; }
+/* ---------- sign-up page: account + unique username + photo ---------- */
+var JP = { st:'', prof:null, ph:'' };
+function jAcc(){ if (typeof SB !== 'undefined' && SB) return SB; var c = cfgDB(); if (!c) return null; try { SB = supaDB({ url:c.url, key:c.key }); } catch(e){ return null; } return SB; }
+function jLoad(){ var s = jAcc(); if (!s || !s.signedIn()){ JP.st = 'out'; return; } if (JP.st === 'busy' || JP.st === 'ok' || JP.st === 'new' || JP.st === 'err') return; JP.st = 'busy';
+  s.q('GET', 'players?uid=eq.' + s.uid() + '&select=username,name,photo').then(function(a){ JP.prof = a && a[0] ? a[0] : null; JP.st = JP.prof ? 'ok' : 'new'; render(); }, function(){ JP.st = 'err'; render(); }); }
+function jName(m, V){ var p = JP.prof, k = normName(p.name), clash = false;
+  (V.rows || []).forEach(function(r){ var d = r.data || r; if (d && d.n && normName(cleanName(d.n)) === k && d.u && d.u !== p.username && d.st !== 'out') clash = true; });
+  return clash ? p.name + ' (@' + p.username + ')' : p.name; }
+function jGate(m){ var s = jAcc();
+  if (!s) return '<div class="card"><div class="warn">⚠ ' + L10('Sign-up needs the online database.', 'التسجيل محتاج قاعدة البيانات أونلاين.') + '</div></div>';
+  if (!s.signedIn()) return '<div class="card jgate"><h3>🔐 ' + L10('Sign in to join', 'سجّل دخول عشان تشترك') + '</h3><p class="mut">' + L10('One account per player – so two players with the same name never get mixed up.', 'حساب لكل لاعب – عشان اتنين بنفس الاسم ميتلخبطوش.') + '</p>' +
+    fld('Email', '<input id="je" type="email" autocomplete="username" dir="ltr">') + fld('Password', '<input id="jpw" type="password" autocomplete="current-password" dir="ltr">') +
+    '<div class="row">' + btn(L10('Sign in', 'دخول'), 'A.jAuth(0)', 'pri') + btn(L10('Create account', 'حساب جديد'), 'A.jAuth(1)') + '</div></div>';
+  jLoad();
+  if (JP.st === 'busy' || !JP.st) return '<div class="card"><p class="mut">⏳ ' + L10('Loading your profile…', 'بنحمّل البروفايل…') + '</p></div>';
+  if (JP.st === 'err') return '<div class="card"><div class="warn">⚠ ' + L10('Player profiles are not set up yet – ask the organiser to run the players SQL in Supabase.', 'بروفايلات اللاعيبة مش متفعلة – قول للمنظم يشغّل كود players في Supabase.') + '</div>' + btn('🔄', 'JP.st=\'\';render()', 'sm ghost') + '</div>';
+  if (JP.st === 'new' || JP.edit){ var p = JP.prof || {}, ph = JP.ph || p.photo || '';
+    return '<div class="card jprof"><h3>👤 ' + L10('Your player profile', 'بروفايل اللاعب') + '</h3>' +
+      '<div class="jph">' + (ph ? '<img src="' + esc(ph) + '" alt="">' : '<span>📷</span>') + btn(ph ? L10('Change photo', 'غيّر الصورة') : L10('Add your photo (required)', 'ضيف صورتك (إجباري)'), 'A.jPhoto()', ph ? 'sm ghost' : 'sm pri') + '</div>' +
+      fld(L10('Name everyone knows you by', 'اسمك اللي الناس عارفاك بيه'), '<input id="jpn" type="text" dir="auto" maxlength="40" value="' + esc(p.name || lsGet('pm_me_name', '') || '') + '">') +
+      fld(L10('Username (unique)', 'اسم المستخدم (مش متكرر)'), '<input id="jpu" type="text" dir="ltr" maxlength="20" autocapitalize="none" placeholder="islam_yousry" value="' + esc(p.username || '') + '">') +
+      '<p class="mut">' + L10('3–20 letters: a–z, 0–9, _ or .', '3–20 حرف: a–z و 0–9 و _ أو .') + '</p><div class="row">' + btn('💾 ' + L10('Save profile', 'احفظ'), 'A.jSave()', 'pri') + (JP.edit ? btn(L10('Cancel', 'إلغاء'), 'JP.edit=0;render()', 'ghost') : '') + '</div></div>'; }
+  return '';
+}
+var _vJoin23 = vJoin;
+vJoin = function(V){ var h = _vJoin23(V), m = (V && V.d) || {};
+  if (m.vm) { var j = h.indexOf('</div>', h.indexOf('<div class="mut">')); if (j > 0) h = h.slice(0, j) + ' <a class="lnk" href="' + esc(m.vm) + '" target="_blank" rel="noopener">🗺 ' + L10('Map', 'الخريطة') + '</a>' + h.slice(j); }
+  if (!m.req) return h;
+  var s0 = jAcc(), ai = h.indexOf('<div class="mut acch">'); if (ai >= 0 && !(s0 && s0.signedIn())){ var ae = h.indexOf('</div>', ai); if (ae > 0) h = h.slice(0, ai) + h.slice(ae + 6); }
+  var a = h.indexOf('id="jn"'); if (a < 0) return h; var st = h.lastIndexOf('<div class="card">', a), en = h.indexOf('<div class="card"><h3>', a); if (st < 0 || en < 0) return h;
+  var g = jGate(m), card;
+  if (g) card = g;
+  else { var p = JP.prof;
+    card = '<div class="card"><div class="jme">' + (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '') + '<div><b class="nt">' + esc(p.name) + '</b><div class="mut">@' + esc(p.username) + '</div></div>' + btn('✏️', 'JP.edit=1;render()', 'sm ghost') + '</div>' +
+      '<input id="jn" type="hidden" value="' + esc(jName(m, V)) + '">' +
+      fld('Your side', '<div class="seg" id="jside">' + [['L', 'Left'], ['R', 'Right'], ['F', 'Flexible']].map(function(o){ return '<button class="' + ((lsGet('pm_me_side', 'F')) === o[0] ? 'on' : '') + '" onclick="lsSet(\'pm_me_side\',\'' + o[0] + '\');render()">' + o[1] + '</button>'; }).join('') + '</div>') +
+      (m.conf ? '<div class="row big">' + btn('✅ Confirm I\'m coming', 'A.join(\'conf\')', 'pri') + '</div>' : '') +
+      '<div class="row big">' + btn('✅ I\'m in', 'A.join(\'in\')', m.conf ? '' : 'pri') + btn('❌ Drop out', 'A.join(\'out\')', 'danger') + '</div></div>'; }
+  return h.slice(0, st) + card + h.slice(en); };
+var _join23 = A.join;
+Object.assign(A, {
+  jAuth:function(up){ var s = jAcc(), e = (($('je') || {}).value || '').trim(), p = ($('jpw') || {}).value || '';
+    if (!s){ say('Sign-up needs the online database.'); return; } if (!validEmail(e) || p.length < 6 || p.length > 72){ say('Enter a valid email and a password of 6–72 characters'); return; }
+    (up ? s.signUp(e, p) : s.signIn(e, p)).then(function(){ if (!s.signedIn()){ say(L10('Account created. Confirm your email, then come back to this link and sign in.', 'الحساب اتعمل. أكّد الإيميل وبعدين ارجع للينك ده وسجّل دخول.')); return; } JP.st = ''; toast('Signed in'); render(); },
+      function(er){ say((up ? 'Could not create the account: ' : 'Sign-in failed: ') + (er && er.message || '')); }); },
+  jPhoto:function(){ pickPhoto(function(big, sm){ JP.ph = sm || big; JP.keep = { n:($('jpn') || {}).value, u:($('jpu') || {}).value }; render(); setTimeout(function(){ if (JP.keep){ if ($('jpn')) $('jpn').value = JP.keep.n || ''; if ($('jpu')) $('jpu').value = JP.keep.u || ''; JP.keep = null; } }, 30); }); },
+  jSave:function(){ var s = jAcc(); if (!s || !s.signedIn()) return; var n = cleanName(($('jpn') || {}).value || '').slice(0, 40), u = String(($('jpu') || {}).value || '').trim().toLowerCase().replace(/^@/, ''), ph = JP.ph || (JP.prof && JP.prof.photo) || '';
+    if (!n){ say(L10('Write your name', 'اكتب اسمك')); return; } if (!/^[a-z0-9_.]{3,20}$/.test(u)){ say(L10('Username: 3–20 letters a–z, 0–9, _ or .', 'اسم المستخدم: 3–20 حرف a–z و 0–9 و _ أو .')); return; }
+    if (!ph){ say(L10('Please add your photo so everyone knows you', 'ضيف صورتك عشان الكل يعرفك')); return; }
+    s.q('GET', 'players?username=eq.' + encodeURIComponent(u) + '&select=uid').then(function(a){ if (a && a[0] && a[0].uid !== s.uid()){ say(L10('This username is taken – choose another one', 'اسم المستخدم ده محجوز – اختار غيره')); return; }
+      return s.q('POST', 'players?on_conflict=uid', [{ uid:s.uid(), username:u, name:n, photo:ph, updated_at:new Date().toISOString() }], { Prefer:'resolution=merge-duplicates,return=minimal' }).then(function(){
+        JP.prof = { username:u, name:n, photo:ph }; JP.st = 'ok'; JP.edit = 0; JP.ph = ''; lsSet('pm_me_name', n); toast(L10('Profile saved', 'البروفايل اتحفظ')); render(); }); })
+      .catch(function(er){ var msg = String(er && er.message || ''); say(/duplicate|unique|409/i.test(msg) ? L10('This username is taken – choose another one', 'اسم المستخدم ده محجوز – اختار غيره') : 'Could not save: ' + msg); }); },
+  join:function(st){ var V = LIVEVIEW, m = (V && V.d) || {}; if (!m.req) return _join23.apply(A, arguments);
+    var s = jAcc(); if (!s || !s.signedIn() || !JP.prof){ say(L10('Sign in and complete your profile first', 'سجّل دخول وكمّل البروفايل الأول')); return; }
+    var p = JP.prof, n = cleanName(($('jn') || {}).value || p.name), k = normName(n), ok = lsGet('pm_me_ok', {}) || {}; ok[k] = 1; lsSet('pm_me_ok', ok);
+    var go = function(name){ if ($('jn')) $('jn').value = name; var db = V.db, orig = db.ibAdd, done = false;
+      db.ibAdd = function(c, kd, d){ db.ibAdd = orig; done = true; d.u = p.username; d.uid = s.uid(); d.ph = p.photo; return orig.call(db, c, kd, d); };
+      try { _join23.call(A, st); } finally { setTimeout(function(){ if (!done) db.ibAdd = orig; }, 50); } };
+    var onList = (m.list || []).some(function(x){ return normName(x) === k; }), mineBefore = (V.rows || []).some(function(r){ var d = r.data || r; return d && d.u === p.username; });
+    if (st === 'in' && onList && !mineBefore && n === p.name) dlgShow({ title:'👤 ' + n, msg:L10('There is already a “' + n + '” on the list. Is that you?', 'فيه «' + n + '» على القايمة. ده إنت؟'), ok:tr('Yes, that is me'), cancel:tr('No, I am someone else'),
+      onOk:function(){ go(n); }, onCancel:function(){ go(p.name + ' (@' + p.username + ')'); } });
+    else go(n); }
+});
+/* organiser side: sign-ups bring their photo + username */
+var _suApply23 = suApply;
+suApply = function(rows){ var ch = _suApply23(rows);
+  (rows || []).map(function(r){ return r && (r.data || r); }).forEach(function(d){ if (!d || !d.n || d.st === 'out') return; var n = cleanName(d.n);
+    if (d.u && R[n] && !R[n].u) R[n].u = String(d.u).slice(0, 20);
+    if (d.ph && /^data:image\/(png|jpe?g|webp);base64,/.test(d.ph) && d.ph.length < 200000 && !(X.pht || {})[n]) { try { setPhoto(n, d.ph, d.ph); } catch(e){} } });
+  return ch; };
 wrapActs(A); gateActs(A);
 
 /* ===== boot.js ===== */
