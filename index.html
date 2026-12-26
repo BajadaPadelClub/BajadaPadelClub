@@ -2080,7 +2080,7 @@ function vLog(){
   var ph = curPh(), mine = S.pre.map(function(p, i){ return [p, i]; }).filter(function(x){ return x[0].ph == null || x[0].ph === ph; });
   h += crd('📜 Logged matches (' + mine.length + ')', mine.length ? mine.map(function(x){ var p = x[0], i = x[1]; return '<div class="pre"><span class="tag">' + (p.rd == null ? 'before' : 'R' + (p.rd + 1)) + '</span> ' + teamH(p.t[0]) + ' <b>' + esc(scoreText(p.r)) + '</b> ' + teamH(p.t[1]) +
     ' <span class="acts">' + btn('Edit', 'A.logEdit(' + i + ')', 'sm ghost') + btn('✕', 'A.logDel(' + i + ')', 'sm danger') + '</span></div>'; }).join('') : '<p class="mut">Nothing logged yet.</p>');
-  var lst = stand(); h += crd('🏆 Ranking', standTable(lst) + rankNote(lst) + '<div class="row">' + btn('Copy ranking', 'A.copyRank()') + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()') + '</div>');
+  var lst = stand(); h += crd('🏆 Ranking', standTable(lst) + rankNote(lst) + '<div class="row">' + btn('Copy ranking', 'A.copyRank()') + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()') + btn('🖼 ' + L10('Schedule picture', 'صورة الجدول'), 'A.poster()', 'pri') + '</div>');
   return h;
 }
 
@@ -2134,7 +2134,7 @@ function vBoard(){
   h += scCard();
   if (canManage()) h += crd('📡 Live view & player pages', '<p class="mut">' + (BUILD === 'apk' ? 'Website version only.' : BUILD === 'web' ? 'Needs the online database.' : '') + '</p><div class="row">' + btn(S.liveOn ? '⏹ Stop' : '▶ Start', 'A.liveT()', S.liveOn ? 'danger' : 'pri') + btn('Copy link', 'A.copy(liveLink())') + btn('📺 Display link', 'A.copy(linkFor(\'disp\',{c:liveCode()}))', 'ghost') + '</div>' + (S.liveOn ? '<div id="qr" class="qr">' + qrSvg(liveLink()) + '</div>' +
     '<details class="sub"><summary>👤 ' + 'Player links' + '</summary><div class="row"><select id="plk">' + act().map(function(p){ return '<option value="' + esc(p.n) + '">' + esc(p.n) + '</option>'; }).join('') + '</select>' + btn('🔗 ' + tr('Copy link'), 'A.copy(meLink($(\'plk\').value))', 'sm') + btn('💬 WhatsApp', 'A.sendMe($(\'plk\').value)', 'sm') + '</div><div class="row">' + btn('📤 Send all links', 'A.sendAllMe()', 'sm') + '</div></details>' : ''));
-  h += crd('📤 Share results', '<div class="row">' + btn('🖼 Share results picture', 'A.shareRes()', 'pri') + btn('Copy ranking', 'A.copyRank()') + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()') + '</div>');
+  h += crd('📤 Share results', '<div class="row">' + btn('🖼 Share results picture', 'A.shareRes()', 'pri') + btn('Copy ranking', 'A.copyRank()') + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()') + btn('🖼 ' + L10('Schedule picture', 'صورة الجدول'), 'A.poster()', 'pri') + '</div>');
   return h;
 }
 function qrSvg(t){ try { if (typeof qrcode === 'undefined') return '<p class="mut">QR code library not loaded (offline). Use Copy link.</p>'; var q = qrcode(0, 'M'); q.addData(t); q.make(); return q.createSvgTag(4, 8); } catch(e){ return '<p class="mut">Link too long for a QR code. Use Copy link.</p>'; } }
@@ -7932,7 +7932,7 @@ suMeta = function(){ var m = _suMeta23(); m.vm = vmapOf(S.venue); m.req = S.suRe
 var _suCard23 = suCard;
 suCard = function(){ var h = _suCard23(), i = h.indexOf('</summary>'); if (i < 0) return h; i += 10;
   return h.slice(0, i) + '<label class="cb sureq"><input type="checkbox"' + (S.suReq === 0 ? '' : ' checked') + ' onchange="A.suReq(this.checked)"> 🔐 ' + L10('Players must sign in with a unique username + photo', 'اللاعب لازم يسجّل دخول باسم مستخدم مش متكرر + صورة') + '</label>' +
-    '<div class="row">' + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()', 'sm') + '</div>' + h.slice(i); };
+    '<div class="row">' + btn('📤 ' + L10('Share session', 'شارك الجلسة'), 'A.shareSess()', 'sm') + btn('🖼 ' + L10('Schedule picture', 'صورة الجدول'), 'A.poster()', 'sm') + '</div>' + h.slice(i); };
 /* ---------- late arrivals: catch up missed games (if agreed) ---------- */
 function cuLate(n, r, L){ if (!S.cu || !S.cu[n]) return false; if (S.joinR && S.joinR[n] != null && r < S.joinR[n]) return true;
   if (tMin(S.st) == null) return false; var a = relMin((S.arr || {})[n]); return a != null && rStart(r, L || genL()) < a; }
@@ -8048,6 +8048,101 @@ var V24_T = { tab:null, st:null };
   try { navGroups().forEach(function(g){ var ic = V24_IC[g[0]]; if (!ic) return; h = h.split('<span>' + g[1] + '</span><small><b>').join('<span>' + ic + '</span><small><b>'); }); } catch(e){}
   return h; }; })();
 try { document.addEventListener('animationend', function(e){ if (e.target && e.target.id === 'main') e.target.classList.remove('v24go', 'v24l', 'v24r'); }); } catch(e){}
+
+/* ================= v25: schedule poster (whole session on one picture, Bajada theme) ================= */
+function posterData(){
+  var rs = {}, rounds = [], C = 1, fx = S.fmt === 'fx', G = fx && S.grp && S.grp.length ? S.grp : [], gOf = {};
+  G.forEach(function(g, gi){ g.forEach(function(n){ gOf[n] = gi; }); });
+  S.M.forEach(function(m){ if (m.r == null || !m.t) return; if (!rs[m.r]){ rs[m.r] = []; rounds.push(m.r); } rs[m.r].push(m); C = Math.max(C, (m.c || 0) + 1); });
+  rounds.sort(function(a, b){ return a - b; });
+  var ents = fx ? (S.teams || []).map(function(t){ return t.n; }) : act().map(function(p){ return p.n; });
+  var rows = rounds.map(function(r){ var ms = rs[r].slice().sort(function(a, b){ return (a.c || 0) - (b.c || 0); }), on = {};
+    ms.forEach(function(m){ if (fx && m.e) m.e.forEach(function(x){ on[x] = 1; }); else m.t[0].concat(m.t[1]).forEach(function(n){ on[n] = 1; }); });
+    var rest = ents.filter(function(n){ return !on[n] && (fx || availAt(n, r)); });
+    var restTxt = rest.map(function(n){ return n + (G.length && gOf[n] != null ? ' (' + String.fromCharCode(65 + gOf[n]) + ')' : ''); }).join(' · ');
+    return { r:r, time:S.st ? fmtMin(rStart(r)) : '', lab:L10('ROUND ', 'جولة ') + (r + 1), ms:ms, rest:restTxt }; });
+  var ko = [];
+  if (G.length === 2 && (+S.adv || 2) === 2 && !S.M.some(function(m){ return m.ko || m.fin; })){
+    var last = rounds.length ? rounds[rounds.length - 1] + 1 : 0, L = genL(), t1 = S.st ? fmtMin(rStart(last, L)) : '', t2 = S.st ? fmtMin(rStart(last + 1, L)) : '';
+    ko.push({ time:t1, lab:L10('SEMI-FINALS', 'نص النهائي'), ms:[[L10('1st Group A', 'أول A'), L10('2nd Group B', 'تاني B')], [L10('1st Group B', 'أول B'), L10('2nd Group A', 'تاني A')]] });
+    ko.push({ time:t2, lab:L10('FINAL', 'النهائي'), ms:[[L10('Winner SF1', 'الفايز 1'), L10('Winner SF2', 'الفايز 2')]] }); }
+  return { C:C, G:G, gOf:gOf, fx:fx, rows:rows, ko:ko, ents:ents };
+}
+function posterSummary(d){ var sc = S.scoring || {}, bits = [];
+  if (d.fx) bits.push(d.ents.length + ' ' + L10('teams', 'فرق')); else bits.push(d.ents.length + ' ' + L10('players', 'لاعب'));
+  if (d.G.length) bits.push(d.G.length + ' ' + L10('groups', 'مجموعات')); else bits.push(FMTS[S.fmt] || '');
+  bits.push(d.C + ' ' + (d.C > 1 ? L10('courts', 'ملاعب') : L10('court', 'ملعب')));
+  bits.push(sc.mode === 'tm' ? genL() + L10('-min matches', ' دقيقة للماتش') : L10('first to ', 'لحد ') + (sc.gps || 6));
+  return bits.filter(Boolean).join(' · '); }
+function schedPoster(){
+  if (!S.M.length){ say(L10('Make the schedule first', 'اعمل الجدول الأول')); return; }
+  var d = posterData(), ar = UI.lang === 'ar', C = d.C, W = Math.max(1080, 200 + C * 250), PAD = 48, colX = 200, colW = (W - PAD - colX) / C;
+  var NAVY = '#09152B', ACC = '#2878FF', LIME = '#C4FF36', BG = '#F5F6F8', CARD = '#FFFFFF', TX = '#0B1220', MUT = '#5B6474', BD = '#E4E7EC', GC = ['#2878FF', '#7C4DDB', '#0EA5A4', '#E4572E', '#D4A017', '#DB2777', '#16A34A', '#64748B'];
+  var FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif';
+  /* layout height */
+  var headH = 190, y0 = headH + 36, gH = 0, gCols = 2;
+  if (d.G.length){ var maxN = Math.max.apply(null, d.G.map(function(g){ return g.length; })); gH = Math.ceil(d.G.length / gCols) * (64 + maxN * 38 + 24); }
+  else { var pc = W >= 1300 ? 5 : 4; gH = 64 + Math.ceil(d.ents.length / pc) * 36 + 30; }
+  var rowH = function(rw){ return 118 + (rw.rest ? 30 : 0); };
+  var bodyH = 70 + 54 + d.rows.reduce(function(s, rw){ return s + rowH(rw) + 12; }, 0) + d.ko.reduce(function(s){ return s + 106; }, 0) + 70;
+  var H = y0 + gH + bodyH, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  var font = function(w, s){ x.font = w + ' ' + s + 'px ' + FONT; };
+  var rr = function(X, Y, w, h, r, fill, stroke){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); if (fill){ x.fillStyle = fill; x.fill(); } if (stroke){ x.strokeStyle = stroke; x.lineWidth = 1.5; x.stroke(); } };
+  var fit = function(t, maxW, w, s, min){ t = String(t || ''); var z = s; font(w, z); while (x.measureText(t).width > maxW && z > (min || 14)){ z--; font(w, z); } if (x.measureText(t).width > maxW){ while (t.length > 1 && x.measureText(t + '…').width > maxW) t = t.slice(0, -1); t += '…'; } return t; };
+  var draw = function(logo){
+    x.fillStyle = BG; x.fillRect(0, 0, W, H);
+    /* header */
+    x.fillStyle = NAVY; x.fillRect(0, 0, W, headH);
+    x.strokeStyle = 'rgba(40,120,255,.12)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W * 0.62, 0); x.lineTo(W * 0.8, headH); x.moveTo(W * 0.72, 0); x.lineTo(W * 0.68, headH); x.stroke();
+    x.fillStyle = LIME; x.fillRect(0, headH - 6, W, 6);
+    var lx = PAD; if (logo){ x.drawImage(logo, PAD, 28, 128, 128); lx = PAD + 144; }
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    font('800', 30); x.fillStyle = '#FFFFFF'; x.fillText('BAJADA', lx, 88); font('700', 15); x.fillStyle = LIME; x.fillText('PADEL CLUB', lx + 2, 112);
+    x.textAlign = 'right'; var rx = W - PAD, tw = W - lx - 220;
+    x.fillStyle = '#FFFFFF'; x.fillText(fit(S.title || L10('Padel session', 'جلسة بادل'), tw, '800', 40, 22), rx, 74);
+    var when = [S.date ? new Date(S.date + 'T12:00').toLocaleDateString(ar ? 'ar-EG' : 'en-GB', { weekday:'short', day:'numeric', month:'short', year:'numeric' }) : '', S.st ? S.st + (S.et ? ' – ' + S.et : '') : '', S.venue || ''].filter(Boolean).join(' · ');
+    x.fillStyle = '#C9D3E6'; x.fillText(fit(when, tw, '500', 22, 14), rx, 108);
+    x.fillText(fit(posterSummary(d), tw, '500', 20, 13), rx, 140); x.textAlign = 'left';
+    /* groups or players */
+    var y = y0;
+    if (d.G.length){ var gw = (W - PAD * 2 - 28) / gCols, maxN = Math.max.apply(null, d.G.map(function(g){ return g.length; })), gh = 64 + maxN * 38 + 8;
+      d.G.forEach(function(g, gi){ var gx = PAD + (gi % gCols) * (gw + 28), gy = y + Math.floor(gi / gCols) * (gh + 24), col = GC[gi % GC.length];
+        rr(gx, gy, gw, gh, 16, CARD, BD); x.save(); rr(gx, gy, gw, 52, 16); x.clip(); x.fillStyle = col; x.fillRect(gx, gy, gw, 52); x.restore();
+        font('800', 22); x.fillStyle = '#FFF'; x.fillText(L10('GROUP ', 'مجموعة ') + String.fromCharCode(65 + gi), gx + 18, gy + 35);
+        g.forEach(function(n, k){ var ly = gy + 52 + 34 + k * 38; font('700', 18); x.fillStyle = MUT; x.fillText(String.fromCharCode(65 + gi) + (k + 1), gx + 18, ly); x.fillStyle = TX; x.fillText(fit(n, gw - 80, '500', 21, 14), gx + 62, ly); }); });
+      y += gH; }
+    else { var pc = W >= 1300 ? 5 : 4, pw = (W - PAD * 2) / pc, ph = 64 + Math.ceil(d.ents.length / pc) * 36;
+      rr(PAD, y, W - PAD * 2, ph, 16, CARD, BD); font('800', 20); x.fillStyle = TX; x.fillText(L10('PLAYERS', 'اللاعيبة') + ' · ' + d.ents.length, PAD + 18, y + 38);
+      d.ents.forEach(function(n, k){ var px = PAD + 18 + (k % pc) * pw, py = y + 78 + Math.floor(k / pc) * 36, a = (S.arr || {})[n], dp = (S.dep || {})[n];
+        font('700', 15); x.fillStyle = ACC; x.fillText(String(k + 1), px, py); x.fillStyle = TX;
+        x.fillText(fit(n + (a ? ' (' + L10('from ', 'من ') + a + ')' : '') + (dp ? ' (' + L10('till ', 'لحد ') + dp + ')' : ''), pw - 40, '500', 19, 13), px + 28, py); });
+      y += ph + 30; }
+    /* schedule */
+    font('900', 30); x.fillStyle = TX; x.fillText(L10('MATCH SCHEDULE', 'جدول الماتشات'), PAD, y + 34); y += 56;
+    rr(PAD, y, W - PAD * 2, 46, 12, NAVY); font('800', 16); x.fillStyle = LIME; x.fillText(L10('TIME', 'الوقت'), PAD + 18, y + 29);
+    x.fillStyle = '#FFF'; for (var ci = 0; ci < C; ci++) x.fillText(L10('COURT ', 'ملعب ') + (ci + 1), PAD + colX - 30 + ci * colW + 18, y + 29);
+    y += 58;
+    var cell = function(cx, cy, a, b, col, sc){ x.fillStyle = col; x.fillRect(cx, cy, 4, 74); var mw = colW - 34;
+      x.fillStyle = TX; x.fillText(fit(a, mw, '700', 19, 12), cx + 14, cy + 22); font('500', 14); x.fillStyle = MUT; x.fillText(sc ? 'vs  ' + sc : 'vs', cx + 14, cy + 44);
+      x.fillStyle = TX; x.fillText(fit(b, mw, '700', 19, 12), cx + 14, cy + 68); };
+    d.rows.forEach(function(rw, i){ var h = rowH(rw); rr(PAD, y, W - PAD * 2, h, 14, i % 2 ? CARD : '#EEF1F6', BD);
+      font('800', 28); x.fillStyle = TX; x.fillText(rw.time || ('R' + (rw.r + 1)), PAD + 18, y + 50); font('700', 12); x.fillStyle = MUT; x.fillText(rw.lab, PAD + 18, y + 72);
+      if ((S.rdone || {})[rw.r]){ font('700', 12); x.fillStyle = '#16A34A'; x.fillText('✓ ' + L10('DONE', 'خلصت'), PAD + 18, y + 92); }
+      rw.ms.forEach(function(m){ var cx = PAD + colX - 30 + (m.c || 0) * colW, gi = d.fx && m.e ? d.gOf[m.e[0]] : null, col = gi != null ? GC[gi % GC.length] : ACC, s = hasScore(S.res[m.id]) ? scoreText(S.res[m.id]) : '';
+        cell(cx, y + 18, m.t[0].join(' & '), m.t[1].join(' & '), col, s); });
+      if (rw.rest){ font('500', 15); x.fillStyle = MUT; x.fillText(fit(L10('Resting: ', 'راحة: ') + rw.rest, W - PAD * 2 - colX + 10, '500', 15, 11), PAD + colX - 30, y + h - 16); }
+      y += h + 12; });
+    d.ko.forEach(function(k, i){ rr(PAD, y, W - PAD * 2, 94, 14, (d.rows.length + i) % 2 ? CARD : '#EEF1F6', BD);
+      font('800', 28); x.fillStyle = TX; x.fillText(k.time || '', PAD + 18, y + 46); font('700', 12); x.fillStyle = MUT; x.fillText(k.lab, PAD + 18, y + 68);
+      var start = Math.max(0, Math.floor((C - k.ms.length) / 2)); k.ms.forEach(function(p, j){ cell(PAD + colX - 30 + (start + j) * colW, y + 10, p[0], p[1], '#D4A017', ''); }); y += 106; });
+    /* footer */
+    font('500', 16); x.fillStyle = MUT; var note = d.G.length ? L10('Top ' + (+S.adv || 2) + ' in each group go to the knockouts.', 'أول ' + (+S.adv || 2) + ' من كل مجموعة يطلعوا للأدوار الإقصائية.') + ' ' : '';
+    x.fillText(fit(note + L10('Made with Bajada Padel Club', 'معمول بـ Bajada Padel Club'), W - PAD * 2, '500', 16, 11), PAD, y + 30);
+    showImage(c, (S.title || 'schedule').replace(/[^\w\u0600-\u06FF -]+/g, '').trim().replace(/\s+/g, '-') + '-schedule.png'); };
+  var src = (typeof BAJADA_MASCOT !== 'undefined' && BAJADA_MASCOT) || LOGO, im = new Image(); im.onload = function(){ draw(im); }; im.onerror = function(){ draw(null); }; im.src = src;
+}
+Object.assign(A, { poster:function(){ schedPoster(); } });
+wrapActs(A); gateActs(A);
 
 /* ===== boot.js ===== */
 function boot(){ if (window.X3_FRAMED) return;
