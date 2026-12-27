@@ -1,4 +1,4 @@
-## X3 Padel Club website
+## Bajada Padel Club website
 
 ### Files on GitHub
 | File | Purpose |
