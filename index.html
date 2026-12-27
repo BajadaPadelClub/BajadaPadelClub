@@ -10513,6 +10513,63 @@ cardBase = function(c, title, sub, logo){ var x = c.getContext('2d'), W = c.widt
   if (logo){ x.save(); psRR(x, 48, 44, 96, 96, 22); x.clip(); x.drawImage(logo, 48, 44, 96, 96); x.restore(); }
   x.textAlign = 'left'; x.fillStyle = acc; x.font = '800 40px ' + PF; x.fillText(brandName(), 164, 92); x.fillStyle = 'rgba(255,255,255,.65)'; x.font = '600 24px ' + PF; x.fillText(L10('Padel Session Manager', 'منظّم جلسات البادل'), 164, 128);
   x.fillStyle = '#fff'; x.font = '900 52px ' + PF; x.fillText(title, 48, 222); x.fillStyle = acc; x.font = '700 28px ' + PF; x.fillText(sub || '', 48, 264); x.font = '24px ' + PF; return x; };
+/* ================= v35: step-back inside every tab + league screens (list → create / season) ================= */
+LV.scr = LV.scr || 'home';
+navKey = function(){ try { return JSON.stringify([UI.tab, UI.tab === 'owner' ? OWN.sec : '']); } catch(e){ return String(UI.tab); } };
+navApply = function(k){ try { var a = JSON.parse(k); UI.tab = a[0]; if (a[0] === 'owner' && a[1]) OWN.sec = a[1]; } catch(e){ UI.tab = k; } };
+/* one step back inside the current tab: [label, action] or null */
+function navInner(){ var t = UI.tab;
+  if (typeof ARCH !== 'undefined' && ARCH) return [L10('Back to History', 'رجوع للأرشيف'), function(){ archClose(); }];
+  if (t === 'league'){
+    if (RUDRAFT) return [L10('Cancel these rules', 'إلغاء القواعد دي'), function(){ RUDRAFT = null; }];
+    if (LGUI.who) return [L10('Back to the ranking', 'رجوع للترتيب'), function(){ LGUI.who = ''; }];
+    if (LV.scr === 'new' && LG.length) return [L10('Cancel – back to seasons', 'إلغاء – رجوع للمواسم'), function(){ LV.scr = 'home'; }];
+    if (LV.scr === 'new') return [L10('Cancel', 'إلغاء'), function(){ LV.scr = 'home'; }];
+    if (LV.scr === 'season') return [L10('All seasons', 'كل المواسم'), function(){ LV.scr = 'home'; LGUI.who = ''; }]; }
+  if (t === 'history'){ if (HV.prof) return [L10('Back to History', 'رجوع للأرشيف'), function(){ HV.prof = ''; }]; if (HV.open) return [L10('Close session', 'اقفل الجلسة'), function(){ HV.open = ''; }]; }
+  if (t === 'owner'){ if (OWN.cid) return [L10('All clubs', 'كل الأندية'), function(){ OWN.cid = ''; }]; if (OWN.sec && OWN.sec !== 'clubs') return [L10('Owner home', 'رئيسية المالك'), function(){ OWN.sec = 'clubs'; }]; }
+  return null; }
+function navTabBack(){ if (!NAVH.length){ if (typeof goHome === 'function') goHome(); return; } NAVB = 1; navApply(NAVH.pop()); try { saveUI(); } catch(e){} render(); try { scrollTo(0, 0); } catch(e){} }
+function navStep(){ var f = navInner(); if (f){ NAVB = 1; f[1](); render(); try { scrollTo(0, 0); } catch(e){} return; } navTabBack(); }
+navBack = function(fromPop){ navStep(); };
+backBar = function(){ var ar = UI.lang === 'ar', arw = ar ? '→' : '←', inn = navInner(), prev = NAVH.length ? navLabel(NAVH[NAVH.length - 1]) : '', h = '<div class="bjback">';
+  if (inn) h += '<button type="button" class="bkbtn" onclick="navStep()"><span class="bkar">' + arw + '</span><span>' + esc(inn[0]) + '</span></button>';
+  h += '<button type="button" class="bkbtn' + (inn ? ' bk2' : '') + '" onclick="navTabBack()"><span class="bkar">' + (inn ? '↩' : arw) + '</span><span>' + esc(prev ? (inn ? L10('Previous tab', 'التاب السابق') + ' · ' + prev : L10('Back', 'رجوع') + ' · ' + prev) : L10('Home', 'الرئيسية')) + '</span></button>';
+  return h + '</div>'; };
+/* phone back gesture also steps inside the tab first */
+var NAVI = '';
+function innerKey(){ try { return JSON.stringify([UI.tab, LV.scr, !!RUDRAFT, LGUI.who, HV.prof, HV.open, OWN.cid, OWN.sec, typeof ARCH !== 'undefined' && ARCH ? 1 : 0]); } catch(e){ return ''; } }
+(function(){ var _r = render; render = function(){ var nb = NAVB, x = _r.apply(this, arguments);
+  try { if (!LIVEVIEW && !(typeof STARTUP !== 'undefined' && STARTUP)){ var k = innerKey(); if (NAVI && k !== NAVI && !nb && navInner()){ try { history.pushState({ bj:2 }, ''); NAVHASH = location.hash; } catch(e){} } NAVI = k; } } catch(e){}
+  return x; }; })();
+(function(){ try { var st = document.createElement('style'); st.textContent = '#main>.bjback{flex-wrap:wrap;gap:8px}.bkbtn.bk2{opacity:.85;font-weight:500}' +
+  '.lgl{display:grid;gap:10px}.lgi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--card)}.lgi b{font-size:16px}.lgi .acts{display:flex;gap:6px;flex-wrap:wrap}' +
+  '.lghd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}'; document.head.appendChild(st); } catch(e){} })();
+/* league tab: list of seasons → create screen / one season */
+(function(){ var _v = VIEWS.league; VIEWS.league = function(){
+  if (typeof proOK === 'function' && !proOK('league')) return _v.apply(this, arguments);
+  var can = canManage(); if (!LG.length && LV.scr === 'season') LV.scr = 'home'; if (LV.scr === 'season' && !LG.some(function(l){ return l.id === (LV.cur || S.lg); })) LV.scr = 'home';
+  if (LV.scr === 'new'){ var keep = LG, keepC = LV.cur, h; LG = []; LV.cur = ''; try { h = _v.apply(this, arguments); } finally { LG = keep; LV.cur = keepC; }
+    return crd('➕ ' + L10('New season', 'موسم جديد'), '<p class="mut">' + L10('Fill the form below, or type/paste your season rules and the app sets them up.', 'املا البيانات تحت، أو اكتب/الصق قواعد الموسم والتطبيق هيظبطها.') + '</p><div class="row">' + btn('✖ ' + L10('Cancel', 'إلغاء'), 'A.lgScr(\'home\')', 'ghost') + '</div>') + h; }
+  if (LV.scr === 'season'){ var L = curLeague(), out = _v.apply(this, arguments), i = out.indexOf('A.lgNew()');
+    if (i > 0){ var a = out.lastIndexOf('<details', out.lastIndexOf('Create a season', i)), b = out.indexOf('</details>', i); if (a > 0 && b > i) out = out.slice(0, a) + out.slice(b + 10); }
+    return crd('\uD83C\uDFC1 ' + esc(L ? L.name : ''), '<div class="lghd"><span class="mut">' + esc(L ? (L.roll ? L10('Rolling 52 weeks', '52 أسبوع متحركة') : (L.from || '…') + ' → ' + (L.to || '…')) : '') + '</span><div class="row">' +
+      btn((UI.lang === 'ar' ? '→ ' : '← ') + L10('All seasons', 'كل المواسم'), 'A.lgScr(\'home\')', 'sm ghost') + (can ? btn('\uD83D\uDDD1 ' + L10('Delete season', 'امسح الموسم'), 'A.lgDelId(' + jsq(L ? L.id : '') + ')', 'sm danger') : '') + '</div></div>') + out; }
+  var list = LG.map(function(L){ var n = 0; try { n = lgSessions(L).filter(function(hh){ return lgIn(L, hh); }).length; } catch(e){}
+    return '<div class="lgi"><div><b class="nt">' + esc(L.name) + '</b><div class="mut">' + esc(L.roll ? L10('Rolling 52 weeks', '52 أسبوع متحركة') : (L.from || '…') + ' → ' + (L.to || '…')) + ' · ' + n + ' ' + L10('tournaments', 'بطولات') + '</div></div><div class="acts">' +
+      btn(L10('Open', 'افتح'), 'A.lgOpen(' + jsq(L.id) + ')', 'sm pri') + (can ? btn('\uD83D\uDDD1', 'A.lgDelId(' + jsq(L.id) + ')', 'sm danger') : '') + '</div></div>'; }).join('');
+  return crd('\uD83C\uDFC1 ' + L10('Season leagues', 'مواسم الدوري'), (LG.length ? '<div class="lgl">' + list + '</div>' : '<p class="mut">' + L10('No seasons yet.', 'مفيش مواسم لسه.') + '</p>') + (can ? '<div class="row">' + btn('➕ ' + L10('New season', 'موسم جديد'), 'A.lgScr(\'new\')', 'pri') + '</div>' : '')); }; })();
+(function(){ var n0 = A.lgNew, r0 = A.ruSave, d0 = A.lgDel;
+  Object.assign(A, {
+    lgScr:function(s){ LV.scr = s === 'new' || s === 'season' ? s : 'home'; RUDRAFT = s === 'home' ? null : RUDRAFT; LGUI.who = ''; render(); try { scrollTo(0, 0); } catch(e){} },
+    lgOpen:function(id){ LV.cur = id; S.lg = id; saveS(); LV.scr = 'season'; LGUI.who = ''; render(); try { scrollTo(0, 0); } catch(e){} },
+    lgDelId:function(id){ if (!LG.some(function(l){ return l.id === id; })) return; LV.cur = id; S.lg = id; if (!ask(L10('Delete season ', 'تمسح موسم ') + (LG.filter(function(l){ return l.id === id; })[0] || {}).name + '?')) return;
+      LG = LG.filter(function(l){ return l.id !== id; }); LV.cur = ''; S.lg = ''; try { saveS(); } catch(e){} lsSet('pm_lgs', LG); try { var d = remote(); if (d) d.del('lg_' + id); } catch(e){} try { saveLG(); } catch(e){} LV.scr = 'home'; render(); toast(L10('Season deleted', 'الموسم اتمسح')); },
+    lgNew:function(){ var c = LG.length, x = n0.apply(this, arguments); if (LG.length > c){ LV.scr = 'season'; render(); } return x; },
+    ruSave:function(){ var c = LG.length, x = r0.apply(this, arguments); if (LG.length > c || (!RUDRAFT && LV.scr === 'new' && LG.length)){ LV.scr = 'season'; render(); } return x; },
+    lgDel:function(){ var x = d0.apply(this, arguments); if (!LG.some(function(l){ return l.id === (LV.cur || S.lg); })){ LV.scr = 'home'; render(); } return x; }
+  }); })();
+
 
 
 
