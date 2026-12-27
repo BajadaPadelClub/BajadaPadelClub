@@ -480,6 +480,7 @@ details.sub>summary{display:flex;align-items:center;gap:6px;min-height:40px;curs
 footer.bjfoot{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--mut);font-size:12.5px;padding:14px 12px calc(var(--navh,64px) + 18px)}footer.bjfoot img{width:20px;height:20px;border-radius:6px}footer.bjfoot b{color:var(--tx)}
 header.hd .t1{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:17px!important;max-width:100%}header.hd .t1 span{text-transform:none!important;letter-spacing:0!important;font-size:11.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vwth .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.vwsw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 10px}.vwsw .sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--bd);cursor:pointer;padding:0}.vwsw .sw.on{box-shadow:0 0 0 3px var(--tx)}
+.ftl{display:flex;flex-direction:column;gap:6px}.ftr{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--bd)}.ftr>span{min-width:0;flex:1 1 160px}.ftr select{flex:0 0 auto;max-width:100%}.seg.sm button{padding:6px 10px;font-size:13px}.rulel{margin:6px 0 10px;padding-inline-start:20px;line-height:1.6}.rulel li{margin:2px 0}
 </style>
 <script src="config.js"></script>
 <!-- SRI: add integrity="sha384-..." here (see SECURITY_REPORT.md: curl -s URL | openssl dgst -sha384 -binary | openssl base64 -A) -->
@@ -4940,7 +4941,7 @@ function vClub(){
     '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="Bajada Padel Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc((ACC.owner && ACC.owner.name) || 'Moghazy') + '">') + '</div>' +
     '<div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + '</div><details class="sub"><summary>' + 'Join an existing club' + '</summary>' + fld('Club code', '<input id="jc" type="text">') + '<div class="row">' + btn('Join club', 'A.clubJoinBtn()') + '</div></details>';
   else {
-    if (Date.now() - CLUBM.at > 15000){ CLUBM.at = Date.now(); SB.q('GET', 'members?club_id=eq.' + CLUB.id + '&select=user_id,email,name,role,status,fmts,want,created_at&order=created_at').then(function(a){ CLUBM.list = a || []; if (UI.tab === 'tools' && !STARTUP) safeRender(); }).catch(function(){}); }
+    if (Date.now() - CLUBM.at > 15000){ CLUBM.at = Date.now(); SB.q('GET', 'members?club_id=eq.' + CLUB.id + '&select=user_id,email,name,role,status,fmts,want,created_at&order=created_at').then(function(a){ CLUBM.list = a || []; if ((UI.tab === 'tools' || UI.tab === 'owner') && !STARTUP) safeRender(); }).catch(function(){}); }
     var link = clubInvite(), pend = CLUBM.list.filter(function(m){ return m.status === 'pending'; });
     h = '<div class="row">' + '<input id="cl_rn" type="text" dir="auto" value="' + esc(CLUB.name || '') + '" style="flex:1;min-width:160px">' + btn('✏️ Rename', 'A.clubRename()', 'sm') + '</div><div>' + 'Club code' + ': <b class="rcode sm">' + esc(CLUB.code || '…') + '</b></div>' +
       '<div class="row">' + btn('📤 Send invite on WhatsApp', 'A.clubInviteSend()', 'pri') + btn('Copy link', 'A.copy(clubInvite())', 'ghost') + btn('🔄', 'CLUBM.at=0;render()', 'sm ghost') + '</div>' +
@@ -5563,7 +5564,7 @@ function payPull(){
       if (X.paySeen[key]) return; X.paySeen[key] = 1; ch = 1; texts.push([x.ti, x.t].filter(Boolean).join(' – ')); });
     if (!ch) return; var ks = Object.keys(X.paySeen); if (ks.length > 400) ks.slice(0, ks.length - 400).forEach(function(z){ delete X.paySeen[z]; });
     var r2 = payProcess(texts, 'auto'); if (r2.auto) toast('💳 ' + r2.auto + ' ' + tr('payments matched automatically')); if (r2.q) toast('💳 ' + r2.q + ' ' + tr('payments need your check'));
-    if (UI.tab === 'tools' && !STARTUP) safeRender(); }); }).catch(function(){}); }
+    if ((UI.tab === 'tools' || UI.tab === 'owner') && !STARTUP) safeRender(); }); }).catch(function(){}); }
 function payCard(){ if (!proOK('pay')) return '<h4>⚡ ' + 'Match payments from messages' + '</h4><p class="mut">⭐ ' + 'This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.' + '</p>';
   var h = '<h4>⚡ ' + 'Match payments from messages' + '</h4><p class="mut">' + 'Paste InstaPay, Vodafone Cash or bank messages (one or many). Payments are matched by phone number or name and amount; anything unsure waits for your check.' + '</p>' +
     '<textarea id="payTxt" rows="4" dir="auto" placeholder="You have received EGP 150.00 from AHMED ALI via InstaPay"></textarea><div class="row">' + btn('📋 Paste', 'A.payPaste()', 'sm ghost') + btn('🔍 Match payments', 'A.payParse()', 'pri') + '</div>';
@@ -5754,7 +5755,7 @@ function vClub(){
     '<div class="grid2">' + fld('Club name', '<input id="cl_n" type="text" value="Bajada Padel Club">') + fld('Your name', '<input id="cl_me" type="text" value="' + esc((ACC.owner && ACC.owner.name) || 'Moghazy') + '">') + '</div>' +
     '<div class="row">' + btn('🏢 Create club', 'A.clubCreate()', 'pri') + '</div>';
   else {
-    if (Date.now() - CLUBM.at > 15000){ CLUBM.at = Date.now(); SB.q('GET', 'members?club_id=eq.' + CLUB.id + '&select=user_id,email,name,role,status,fmts,want,created_at&order=created_at').then(function(a){ CLUBM.list = a || []; if (UI.tab === 'tools' && !STARTUP) safeRender(); }).catch(function(){}); }
+    if (Date.now() - CLUBM.at > 15000){ CLUBM.at = Date.now(); SB.q('GET', 'members?club_id=eq.' + CLUB.id + '&select=user_id,email,name,role,status,fmts,want,created_at&order=created_at').then(function(a){ CLUBM.list = a || []; if ((UI.tab === 'tools' || UI.tab === 'owner') && !STARTUP) safeRender(); }).catch(function(){}); }
     var pend = CLUBM.list.filter(function(m){ return m.status === 'pending'; });
     h = (clubSwitchOpts() ? fld('Switch club', clubSwitchOpts()) : '') +
       '<details class="sub"><summary>🎨 ' + 'Name, type, logo & colour' + '</summary><div class="grid2">' + fld('Name', '<input id="br_n" type="text" dir="auto" value="' + esc(CLUB.name || '') + '">') + fld('Type', kindSel('br_k', CLUB.kind)) +
@@ -5781,7 +5782,7 @@ function vPlatform(){
   if (!ADMIN || BUILD !== 'web' || !SB || !SB.signedIn()) return '';
   if (Date.now() - PLAT.at > 15000){ PLAT.at = Date.now();
     Promise.all([SB.q('GET', 'clubs?select=id,name,code,kind,status,plan,created_at&order=created_at'), SB.q('GET', 'members?role=eq.owner&select=club_id,email,name')])
-      .then(function(a){ PLAT.list = a[0] || []; PLAT.mgr = a[1] || []; CLUBLIST = PLAT.list; if (UI.tab === 'tools' && !STARTUP) safeRender(); }).catch(function(){}); }
+      .then(function(a){ PLAT.list = a[0] || []; PLAT.mgr = a[1] || []; CLUBLIST = PLAT.list; if ((UI.tab === 'tools' || UI.tab === 'owner') && !STARTUP) safeRender(); }).catch(function(){}); }
   var pend = PLAT.list.filter(function(c){ return c.status === 'pending'; });
   var rows = PLAT.list.slice().sort(function(a, b){ return (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1); }).map(function(c){
     var mg = PLAT.mgr.filter(function(m){ return m.club_id === c.id; }).map(function(m){ return m.name || m.email; });
@@ -5792,8 +5793,8 @@ function vPlatform(){
       '<select onchange="A.setPlan(' + jsq(c.id) + ',this.value)">' + [['free', 'Free'], ['pro', '⭐ Pro']].map(function(o){ return '<option value="' + o[0] + '"' + ((c.plan || 'free') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>' + btn('👑 Set manager', 'A.adminMgr(' + jsq(c.id) + ')', 'sm') + (c.status === 'active' && !(CLUB && CLUB.id === c.id) ? btn('▶ Open', 'A.clubSwitch(' + jsq(c.id) + ')', 'sm ghost') : '') +
       btn('🗑', 'A.adminClub(' + jsq(c.id) + ',\'delete\')', 'sm danger') + '</div></div>'; }).join('');
   return crd('🌐 ' + 'Platform – all clubs', (pend.length ? '<div class="banner warn">⏳ ' + pend.length + ' ' + 'club requests waiting for you' + '</div>' : '') +
-    fld('Club plans', '<div class="seg"><button class="' + (!PLANS.enforce ? 'on' : '') + '" onclick="A.enforcePlans(0)">' + 'Everything free' + '</button><button class="' + (PLANS.enforce ? 'on' : '') + '" onclick="A.enforcePlans(1)">' + 'Pro features need Pro' + '</button></div>') + planFeatBox() + '<p class="mut">' + 'Only you see this. Approve new clubs, venues and communities, choose their managers and open any club. Managers approve their own members.' + '</p>' + rows +
-    '<details class="sub"><summary>➕ ' + 'Create a club, venue or community' + '</summary>' + vNewClub(true) + '</details>' + vAccounts());
+    '<p class="mut">' + 'Only you see this. Approve new clubs, venues and communities, choose their managers and open any club. Managers approve their own members.' + '</p>' + rows +
+    '<details class="sub"><summary>➕ ' + 'Create a club, venue or community' + '</summary>' + vNewClub(true) + '</details>');
 }
 
 /* ---------- venues ---------- */
@@ -5854,7 +5855,7 @@ function payPull(){
     (rows || []).forEach(function(r){ var x = r && (r.data || r); if (!x || x.k !== k) return; var key = String(r.at || x.at || '') + '|' + hash(String(x.t || '') + String(x.ti || ''));
       if (X.paySeen[key]) return; X.paySeen[key] = 1; ch = 1; texts.push([x.ti, x.t].filter(Boolean).join(' – ')); });
     if (!ch) return; var r2 = payProcess(texts, 'auto'); if (r2.auto) toast('💳 ' + r2.auto + ' ' + tr('payments matched automatically')); if (r2.q) toast('💳 ' + r2.q + ' ' + tr('payments need your check'));
-    if (UI.tab === 'tools' && !STARTUP) safeRender(); }); }).catch(function(){}); }
+    if ((UI.tab === 'tools' || UI.tab === 'owner') && !STARTUP) safeRender(); }); }).catch(function(){}); }
 function loadClubsPub(){ var c = cfgDB(); if (!c) return; var hit = cacheGet('clubs', 300000); if (hit){ CLUBS_PUB = hit; } supaDB({ url:c.url, key:c.key }).rpc('clubs_public').then(function(a){ CLUBS_PUB = Array.isArray(a) ? a : []; cacheSet('clubs', CLUBS_PUB); if (STARTUP) showStart(); }, function(){}); }
 
 /* ---------- actions ---------- */
@@ -6444,7 +6445,7 @@ function vLeague(){
 var ACCU = { list:[], at:0, q:'' };
 function vAccounts(){
   if (!ADMIN || !SB || !SB.signedIn()) return '';
-  if (Date.now() - ACCU.at > 20000){ ACCU.at = Date.now(); SB.rpc('admin_users').then(function(a){ ACCU.list = Array.isArray(a) ? a : []; if (UI.tab === 'tools' && !STARTUP) safeRender(); }).catch(function(e){ ACCU.err = e.message; }); }
+  if (Date.now() - ACCU.at > 20000){ ACCU.at = Date.now(); SB.rpc('admin_users').then(function(a){ ACCU.list = Array.isArray(a) ? a : []; if ((UI.tab === 'tools' || UI.tab === 'owner') && !STARTUP) safeRender(); }).catch(function(e){ ACCU.err = e.message; }); }
   var L = ACCU.list.filter(function(u){ return !ACCU.q || String(u.email || '').toLowerCase().indexOf(ACCU.q.toLowerCase()) >= 0; });
   return '<details class="sub"><summary>👤 ' + 'Accounts' + ' (' + ACCU.list.length + ')</summary>' + (ACCU.err ? '<p class="warn">' + esc(ACCU.err) + ' – ' + tr('Run the latest setup SQL in Supabase first.') + '</p>' : '') +
     '<input type="text" placeholder="🔍 email" value="' + esc(ACCU.q) + '" oninput="ACCU.q=this.value;clearTimeout(ACCU.t);ACCU.t=setTimeout(render,400)">' +
@@ -7823,6 +7824,183 @@ function rndWrap(r, ms, html){
   return foldCards(box.innerHTML, 'board', false, /(Pair statistics|Story cards|Live view|Score-entry|score entry|Vote|Share results)/i); }; })();
 
 
+/* ================= v30: custom season rules – type or paste the rules, the app turns them into points ================= */
+var RU_LV = /\blevel\s*([A-Z])\b|\bمستوى\s*([A-Z])\b/gi;
+function ruNum(s){ return String(s || '').replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
+function ruPlus(l){ var m = ruNum(l).match(/[+＋]\s*(\d+(?:\.\d+)?)/g) || []; return m.map(function(x){ return +x.replace(/[^\d.]/g, ''); }); }
+function rulesParse(text){
+  var T = ruNum(String(text || '')), lines = T.split(/\r?\n/).map(function(l){ return l.replace(/^[\s*•\-–·]+/, '').trim(); }).filter(Boolean);
+  var R = { on:1, src:String(text || ''), levels:[], part:0, win:{}, place:{}, dbl:null, clean:null, streak:[], joker:null, sep:0, tie:[], promo:null, prizes:[], weeks:0, jkMode:'top' }, asks = [], used = {}, m;
+  var lv = {}; (T.match(RU_LV) || []).forEach(function(x){ var k = x.replace(/.*\s/, '').toUpperCase(); lv[k] = 1; }); R.levels = Object.keys(lv).sort();
+  var order = (T.match(/\(\s*([A-Z])\s*\/\s*([A-Z])(?:\s*\/\s*([A-Z]))?\s*\)/) || []).slice(1).filter(Boolean);
+  var lvOf = function(l){ var a = []; l.replace(RU_LV, function(_, x, y){ a.push((x || y).toUpperCase()); }); return a; };
+  var isInstead = function(l){ return /بدل|instead|rather than/i.test(l); };
+  var isPlace = function(l){ return /(المركز|place|1st|2nd|3rd|first|second|third|مركز)/i.test(l) && !/(تصنيف|ranking|عدد المراكز|first places)/i.test(l); };
+  var sec = '';
+  lines.forEach(function(l, i){ var p = ruPlus(l), lvl = lvOf(l);
+    if (/^[^\w\u0600-\u06FF]*\d+\s*[.)\-]\s/.test(l) || /^#+\s/.test(l)) sec = /(جوكر|joker)/i.test(l) ? 'jk' : /(مضاعف|ضعف|double|[×x]\s*2)/i.test(l) ? 'dbl' : /(نظيف|clean)/i.test(l) ? 'cl' : /(متتالي|consecutive|streak)/i.test(l) ? 'st' : '';
+    if (sec === 'jk' && !/(جوكر|joker)/i.test(l)){ used[i] = 1; R.joker = R.joker || { per:1, mult:2, on:['part', 'win', 'place'], bonus:0 }; if ((m = l.match(/[×x]\s*(\d+)/i))) R.joker.mult = +m[1];
+      if (/(يضاعف|doubles?|multipl)/i.test(l)){ var on = []; if (/(المشاركة|particip)/i.test(l)) on.push('part'); if (/(الفوز|win)/i.test(l)) on.push('win'); if (/(المركز|place)/i.test(l)) on.push('place'); if (on.length) R.joker.on = on; }
+      if (/(لا يشمل|not include|excludes?).*(بونص|bonus)/i.test(l)) R.joker.bonus = 0; return; }
+    if (/(\d+)\s*(weeks?|أسابيع|اسابيع|أسبوع)/i.test(l)) { R.weeks = +l.match(/(\d+)\s*(weeks?|أسابيع|اسابيع|أسبوع)/i)[1]; used[i] = 1; }
+    if (/🥇|🏆|champion|بطل|prize|جائزة/i.test(l) && lvl.length && !p.length){ R.prizes.push({ lvl:lvl[0], txt:l.replace(/^[🥇🏆\s]+/, '') }); used[i] = 1; return; }
+    if (isInstead(l)){ used[i] = 1; return; }
+    if (/(جوكر|joker)/i.test(l)){ R.joker = R.joker || { per:1, mult:2, on:['part', 'win', 'place'], bonus:0 }; used[i] = 1;
+      if ((m = l.match(/[×x]\s*(\d+)/i))) R.joker.mult = +m[1]; if (/(لا يشمل|not include|excludes?|without).*(بونص|bonus)/i.test(l)) R.joker.bonus = 0; if (/(واحد|one|1)\b/i.test(l) && /(لكل لاعب|per player|each player)/i.test(l)) R.joker.per = 1; return; }
+    if (/(نظيف|clean|without losing|دون خسارة|بدون خسارة)/i.test(l) && p.length){ R.clean = R.clean || { pts:p[0], wo:0 }; R.clean.pts = p[0]; used[i] = 1; return; }
+    if (/(انسحاب|withdraw|walk-?over|retire)/i.test(l) && R.clean){ R.clean.wo = 0; used[i] = 1; return; }
+    if (/(متتالي|consecutive|in a row|back-to-back|streak|سلسلة)/i.test(l)){ used[i] = 1; if (!p.length) return; var n = /(بطولتين|two|\b2\b)/i.test(l) ? 2 : (m = l.match(/(\d+)\s*(بطولات|tournaments?|in a row)/i)) ? +m[1] : /(ثلاث|three|\b3\b)/i.test(l) ? 3 : 0;
+      if (!n){ m = l.match(/بـ\s*(\d+)/); n = m ? +m[1] : R.streak.length + 2; } R.streak.push({ n:n, pts:p[0], total:/(إجمال|اجمال|total|in total)/i.test(l) ? 1 : 0 }); return; }
+    if (/(مضاعف|ضعف|double|[×x]\s*2\b)/i.test(l) && !p.length){ R.dbl = R.dbl || { mult:2, cats:{}, on:['part', 'win'], age:16 }; used[i] = 1;
+      if ((m = l.match(/[×x]\s*(\d+)/i))) R.dbl.mult = +m[1];
+      if (/(السيدات|سيدات|women|ladies|female|girls)/i.test(l)) R.dbl.cats.w = 1;
+      if (/(الناشئ|ناشئ|junior|under\s*\d+|u\s?\d{2}|تحت\s*\d+)/i.test(l)){ R.dbl.cats.u = 1; if ((m = l.match(/(?:under|تحت|u)\s*(\d{1,2})/i))) R.dbl.age = +m[1]; }
+      if (/(مختلط|mixed)/i.test(l)) R.dbl.cats.mx = 1;
+      if (/(مركز|place|placement)/i.test(l) && R.dbl.on.indexOf('place') < 0) R.dbl.on.push('place'); return; }
+    if (/(تصنيف مستقل|ranking (for|per) each level|separate ranking|each level|لكل مستوى)/i.test(l)){ R.sep = 1; used[i] = 1; return; }
+    if (/(تساوي|tie|tied|equal points)/i.test(l)){ used[i] = 1; var parts = l.split(/←|->|→|>|,|،|then/); parts.forEach(function(x){
+        if (/(المراكز الأولى|first places|1st places|tournament wins|مراكز أولى)/i.test(x)) R.tie.push('firsts'); else if (/(المباريات الفائزة|الماتشات|matches won|match wins|wins)/i.test(x)) R.tie.push('wins'); else if (/(المشاركات|participations|played|appearances)/i.test(x)) R.tie.push('played'); else if (/(فارق|difference|gd)/i.test(x)) R.tie.push('gd'); }); return; }
+    if (/(يتأهل|promot|qualif|انتقال|move up)/i.test(l)){ used[i] = 1; var lv2 = lvOf(l), tn = (m = l.match(/(?:top|best|أفضل)\s*(\d+)/i)) ? +m[1] : /(اثنين|two)/i.test(l) ? 2 : /(ثلاث|three)/i.test(l) ? 3 : 1; R.promo = { from:lv2[0] || '', to:lv2[1] || '', top:tn }; return; }
+    if (!p.length) return;
+    if (isPlace(l)){ var lb = l.split(/[:：=]/)[0], k = /(الأول|الاول|first|1st|winner|البطل)/i.test(lb) ? 0 : /(الثاني|second|2nd|runner)/i.test(lb) ? 1 : /(الثالث|third|3rd)/i.test(lb) ? 2 : /(الرابع|fourth|4th)/i.test(lb) ? 3 : /(الخامس|fifth|5th)/i.test(lb) ? 4 : (m = lb.match(/\b(\d{1,2})\s*(st|nd|rd|th)?\b/i)) ? +m[1] - 1 : -1; if (k < 0) return; used[i] = 1;
+      var keys = lvl.length ? lvl : p.length > 1 && order.length ? order : ['*']; p.forEach(function(v, j){ var key = keys[j] || keys[keys.length - 1]; (R.place[key] = R.place[key] || [])[k] = v; }); return; }
+    if (/(فوز|win|won|victory|كسب)/i.test(l)){ used[i] = 1; (lvl.length ? lvl : ['*']).forEach(function(k, j){ R.win[k] = p[j] != null ? p[j] : p[0]; }); return; }
+    if (/(مشارك|participat|taking part|playing|attend|حضور)/i.test(l)){ used[i] = 1; R.part = p[0]; return; }
+  });
+  Object.keys(R.place).forEach(function(k){ for (var j = 0; j < R.place[k].length; j++) if (R.place[k][j] == null) R.place[k][j] = 0; });
+  if (!R.tie.length) R.tie = ['firsts', 'wins', 'played']; if (R.levels.length > 1 && /(مستقل|separate|each level|لكل مستوى)/i.test(T)) R.sep = 1;
+  /* streak: "3 in a row = 10 in total" means the 3rd win adds the difference */
+  R.streak.sort(function(a, b){ return a.n - b.n; });
+  /* questions the organiser should answer */
+  lines.forEach(function(l, i){ if (!used[i] && ruPlus(l).length) asks.push({ k:'line', t:L10('I could not understand this line – it is not counted: ', 'مفهمتش السطر ده – مش هيتحسب: ') + l }); });
+  if (!R.part && !Object.keys(R.win).length && !Object.keys(R.place).length) asks.push({ k:'empty', t:L10('No points were found. Write lines like “Participation: +2”, “Each win: +3”, “1st place: +5”.', 'ملقيتش نقاط. اكتب سطور زي «المشاركة: +2»، «كل فوز: +3»، «المركز الأول: +5».') });
+  if (R.dbl && R.joker) asks.push({ k:'jk', t:L10('A player in a doubled group who also plays his Joker: multiply on top (×2 then ×2 = ×4) or not more than ×2?', 'لاعب من الفئات المضاعفة ولعب الجوكر: تتضرب فوق بعض (×2 ثم ×2 = ×4) ولا أقصى حاجة ×2؟') });
+  if (R.streak.length) asks.push({ k:'st', t:L10('Consecutive tournaments: a “win” here means finishing 1st. After the longest streak in the rules, no extra bonus is given – change it below if you want.', 'البطولات المتتالية: «الفوز» هنا يعني المركز الأول. بعد أطول سلسلة في القواعد مفيش بونص زيادة – غيّرها تحت لو حابب.') });
+  if (R.dbl && R.dbl.cats.u) asks.push({ k:'u', t:L10('Juniors cannot be detected automatically – tick them in “Players in special groups”.', 'الناشئين مش بيتعرفوا أوتوماتيك – علّم عليهم في «لاعيبة الفئات المميزة».') });
+  if (R.levels.length) asks.push({ k:'lv', t:L10('Choose the level (' + R.levels.join(' / ') + ') of every tournament in “Level & Joker of each tournament”.', 'اختار مستوى (' + R.levels.join(' / ') + ') كل بطولة في «مستوى وجوكر كل بطولة».') });
+  return { rules:R, asks:asks };
+}
+function ruLvls(L){ var r = L.rules || {}; return r.levels && r.levels.length ? r.levels : ['*']; }
+function ruCats(L, n, h){ var r = L.rules, d = r.dbl, pc = (L.pc || {})[n] || {}, c = {}; if (!d) return c;
+  var g = pc.g || (R[n] && R[n].g) || ''; if (d.cats.w && g === 'W') c.w = 1; if (d.cats.u && pc.u) c.u = 1;
+  if (d.cats.mx && h){ var ms = (h.ms || []).filter(function(m){ return m.a.indexOf(n) >= 0 || m.b.indexOf(n) >= 0; }), mx = 0;
+    ms.forEach(function(m){ var side = m.a.indexOf(n) >= 0 ? m.a : m.b, pt = side.filter(function(x){ return x !== n; })[0], g2 = ((L.pc || {})[pt] || {}).g || (R[pt] && R[pt].g) || ''; if (g && g2 && g !== g2) mx++; });
+    if (ms.length && mx * 2 >= ms.length) c.mx = 1; }
+  return c; }
+/* full points of one tournament for every player, with every part shown */
+function ruEvent(L, h){ var r = L.rules, e = (L.ev || {})[h.id] || {}, lvl = e.lvl || (r.levels.length === 1 ? r.levels[0] : '*'), st = sessStand(h), out2 = {}, jk = e.jk || [];
+  var wp = r.win[lvl] != null ? +r.win[lvl] : +(r.win['*'] || 0), plc = r.place[lvl] || r.place['*'] || [], cw = {};
+  if (r.clean) (h.ms || []).filter(function(m){ return !m.f; }).forEach(function(m){ var o = out(m.r, h.sc); if (!o || o.q || o.ret || (o.w !== 1 && o.w !== 2)) return; if ((o.w === 1 ? o.gb : o.ga) === 0 && (o.w === 1 ? o.ga : o.gb) > 0) (o.w === 1 ? m.a : m.b).forEach(function(n){ cw[n] = (cw[n] || 0) + 1; }); });
+  st.forEach(function(s){ var c = ruCats(L, s.n, h), dm = r.dbl && Object.keys(c).length ? +r.dbl.mult || 2 : 1, on = r.dbl ? r.dbl.on : [];
+    var part = +r.part || 0, win = s.w * wp, pl = plc[s.pl - 1] || 0;
+    if (dm > 1){ if (on.indexOf('part') >= 0) part *= dm; if (on.indexOf('win') >= 0) win *= dm; if (on.indexOf('place') >= 0) pl *= dm; }
+    var j = r.joker && jk.indexOf(s.n) >= 0, jm = j ? +r.joker.mult || 2 : 1; if (j && r.jkMode === 'cap' && dm > 1) jm = Math.max(1, jm / dm);
+    if (j){ if (r.joker.on.indexOf('part') >= 0) part *= jm; if (r.joker.on.indexOf('win') >= 0) win *= jm; if (r.joker.on.indexOf('place') >= 0) pl *= jm; }
+    var clean = r.clean ? (cw[s.n] || 0) * (+r.clean.pts || 0) : 0;
+    out2[s.n] = { lvl:lvl, place:s.pl, N:st.length, w:s.w, part:part, win:win, plc:pl, clean:clean, streak:0, cats:c, jk:j }; });
+  return out2; }
+function ruTable(L, lvl){
+  var r = L.rules, ses = lgSessions(L).filter(function(h){ return lgIn(L, h); }), rows = {}, race = [], series = {}, acc = {}, runs = {};
+  ses.forEach(function(h, si){ var ev = ruEvent(L, h);
+    Object.keys(ev).forEach(function(n){ var d = ev[n]; if (r.sep && lvl && lvl !== '*' && d.lvl !== lvl && d.lvl !== '*') return;
+      /* consecutive 1st places in tournaments this player played at the same level */
+      var key = n + '|' + d.lvl, run = runs[key] || 0; run = d.place === 1 ? run + 1 : 0; runs[key] = run;
+      if (run > 1 && r.streak.length){ var tier = r.streak.filter(function(t){ return t.n === run; })[0], prev = r.streak.filter(function(t){ return t.n === run - 1; })[0]; if (tier) d.streak = tier.total ? Math.max(0, tier.pts - (prev ? prev.pts : 0)) : tier.pts; }
+      var tot = Math.round((d.part + d.win + d.plc + d.clean + d.streak) * 10) / 10;
+      var x = rows[n] || (rows[n] = { n:n, s:0, best:99, w:0, d:0, l:0, gd:0, wins:0, pod:0, det:[], first:si });
+      x.s++; x.best = Math.min(x.best, d.place); x.w += d.w; if (d.place === 1) x.wins++; if (d.place <= 3) x.pod++;
+      x.det.push({ si:si, hid:h.id, name:h.name, date:h.date, place:d.place, N:d.N, plc:d.plc, std:d.win, pp:d.part, bon:d.clean + d.streak, jk:d.jk, cats:d.cats, tot:tot }); });
+    race.push({ h:h, w:'', cfg:{}, n:0 }); });
+  var list = Object.keys(rows).map(function(k){ var x = rows[k]; x.pts = Math.round(sum(x.det.map(function(d){ return d.tot; })) * 10) / 10; x.drop = 0; x.miss = 0; x.avgP = sum(x.det.map(function(d){ return d.place; })) / Math.max(1, x.det.length); return x; });
+  var tk = { firsts:function(a, b){ return b.wins - a.wins; }, wins:function(a, b){ return b.w - a.w; }, played:function(a, b){ return b.s - a.s; }, gd:function(a, b){ return b.gd - a.gd; } };
+  list.sort(function(a, b){ var v = b.pts - a.pts; for (var i = 0; !v && i < r.tie.length; i++) v = (tk[r.tie[i]] || function(){ return 0; })(a, b); return v; });
+  list.slice(0, 8).forEach(function(x){ series[x.n] = []; });
+  ses.forEach(function(h, si){ Object.keys(series).forEach(function(n){ var d = rows[n].det.filter(function(z){ return z.si === si; })[0]; acc[n] = (acc[n] || 0) + (d ? d.tot : 0); series[n].push(Math.round(acc[n] * 10) / 10); }); });
+  return { list:list, ses:ses, race:race, series:series, all:lgSessions(L) }; }
+(function(){ var _lt = leagueTable; leagueTable = function(L, side){ if (L && L.rules && L.rules.on){ var lv = ruLvls(L); return ruTable(L, L.rules.sep ? (lv.indexOf(LGUI.lvl) >= 0 ? LGUI.lvl : lv[0]) : ''); } return _lt(L, side); }; })();
+function ruSummary(r){ var b = [], L2 = function(k){ return k === '*' ? L10('all', 'الكل') : k; };
+  if (+r.part) b.push(L10('Taking part: +', 'المشاركة: +') + r.part);
+  Object.keys(r.win).forEach(function(k){ b.push(L10('Each match won', 'كل ماتش مكسوب') + (k !== '*' ? ' (Level ' + k + ')' : '') + ': +' + r.win[k]); });
+  Object.keys(r.place).forEach(function(k){ b.push(L10('Places', 'المراكز') + (k !== '*' ? ' (Level ' + k + ')' : '') + ': ' + r.place[k].map(function(v, i){ return (i + 1) + (i ? i === 1 ? 'nd' : i === 2 ? 'rd' : 'th' : 'st') + ' +' + v; }).join(' · ')); });
+  if (r.dbl) b.push('×' + r.dbl.mult + ' ' + L10('for ', 'لـ ') + [r.dbl.cats.w ? L10('women', 'السيدات') : '', r.dbl.cats.u ? L10('under ', 'تحت ') + r.dbl.age : '', r.dbl.cats.mx ? L10('mixed teams', 'الفرق المختلطة') : ''].filter(Boolean).join(', ') + ' – ' + L10('on ', 'على ') + r.dbl.on.map(function(x){ return { part:L10('taking part', 'المشاركة'), win:L10('wins', 'الفوز'), place:L10('places', 'المراكز') }[x]; }).join(' + '));
+  if (r.clean) b.push(L10('Clean win (opponent 0 games): +', 'فوز نظيف (الخصم 0): +') + r.clean.pts + (r.clean.wo ? '' : L10(' – not for walkovers', ' – مش في الانسحاب')));
+  r.streak.forEach(function(s){ b.push(s.n + ' ' + L10('tournament wins in a row', 'بطولات متتالية') + ': +' + s.pts + (s.total ? L10(' (in total)', ' (إجمالي)') : '')); });
+  if (r.joker) b.push('🃏 ' + L10('Joker: ', 'الجوكر: ') + r.joker.per + L10(' per player, ×', ' لكل لاعب، ×') + r.joker.mult + L10(' on ', ' على ') + r.joker.on.join(' + ') + (r.joker.bonus ? '' : L10(' (not bonuses)', ' (من غير البونص)')));
+  if (r.sep && r.levels.length > 1) b.push(L10('Separate ranking for each level: ', 'ترتيب منفصل لكل مستوى: ') + r.levels.join(' / '));
+  b.push(L10('Ties: ', 'التعادل: ') + r.tie.map(function(t){ return { firsts:L10('1st places', 'المراكز الأولى'), wins:L10('matches won', 'الماتشات المكسوبة'), played:L10('tournaments played', 'المشاركات'), gd:L10('game difference', 'فارق الجيمات') }[t]; }).join(' → '));
+  if (r.promo) b.push(L10('Top ', 'أفضل ') + r.promo.top + (r.promo.from ? ' (Level ' + r.promo.from + ')' : '') + L10(' are flagged for promotion', ' بيتعلّموا للترقية') + (r.promo.to ? ' → Level ' + r.promo.to : ''));
+  r.prizes.forEach(function(p){ b.push('🎁 ' + p.txt); });
+  return b; }
+var RUDRAFT = null;
+function ruCard(L){ var r = L && L.rules, can = canManage(), h = '';
+  if (RUDRAFT){ var d = RUDRAFT.rules;
+    h += '<div class="banner' + (RUDRAFT.asks.length ? ' warn' : '') + '">' + (RUDRAFT.asks.length ? '⚠️ ' + L10('Please check before saving:', 'راجع قبل الحفظ:') + '<ul>' + RUDRAFT.asks.map(function(a){ return '<li>' + esc(a.t) + '</li>'; }).join('') + '</ul>' : '✅ ' + L10('Every line was understood.', 'كل السطور اتفهمت.')) + '</div>' +
+      '<h4>' + L10('What the app understood', 'التطبيق فهم إيه') + '</h4><ul class="rulel">' + ruSummary(d).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<details class="sub" open><summary>✏️ ' + L10('Adjust', 'عدّل') + '</summary><div class="grid2">' +
+      fld(L10('Levels (comma)', 'المستويات (بفاصلة)'), '<input id="ru_lv" value="' + esc(d.levels.join(', ')) + '">') + fld(L10('Taking part', 'المشاركة'), '<input id="ru_pp" type="number" step="0.5" value="' + (+d.part || 0) + '">') +
+      ruLvls({ rules:d }).map(function(k){ return fld(L10('Win', 'الفوز') + (k !== '*' ? ' – ' + k : ''), '<input id="ru_w_' + k.replace('*', 'all') + '" type="number" step="0.5" value="' + (d.win[k] != null ? d.win[k] : d.win['*'] || 0) + '">') + fld(L10('Place points 1st, 2nd, 3rd…', 'نقاط المراكز 1، 2، 3…') + (k !== '*' ? ' – ' + k : ''), '<input id="ru_p_' + k.replace('*', 'all') + '" value="' + esc((d.place[k] || d.place['*'] || []).join(', ')) + '">'); }).join('') +
+      fld(L10('Clean-win bonus', 'بونص الفوز النظيف'), '<input id="ru_cl" type="number" value="' + (d.clean ? d.clean.pts : 0) + '">') + fld(L10('Streak bonus (2 in a row = pts, 3 = pts…)', 'بونص السلسلة (2 = نقاط، 3 = نقاط…)'), '<input id="ru_st" value="' + esc(d.streak.map(function(s){ return s.n + '=' + s.pts; }).join(', ')) + '" placeholder="2=5, 3=10">') +
+      fld(L10('Double points for (×)', 'مضاعفة النقاط (×)'), '<input id="ru_dm" type="number" min="1" value="' + (d.dbl ? d.dbl.mult : 1) + '">') +
+      fld(L10('Joker multiplier (0 = no joker)', 'معامل الجوكر (0 = مفيش)'), '<input id="ru_jk" type="number" min="0" value="' + (d.joker ? d.joker.mult : 0) + '">') + '</div>' +
+      '<div class="chips"><label class="chip"><input type="checkbox" id="ru_cw"' + (d.dbl && d.dbl.cats.w ? ' checked' : '') + '> ' + L10('Women ×', 'السيدات ×') + '</label><label class="chip"><input type="checkbox" id="ru_cu"' + (d.dbl && d.dbl.cats.u ? ' checked' : '') + '> ' + L10('Juniors ×', 'الناشئين ×') + '</label><label class="chip"><input type="checkbox" id="ru_cm"' + (d.dbl && d.dbl.cats.mx ? ' checked' : '') + '> ' + L10('Mixed teams ×', 'الفرق المختلطة ×') + '</label><label class="chip"><input type="checkbox" id="ru_sep"' + (d.sep ? ' checked' : '') + '> ' + L10('Separate ranking per level', 'ترتيب منفصل لكل مستوى') + '</label>' +
+      (d.joker && d.dbl ? '<label class="chip"><input type="checkbox" id="ru_jc"' + (d.jkMode === 'cap' ? ' checked' : '') + '> ' + L10('Joker + double = max ×2', 'الجوكر + المضاعفة = أقصى ×2') + '</label>' : '') + '</div></details>' +
+      '<div class="row">' + btn('💾 ' + L10('Use these rules', 'استخدم القواعد دي'), 'A.ruSave()', 'pri') + btn(L10('Cancel', 'إلغاء'), 'A.ruCancel()', 'ghost') + '</div>';
+    return crd('🧠 ' + L10('Season rules', 'قواعد الموسم'), h); }
+  if (r && r.on){ h += '<ul class="rulel">' + ruSummary(r).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (can) h += '<div class="row">' + btn('✏️ ' + L10('Change the rules', 'غيّر القواعد'), 'A.ruEdit()', 'sm') + btn(L10('Back to simple points', 'ارجع للنقاط العادية'), 'A.ruOff()', 'sm ghost') + '</div>';
+    if (can && r.dbl && (r.dbl.cats.u || r.dbl.cats.w || r.dbl.cats.mx)) h += ruPlayers(L);
+    return crd('🧠 ' + L10('Season rules', 'قواعد الموسم'), h); }
+  if (!can) return '';
+  return '<details class="card"><summary><b>🧠 ' + L10('Your own ranking system – just type it', 'نظام تصنيف خاص بيك – اكتبه بس') + '</b></summary><p class="mut">' + L10('Paste the season announcement (Arabic or English). The app reads the points, bonuses, multipliers, Joker, levels and tie-breaks, shows what it understood and asks about anything unclear.', 'الصق إعلان الموسم (عربي أو إنجليزي). التطبيق بيقرا النقاط والبونص والمضاعفة والجوكر والمستويات وكسر التعادل، ويوريك فهم إيه ويسألك عن أي حاجة مش واضحة.') + '</p>' +
+    '<textarea id="ru_txt" rows="8" dir="auto" placeholder="' + esc(L10('Participation: +2\nEach win in Level D: +2\nEach win in Level C: +3\n1st place (D / C): +5 / +8', 'المشاركة: +2\nكل فوز في Level D: +2\nكل فوز في Level C: +3\nالمركز الأول (D / C): +5 / +8')) + '"></textarea><div class="row">' + btn('🧠 ' + L10('Read the rules', 'اقرا القواعد'), 'A.ruRead()', 'pri') + '</div></details>'; }
+function ruPlayers(L){ var names = {}; lgSessions(L).forEach(function(h){ (h.ps || []).forEach(function(n){ names[n] = 1; }); }); var ns = Object.keys(names).sort(), pc = L.pc || {}, d = L.rules.dbl;
+  if (!ns.length) return '';
+  return '<details class="sub"><summary>👥 ' + L10('Players in special groups', 'لاعيبة الفئات المميزة') + '</summary><div class="tw"><table class="st"><thead><tr><th class="l">' + L10('Player', 'اللاعب') + '</th><th>' + L10('Woman', 'سيدة') + '</th>' + (d.cats.u ? '<th>' + L10('Under ', 'تحت ') + d.age + '</th>' : '') + '</tr></thead><tbody>' +
+    ns.map(function(n){ var p = pc[n] || {}, g = p.g || (R[n] && R[n].g) || ''; return '<tr><td class="l">' + esc(n) + '</td><td><input type="checkbox" aria-label="woman" ' + (g === 'W' ? 'checked ' : '') + 'onchange="A.ruPc(' + jsq(n) + ',\'g\',this.checked)"></td>' + (d.cats.u ? '<td><input type="checkbox" aria-label="junior" ' + (p.u ? 'checked ' : '') + 'onchange="A.ruPc(' + jsq(n) + ',\'u\',this.checked)"></td>' : '') + '</tr>'; }).join('') + '</tbody></table></div><p class="mut">' + L10('Mixed teams are found from the women ticked here (a man + a woman as partners).', 'الفرق المختلطة بتتعرف من السيدات اللي متعلّم عليهم هنا (راجل + ست شركاء).') + '</p></details>'; }
+function ruEvBox(L, hh){ var r = L.rules; if (!r || !r.on) return ''; var e = (L.ev || {})[hh.id] || {}, lv = r.levels, h = '<div class="row">';
+  if (lv.length) h += '<label class="mut">' + L10('Level', 'المستوى') + ' <select onchange="A.ruEv(' + jsq(hh.id) + ',\'lvl\',this.value)"><option value="">–</option>' + lv.map(function(k){ return '<option' + (e.lvl === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label>';
+  if (r.joker) h += '<details class="sub"><summary>🃏 ' + L10('Jokers played', 'الجوكر') + ((e.jk || []).length ? ' (' + e.jk.length + ')' : '') + '</summary><div class="chips">' + (hh.ps || []).map(function(n){ var used = ruJkUsed(L, n, hh.id), on = (e.jk || []).indexOf(n) >= 0;
+      return '<label class="chip"><input type="checkbox"' + (on ? ' checked' : '') + (used && !on ? ' disabled' : '') + ' onchange="A.ruJk(' + jsq(hh.id) + ',' + jsq(n) + ',this.checked)"> ' + esc(n) + (used && !on ? ' ✓' : '') + '</label>'; }).join('') + '</div><p class="mut">' + L10('Only players who told the organiser before the start. ✓ = Joker already used this season.', 'بس اللي بلّغ المنظم قبل البداية. ✓ = استخدم الجوكر قبل كده في الموسم.') + '</p></details>';
+  return h + '</div>'; }
+function ruJkUsed(L, n, except){ var per = L.rules.joker ? +L.rules.joker.per || 1 : 0, c = 0; Object.keys(L.ev || {}).forEach(function(k){ if (k !== except && ((L.ev[k] || {}).jk || []).indexOf(n) >= 0) c++; }); return c >= per; }
+function ruRead(){ var r = RUDRAFT.rules, v = function(id){ return (($(id) || {}).value || '').trim(); }, ck = function(id){ return !!($(id) || {}).checked; };
+  if (!$('ru_pp')) return r;
+  r.levels = v('ru_lv').split(/[,،\s]+/).map(function(x){ return x.toUpperCase(); }).filter(function(x){ return /^[A-Z0-9]{1,3}$/.test(x); });
+  r.part = +v('ru_pp') || 0; var nw = {}, np = {};
+  (r.levels.length ? r.levels : ['*']).forEach(function(k){ var id = k.replace('*', 'all'); if ($('ru_w_' + id)) nw[k] = +v('ru_w_' + id) || 0; else nw[k] = r.win[k] || r.win['*'] || 0;
+    var pl = $('ru_p_' + id) ? v('ru_p_' + id) : (r.place[k] || r.place['*'] || []).join(','); np[k] = ruNum(pl).split(/[,،\s]+/).filter(Boolean).map(Number).filter(function(x){ return !isNaN(x); }); });
+  r.win = nw; r.place = np;
+  var cl = +v('ru_cl') || 0; r.clean = cl ? { pts:cl, wo:0 } : null;
+  r.streak = v('ru_st').split(/[,،]+/).map(function(x){ var m = ruNum(x).match(/(\d+)\s*[=:]\s*(\d+(?:\.\d+)?)/); return m ? { n:+m[1], pts:+m[2], total:1 } : null; }).filter(Boolean).sort(function(a, b){ return a.n - b.n; });
+  var dm = +v('ru_dm') || 1, cats = { w:ck('ru_cw') ? 1 : 0, u:ck('ru_cu') ? 1 : 0, mx:ck('ru_cm') ? 1 : 0 }; Object.keys(cats).forEach(function(k){ if (!cats[k]) delete cats[k]; });
+  r.dbl = dm > 1 && Object.keys(cats).length ? { mult:dm, cats:cats, on:r.dbl ? r.dbl.on : ['part', 'win'], age:r.dbl ? r.dbl.age : 16 } : null;
+  var jm = +v('ru_jk') || 0; r.joker = jm > 1 ? { per:r.joker ? r.joker.per : 1, mult:jm, on:r.joker ? r.joker.on : ['part', 'win', 'place'], bonus:0 } : null;
+  r.sep = ck('ru_sep') ? 1 : 0; r.jkMode = ck('ru_jc') ? 'cap' : 'top'; return r; }
+Object.assign(A, {
+  ruRead:function(){ var t = (($('ru_txt') || {}).value || '').trim(); if (!t){ say(L10('Paste or type the rules first.', 'الصق أو اكتب القواعد الأول.')); return; } if (t.length > 8000){ say(L10('The text is too long (max 8000 characters).', 'النص طويل قوي (أقصى 8000 حرف).')); return; }
+    var L = curLeague(); RUDRAFT = rulesParse(t); RUDRAFT.make = !L; if (!L){ var nm = (t.split(/\r?\n/).filter(function(x){ return /[A-Za-z\u0600-\u06FF]{3}/.test(x); })[0] || 'Season').replace(/[|*#]/g, ' ').trim().slice(0, 60); RUDRAFT.name = nm.replace(/\s+/g, ' ').trim(); } render(); },
+  ruEdit:function(){ var L = curLeague(); if (!L || !L.rules) return; RUDRAFT = { rules:JSON.parse(JSON.stringify(L.rules)), asks:[] }; render(); },
+  ruCancel:function(){ RUDRAFT = null; render(); },
+  ruSave:function(){ var r = ruRead(); if (!r.part && !Object.keys(r.win).some(function(k){ return +r.win[k]; }) && !Object.keys(r.place).some(function(k){ return r.place[k].length; })){ say(L10('Add at least one way to earn points.', 'ضيف طريقة واحدة على الأقل للنقاط.')); return; }
+    var L = curLeague();
+    if (!L){ var to = r.weeks ? new Date(Date.now() + r.weeks * 7 * 864e5).toISOString().slice(0, 10) : ''; L = { id:'lg' + uid(), v2:1, name:RUDRAFT.name || 'Season', from:new Date().toISOString().slice(0, 10), to:to, bestN:0, absPen:0, po:4, def:Object.assign({}, LGDEF), side:0, auto:1, roll:0, ev:{} }; LG.push(L); LV.cur = L.id; S.lg = L.id; saveS(); }
+    L.rules = r; r.on = 1; RUDRAFT = null; saveLG(); render(); toast(L10('Season rules saved ✅', 'قواعد الموسم اتحفظت ✅')); },
+  ruOff:function(){ var L = curLeague(); if (!L || !L.rules || !ask(L10('Go back to the simple points system? Your typed rules are kept and can be turned on again.', 'ترجع لنظام النقاط العادي؟ قواعدك محفوظة وتقدر ترجعها.'))) return; L.rules.on = 0; saveLG(); render(); },
+  ruEv:function(hid, k, v){ var L = curLeague(); if (!L) return; L.ev = L.ev || {}; var e = L.ev[hid] = L.ev[hid] || {}; e[k] = v; saveLG(); render(); },
+  ruJk:function(hid, n, on){ var L = curLeague(); if (!L) return; L.ev = L.ev || {}; var e = L.ev[hid] = L.ev[hid] || {}; e.jk = (e.jk || []).filter(function(x){ return x !== n; }); if (on){ if (ruJkUsed(L, n, hid)){ say(L10(n + ' already used the Joker this season.', n + ' استخدم الجوكر قبل كده في الموسم.')); render(); return; } e.jk.push(n); } saveLG(); render(); },
+  ruPc:function(n, k, on){ var L = curLeague(); if (!L) return; L.pc = L.pc || {}; var p = L.pc[n] = L.pc[n] || {}; if (k === 'g') p.g = on ? 'W' : 'M'; else p[k] = on ? 1 : 0; saveLG(); render(); },
+  lgLvl:function(v){ LGUI.lvl = v; render(); }
+});
+(function(){ var _vl = vLeague; vLeague = function(){ var h = _vl.apply(this, arguments), L = curLeague(), add = ruCard(L);
+  if (L && L.rules && L.rules.on && L.rules.sep && L.rules.levels.length > 1){ var cur = L.rules.levels.indexOf(LGUI.lvl) >= 0 ? LGUI.lvl : L.rules.levels[0];
+    add += '<div class="seg">' + L.rules.levels.map(function(k){ return '<button type="button" class="' + (k === cur ? 'on' : '') + '" onclick="A.lgLvl(' + jsq(k) + ')">Level ' + esc(k) + '</button>'; }).join('') + '</div>';
+    if (L.rules.promo){ var T = leagueTable(L); if (!L.rules.promo.from || L.rules.promo.from === cur) add += '<p class="mut">⬆️ ' + L10('Promotion review: ', 'مرشحين للترقية: ') + T.list.slice(0, L.rules.promo.top).map(function(x){ return esc(x.n); }).join(', ') + '</p>'; } }
+  if (L && L.rules && L.rules.on && canManage()){ var all = lgSessions(L); if (all.length) add += crd('🏷 ' + L10('Level & Joker of each tournament', 'مستوى وجوكر كل بطولة'), all.map(function(hh){ return '<div class="mrow"><b class="nt">' + esc(hh.name) + '</b> <span class="mut">' + new Date(hh.date).toLocaleDateString() + '</span>' + ruEvBox(L, hh) + '</div>'; }).join('')); }
+  /* put the rules right after the season picker */
+  var k = h.indexOf('<section'); k = k >= 0 ? h.indexOf('</section>', k) : -1;
+  return k > 0 ? h.slice(0, k + 10) + add + h.slice(k + 10) : add + h; }; })();
+
+VIEWS.league = vLeague;
 (function(){ var o = VIEWS.league; VIEWS.league = function(){ return foldCards(o(), 'league', false, /How the league works/i); }; })();
 
 /* ===== v18: finish the tidy-up – right place for everything, players' pages, first impression ===== */
@@ -8287,6 +8465,96 @@ function scanParse(words, W, H, dict0){
   return R;
 }
 
+/* ================= v29: picture import – "round bar + court badge" layouts, several pictures (one per group) ================= */
+function scIso(t){ var m = String(t || '').match(/\b(20\d{2})[-\/.](\d{1,2})[-\/.](\d{1,2})\b/); return m ? m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2) : ''; }
+function scanParseRows(words, W, H, dict0){
+  var ws = words.map(function(w){ return { t:String(w.t).trim(), c:w.c, x0:w.x0, y0:w.y0, x1:w.x1, y1:w.y1, h:Math.max(1, w.y1 - w.y0), cy:(w.y0 + w.y1) / 2, cx:(w.x0 + w.x1) / 2 }; }).filter(function(w){ return w.t && !/^[|¦\[\]{}()<>_~=*\\\/]+$/.test(w.t); });
+  if (!ws.length) return null;
+  var medH = ws.map(function(w){ return w.h; }).sort(function(a, b){ return a - b; })[Math.floor(ws.length / 2)];
+  var near = function(w, dy){ return ws.filter(function(v){ return v !== w && Math.abs(v.cy - w.cy) < (dy || w.h * 0.7); }); };
+  /* "ROUND n" bars */
+  var rb = ws.filter(function(w){ return /^(round|rnd|جولة|الجولة)$/i.test(w.t.replace(/[^a-z\u0600-\u06FF]/gi, '')); }).map(function(w){ var n = near(w).filter(function(v){ return v.x0 > w.x1 && v.x0 - w.x1 < w.h * 2.5 && /^\d{1,2}$/.test(v.t.replace(/\D/g, '')); }).sort(function(a, b){ return a.x0 - b.x0; })[0];
+      var tm = near(w).filter(function(v){ return /^\d{1,2}[:.]\d{2}$/.test(v.t.replace(/[^\d:.]/g, '')); }).sort(function(a, b){ return b.x0 - a.x0; })[0];
+      return { w:w, y:w.cy, n:n ? +n.t.replace(/\D/g, '') : 0, t:tm ? tm.t.replace(/[^\d:.]/g, '').replace('.', ':') : '' }; }).sort(function(a, b){ return a.y - b.y; });
+  var dd = []; rb.forEach(function(r){ if (!dd.length || r.y - dd[dd.length - 1].y > medH * 3) dd.push(r); }); rb = dd;
+  /* court badges */
+  var cb = ws.filter(function(w){ return /^(court|crt|ملعب)$/i.test(w.t.replace(/[^a-z\u0600-\u06FF]/gi, '')); }).map(function(w){ var n = near(w).filter(function(v){ return v.x0 > w.x1 - 2 && v.x0 - w.x1 < w.h * 2 && /\d/.test(v.t); }).sort(function(a, b){ return a.x0 - b.x0; })[0]; return { w:w, y:w.cy, x1:n ? Math.max(n.x1, w.x1) : w.x1, n:n ? +n.t.replace(/\D/g, '').slice(0, 2) : 0 }; }).sort(function(a, b){ return a.y - b.y; });
+  if (rb.length < 1) return null;
+  var R = { title:'', date:'', st:'', et:'', courts:0, mode:'', mins:0, gps:0, groups:[], rounds:[], ko:[], adv:0, notes:[], low:[], fmt:'fx', layout:'rows', glabel:'' };
+  /* header facts: everything above the first round bar */
+  var hdr = ws.filter(function(w){ return w.cy < rb[0].y - medH; }), lines = [];
+  hdr.sort(function(a, b){ return a.cy - b.cy || a.x0 - b.x0; }).forEach(function(w){ var L = lines[lines.length - 1]; if (L && Math.abs(L.y - w.cy) < w.h * 0.6) L.ws.push(w); else lines.push({ y:w.cy, ws:[w] }); });
+  lines.forEach(function(L){ L.ws.sort(function(a, b){ return a.x0 - b.x0; }); L.t = L.ws.map(function(w){ return w.t; }).join(' '); L.h = Math.max.apply(null, L.ws.map(function(w){ return w.h; })); });
+  var htxt = lines.map(function(l){ return l.t; }).join('\n'), m;
+  R.date = scIso(htxt) || scDate(htxt);
+  if ((m = htxt.match(/(\d+)\s*courts?/i))) R.courts = +m[1];
+  if ((m = htxt.match(/(\d+)\s*-?\s*min/i))){ R.mode = 'tm'; R.mins = +m[1]; }
+  if ((m = htxt.match(/first\s*to\s*(\d+)|(\d+)\s*games?/i))){ R.mode = R.mode || 'sc'; R.gps = +(m[1] || m[2]); }
+  var tl = lines.filter(function(l){ return /[A-Za-z\u0600-\u06FF]{3}/.test(l.t) && !/^(schedule|الجدول)$/i.test(l.t.trim()) && !/\d+\s*(teams?|courts?|min)/i.test(l.t) && !scIso(l.t); }).sort(function(a, b){ return b.ws.length - a.ws.length || b.h - a.h; })[0];
+  if (tl){ var tt = scClean(tl.t.replace(/[|]+/g, ' | ')); var g = tt.match(/(?:^|\||\s)\s*(g(?:roup)?\s*\d+|group\s*[a-h]|مجموعة\s*\S+)\s*$/i); if (g){ R.glabel = g[1].replace(/\s+/g, ' ').toUpperCase(); tt = tt.slice(0, tt.length - g[0].length); } R.title = scClean(tt.replace(/\|\s*$/, '').replace(/\s*\|\s*/g, ' | ')); }
+  /* matches: each court badge = one match row */
+  var teams = {}, order = [];
+  var sideTeam = function(sw){ var ln = []; sw.sort(function(a, b){ return a.cy - b.cy || a.x0 - b.x0; }).forEach(function(w){ var L = ln[ln.length - 1]; if (L && Math.abs(L.y - w.cy) < w.h * 0.6) L.ws.push(w); else ln.push({ y:w.cy, ws:[w] }); });
+    ln.forEach(function(L){ L.ws.sort(function(a, b){ return a.x0 - b.x0; }); L.t = scClean(L.ws.map(function(w){ return w.t; }).join(' ')); });
+    var lab = '', mem = ''; ln.forEach(function(L){ if (/^(team|فريق)\s*\d+/i.test(L.t) && !lab) lab = L.t.match(/^(?:team|فريق)\s*(\d+)/i)[1]; else if (/[+&\/،,]| and | و /i.test(L.t)) mem = mem ? mem + ' ' + L.t : L.t; else if (!lab && !mem) mem = L.t; });
+    mem = scClean(mem.replace(/\s*\+\s*/g, ' & ').replace(/\s*\/\s*/g, ' & '));
+    if (lab && mem){ if (!teams[lab]){ teams[lab] = mem; order.push(lab); } else if (mem.replace(/[^A-Za-z\u0600-\u06FF]/g, '').length > teams[lab].replace(/[^A-Za-z\u0600-\u06FF]/g, '').length) teams[lab] = mem; } if (lab && !mem && teams[lab]) mem = teams[lab];
+    return { lab:lab, mem:mem }; };
+  rb.forEach(function(r, ri){ var yb = ri + 1 < rb.length ? rb[ri + 1].y - medH : H, cs = cb.filter(function(c){ return c.y > r.y + medH * 0.5 && c.y < yb; });
+    var row = { y:r.y, t:r.t, lab:'R' + (r.n || ri + 1), ms:[], ko:false, rest:'' };
+    var tw0 = ws.filter(function(w){ return w.cy > r.y + medH * 0.5 && w.cy < yb && /^(team|فريق)$/i.test(w.t); }).sort(function(a, b){ return a.cy - b.cy; }), ry0 = [];
+    tw0.forEach(function(w){ var L = ry0[ry0.length - 1]; if (L && Math.abs(L.y - w.cy) < w.h) L.ws.push(w); else ry0.push({ y:w.cy, ws:[w] }); });
+    if (ry0.length && ry0.every(function(q){ return q.ws.length === 2; }) && ry0.length >= cs.length){ var xL = Math.min.apply(null, ws.filter(function(w){ return w.cy > r.y && w.cy < yb; }).map(function(w){ return w.x0; }));
+      cs = ry0.map(function(q, k){ var bdg = cb.filter(function(c){ return Math.abs(c.y - q.y) < medH * 2.2; }).sort(function(a, b){ return Math.abs(a.y - q.y) - Math.abs(b.y - q.y); })[0], ws2 = q.ws.slice().sort(function(a, b){ return a.x0 - b.x0; });
+        return { y:q.y + medH * 0.6, x1:bdg ? bdg.x1 : xL - 3, n:bdg && bdg.n ? bdg.n : k + 1, split:(ws2[0].x1 + ws2[1].x0) / 2 + 0 }; }); }
+    if (!cs.length){ /* no court badges read: use the "Team" labels to find the match rows */
+      var tw = ws.filter(function(w){ return w.cy > r.y + medH * 0.5 && w.cy < yb && /^(team|فريق)$/i.test(w.t); }).sort(function(a, b){ return a.cy - b.cy; }), rowsY = [];
+      tw.forEach(function(w){ var L = rowsY[rowsY.length - 1]; if (L && Math.abs(L.y - w.cy) < w.h) L.n++; else rowsY.push({ y:w.cy, n:1 }); });
+      var x0 = Math.min.apply(null, ws.filter(function(w){ return w.cy > r.y && w.cy < yb; }).map(function(w){ return w.x0; }));
+      cs = rowsY.map(function(q, k){ return { y:q.y + medH * 0.6, x1:x0 - 3, n:k + 1, guess:1 }; }); }
+    cs.forEach(function(c, ci){ var top = ci ? (cs[ci - 1].y + c.y) / 2 : r.y + medH, bot = ci + 1 < cs.length ? (c.y + cs[ci + 1].y) / 2 : yb;
+      var rw = ws.filter(function(w){ return w.cy > top && w.cy < bot && w.x0 > c.x1 + 2 && !/^(v\.?s\.?|ضد)$/i.test(w.t); });
+      if (!rw.length) return; var vs = ws.filter(function(w){ return w.cy > top && w.cy < bot && /^v\.?s\.?$/i.test(w.t); })[0], split;
+      if (c.split){ var lw = rw.filter(function(w){ return /^(team|فريق)$/i.test(w.t); }).sort(function(a, b){ return a.x0 - b.x0; }); var lastL = rw.filter(function(w){ return w.cx < c.split; }); split = c.split; if (lw.length === 2){ var la = lw[0], numL = rw.filter(function(w){ return Math.abs(w.cy - la.cy) < la.h * 0.6 && w.x0 > la.x1 && w.x0 - la.x1 < la.h * 2; })[0]; split = ((numL ? numL.x1 : la.x1) + lw[1].x0) / 2; } }
+      else if (vs) split = vs.cx; else { var iv = rw.map(function(w){ return [w.x0, w.x1]; }).sort(function(a, b){ return a[0] - b[0]; }), best = 0, cur = iv[0][1];
+        for (var i = 1; i < iv.length; i++){ var gap = iv[i][0] - cur; if (gap > best){ best = gap; split = (cur + iv[i][0]) / 2; } cur = Math.max(cur, iv[i][1]); } }
+      var A = sideTeam(rw.filter(function(w){ return w.cx < split; })), B = sideTeam(rw.filter(function(w){ return w.cx >= split; }));
+      row.ms.push({ c:(c.n || ci + 1) - 1, a:A.mem, b:B.mem, la:A.lab, lb:B.lab, unk:!A.mem || !B.mem }); });
+    if (row.ms.length) R.rounds.push(row); });
+  /* fill members for teams only shown by number */
+  R.rounds.forEach(function(r){ r.ms.forEach(function(x){ if (!x.a && x.la && teams[x.la]){ x.a = teams[x.la]; x.unk = !x.b; } if (!x.b && x.lb && teams[x.lb]){ x.b = teams[x.lb]; x.unk = !x.a; } }); });
+  R.rounds.forEach(function(r){ r.ms.forEach(function(x){ if (x.la && teams[x.la] && x.a !== teams[x.la]){ x.a = teams[x.la]; } if (x.lb && teams[x.lb] && x.b !== teams[x.lb]){ x.b = teams[x.lb]; } }); });
+  /* snap OCR variants of the same team to one spelling */
+  var tlist = order.map(function(k){ return teams[k]; });
+  R.rounds.forEach(function(r){ r.ms.forEach(function(x){ ['a', 'b'].forEach(function(k){ var b = scBest(x[k], tlist); if (b.v && b.s >= 0.7 && b.s < 1){ x[k] = b.v; x.fix = 1; } }); }); });
+  R.groups = tlist.length ? [tlist] : [];
+  R.courts = R.courts || Math.max.apply(null, [1].concat(R.rounds.map(function(r){ return Math.max.apply(null, r.ms.map(function(x){ return x.c + 1; })); })));
+  scTimes(R.rounds, '');
+  /* fill a round time that could not be read from its neighbours */
+  var tm = R.rounds.map(function(r){ return r.t24 ? tMin0(r.t24) : null; }), stp = null;
+  for (var i = 1; i < tm.length; i++) if (tm[i] != null && tm[i - 1] != null){ stp = (tm[i] - tm[i - 1] + 1440) % 1440; break; }
+  if (stp) for (var k2 = 0; k2 < 3; k2++) R.rounds.forEach(function(r, i){ if (tm[i] != null) return; var v = i > 0 && tm[i - 1] != null ? tm[i - 1] + stp : i + 1 < tm.length && tm[i + 1] != null ? tm[i + 1] - stp : null; if (v != null){ v = (v + 1440) % 1440; tm[i] = v; r.t24 = ('0' + Math.floor(v / 60)).slice(-2) + ':' + ('0' + v % 60).slice(-2); r.tg = 1; } });
+  if (R.rounds[0]) R.st = R.rounds[0].t24;
+  R.missing = []; if (!R.mode) R.missing.push('mode'); if (!R.date) R.missing.push('date');
+  return R; }
+(function(){ var _sp = scanParse; scanParse = function(words, W, H, dict0){ var a = null, b = null; try { b = scanParseRows(words, W, H, dict0); } catch(e){ b = null; } try { a = _sp(words, W, H, dict0); } catch(e){ a = null; }
+  var n = function(r){ return r ? r.rounds.reduce(function(s, x){ return s + x.ms.filter(function(m){ return m.a && m.b; }).length; }, 0) : -1; };
+  return n(b) > n(a) ? b : (a || b); }; })();
+/* several pictures → one tournament: each picture with its own team list becomes a group */
+function scMerge(list){ list = list.filter(function(r){ return r && r.rounds.length; }); if (!list.length) return null; if (list.length === 1) return list[0];
+  var M = JSON.parse(JSON.stringify(list[0])); M.groups = []; M.rounds = []; M.ko = []; M.notes = []; var off = 0, byT = {}, labels = [];
+  list.forEach(function(r, gi){ var g = r.groups.length ? r.groups.reduce(function(a, x){ return a.concat(x); }, []) : scTeamsOf(r); M.groups.push(g); labels.push(r.glabel || ('G' + (gi + 1)));
+    var cmax = Math.max.apply(null, [1].concat(r.rounds.map(function(x){ return Math.max.apply(null, x.ms.map(function(m){ return m.c + 1; })); })));
+    r.rounds.forEach(function(x, xi){ var key = x.t24 || (M.rounds[xi] && M.rounds[xi].t24) || ('#' + xi), tgt = byT[key]; if (!tgt){ tgt = byT[key] = { y:xi, t:x.t, t24:x.t24, lab:x.lab, ms:[], ko:false, rest:'' }; M.rounds.push(tgt); }
+      x.ms.forEach(function(m){ var mm = JSON.parse(JSON.stringify(m)); mm.c = m.c + off; tgt.ms.push(mm); }); });
+    off += cmax; M.ko = M.ko.concat(r.ko || []);
+    ['title', 'date', 'st', 'et', 'mode', 'mins', 'gps'].forEach(function(k){ if (!M[k] && r[k]) M[k] = r[k]; }); });
+  M.rounds.sort(function(a, b){ return (tMin0(a.t24) == null ? 1e9 + a.y : tMin0(a.t24)) - (tMin0(b.t24) == null ? 1e9 + b.y : tMin0(b.t24)); });
+  var declared = list.map(function(r){ return +r.courts || 0; }), same = declared.every(function(c){ return c && c === declared[0]; });
+  M.courts = off; M.fmt = 'fx'; M.title = (M.title || '').replace(/[\s|]*(g(?:roup)?\s*\d+|group\s*[a-h])\s*$/i, '');
+  if (off > Math.max.apply(null, declared)) M.notes.push(L10('Each picture used its own courts, so group ' + labels.slice(1).join(', ') + ' was moved to the next courts (' + off + ' courts in total). Change the court of any match if needed.', 'كل صورة كانت بملاعبها، فالمجموعات التانية اتنقلت للملاعب اللي بعدها (' + off + ' ملاعب إجمالي). غيّر ملعب أي ماتش لو محتاج.'));
+  M.glabels = labels; M.missing = []; if (!M.mode) M.missing.push('mode'); return M; }
+
 /* ---------- reading the picture on the phone (Tesseract OCR, loaded only when used) ---------- */
 var SC_TJS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/';
 function scLoadOCR(){ return new Promise(function(res, rej){ if (window.Tesseract) return res(window.Tesseract); var s = document.createElement('script'); s.src = SC_TJS + 'tesseract.min.js'; s.crossOrigin = 'anonymous'; s.referrerPolicy = 'no-referrer';
@@ -8297,25 +8565,58 @@ function scPrep(file){ return new Promise(function(res, rej){ var u = URL.create
   im.onload = function(){ var k = Math.max(1, Math.min(3, 2000 / Math.max(1, im.naturalWidth))), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
     if (w * h > 24e6){ var f = Math.sqrt(24e6 / (w * h)); w = Math.round(w * f); h = Math.round(h * f); }
     var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(u);
-    try { var d = x.getImageData(0, 0, w, h), a = d.data; for (var i = 0; i < a.length; i += 4){ var g = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; a[i] = a[i + 1] = a[i + 2] = g; } x.putImageData(d, 0, 0); } catch(e){}
+    try { var d = x.getImageData(0, 0, w, h), a = d.data, n = w * h, L = new Float32Array(n), Sa = new Uint8Array(n), i, j;
+      for (i = 0, j = 0; j < n; i += 4, j++){ L[j] = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; Sa[j] = Math.max(a[i], a[i + 1], a[i + 2]) - Math.min(a[i], a[i + 1], a[i + 2]); }
+      /* local brightness (box blur via integral image) – coloured text on a light card is darkened so the reader sees it */
+      var I = new Float64Array((w + 1) * (h + 1)), r0 = 25, yy, xx;
+      for (yy = 0; yy < h; yy++){ var run = 0; for (xx = 0; xx < w; xx++){ run += L[yy * w + xx]; I[(yy + 1) * (w + 1) + xx + 1] = I[yy * (w + 1) + xx + 1] + run; } }
+      for (yy = 0; yy < h; yy++){ var ya = Math.max(0, yy - r0), yb = Math.min(h, yy + r0 + 1); for (xx = 0; xx < w; xx++){ j = yy * w + xx; var v = L[j];
+        if (Sa[j] > 70){ var xa = Math.max(0, xx - r0), xb = Math.min(w, xx + r0 + 1), m = (I[yb * (w + 1) + xb] - I[ya * (w + 1) + xb] - I[yb * (w + 1) + xa] + I[ya * (w + 1) + xa]) / ((yb - ya) * (xb - xa)); if (m > 150 && v < m) v *= 0.35; }
+        i = j * 4; a[i] = a[i + 1] = a[i + 2] = v; } }
+      x.putImageData(d, 0, 0); } catch(e){}
     res(c); };
   im.onerror = function(){ URL.revokeObjectURL(u); rej(new Error(L10('This file is not a picture the phone can open.', 'الملف ده مش صورة الموبايل يقدر يفتحها.'))); }; im.src = u; }); }
 function scDict(){ try { return Object.keys(R || {}); } catch(e){ return []; } }
-function scRun(file){
-  if (!file) return; if (!/^image\//.test(file.type || '') && !/\.(png|jpe?g|webp|heic|heif)$/i.test(file.name || '')){ say(L10('Choose a picture (PNG or JPG).', 'اختار صورة (PNG أو JPG).')); return; }
-  if (file.size > 15e6){ say(L10('The picture is too big (max 15 MB).', 'الصورة كبيرة قوي (أقصى حاجة 15 ميجا).')); return; }
+function scRun(files){
+  files = [].concat(files || []).filter(Boolean); if (!files.length) return;
+  if (files.length > 6){ say(L10('Up to 6 pictures at a time.', 'أقصى حاجة 6 صور مرة واحدة.')); return; }
+  for (var q = 0; q < files.length; q++){ var file = files[q];
+    if (!/^image\//.test(file.type || '') && !/\.(png|jpe?g|webp|heic|heif)$/i.test(file.name || '')){ say(L10('Choose a picture (PNG or JPG).', 'اختار صورة (PNG أو JPG).')); return; }
+    if (file.size > 15e6){ say(L10('The picture is too big (max 15 MB).', 'الصورة كبيرة قوي (أقصى حاجة 15 ميجا).')); return; } }
+  var N = files.length, tag = function(k){ return N > 1 ? ' (' + (k + 1) + '/' + N + ')' : ''; };
   SCAN = { st:'busy', pct:0, res:null, err:'', msg:L10('Getting the picture ready…', 'بنجهّز الصورة…') }; UI.tab = 'setup'; if (typeof leaveStart === 'function' && typeof STARTUP !== 'undefined' && STARTUP) leaveStart(); else render();
-  var ar = /[\u0600-\u06FF]/.test(file.name || '') || UI.lang === 'ar' || SCAN_AR;
-  scPrep(file).then(function(c){ SCAN.msg = L10('Loading the reader (first time only)…', 'بنحمّل القارئ (أول مرة بس)…'); render(); return scLoadOCR().then(function(T){
-      return T.createWorker(ar ? 'eng+ara' : 'eng', 1, { workerPath:SC_TJS + 'worker.min.js', corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1', langPath:'https://tessdata.projectnaptha.com/4.0.0',
-        logger:function(m){ if (m && m.status === 'recognizing text'){ var p = Math.round((m.progress || 0) * 100); if (p !== SCAN.pct){ SCAN.pct = p; SCAN.msg = L10('Reading the schedule… ', 'بنقرا الجدول… ') + p + '%'; var el = $('scMsg'); if (el) el.textContent = SCAN.msg; var bar = $('scBar'); if (bar) bar.style.width = p + '%'; } } } })
-      .then(function(wk){ try { wk.setParameters({ preserve_interword_spaces:'1' }); } catch(e){} return wk.recognize(c, {}, { tsv:true, text:true }).then(function(r){ try { wk.terminate(); } catch(e){} return { r:r, c:c }; }, function(e){ try { wk.terminate(); } catch(x){} throw e; }); }); }); })
-  .then(function(o){ var d = o.r && o.r.data || {}, words = scTsv(d.tsv);
-      if (!words.length && d.words) words = d.words.map(function(w){ return { t:w.text, c:w.confidence, x0:w.bbox.x0, y0:w.bbox.y0, x1:w.bbox.x1, y1:w.bbox.y1 }; });
-      var res = scanParse(words, o.c.width, o.c.height, scDict()); if (!res.rounds.length) throw new Error(L10('I could not find matches in this picture. Try a clearer screenshot, or paste the schedule as text.', 'ملقيتش ماتشات في الصورة. جرّب سكرين شوت أوضح، أو الصق الجدول كنص.'));
-      SCAN = { st:'review', res:scReady(res) }; render(); try { window.scrollTo(0, 0); } catch(e){} })
-  .catch(function(e){ SCAN = { st:'err', err:String(e && e.message || e) }; render(); });
+  var ar = files.some(function(f){ return /[\u0600-\u06FF]/.test(f.name || ''); }) || UI.lang === 'ar' || SCAN_AR, cur = 0, wk = null, parts = [], bad = [];
+  var setMsg = function(m){ SCAN.msg = m; var el = $('scMsg'); if (el) el.textContent = m; };
+  scLoadOCR().then(function(T){ setMsg(L10('Loading the reader (first time only)…', 'بنحمّل القارئ (أول مرة بس)…'));
+    return T.createWorker(ar ? 'eng+ara' : 'eng', 1, { workerPath:SC_TJS + 'worker.min.js', corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1', langPath:'https://tessdata.projectnaptha.com/4.0.0',
+      logger:function(m){ if (m && m.status === 'recognizing text'){ var p = Math.round(((cur + (m.progress || 0)) / N) * 100); if (p !== SCAN.pct){ SCAN.pct = p; setMsg(L10('Reading the schedule', 'بنقرا الجدول') + tag(cur) + '… ' + p + '%'); var bar = $('scBar'); if (bar) bar.style.width = p + '%'; } } } }); })
+  .then(function(w){ wk = w; try { wk.setParameters({ preserve_interword_spaces:'1' }); } catch(e){}
+    /* one picture after the other – keeps phone memory low */
+    var chain = Promise.resolve(); files.forEach(function(f, k){ chain = chain.then(function(){ cur = k; setMsg(L10('Getting the picture ready', 'بنجهّز الصورة') + tag(k) + '…'); return scPrep(f); })
+      .then(function(c){ return wk.recognize(c, {}, { tsv:true, text:true }).then(function(r){ var d = r && r.data || {}, words = scTsv(d.tsv);
+        if (!words.length && d.words) words = d.words.map(function(w){ return { t:w.text, c:w.confidence, x0:w.bbox.x0, y0:w.bbox.y0, x1:w.bbox.x1, y1:w.bbox.y1 }; });
+        var res = scanParse(words, c.width, c.height, scDict()); if (res && res.rounds.length) parts.push(res); else bad.push(k + 1); }); }); });
+    return chain; })
+  .then(function(){ try { wk && wk.terminate(); } catch(e){}
+      if (!parts.length) throw new Error(L10('I could not find matches in ' + (N > 1 ? 'these pictures' : 'this picture') + '. Try a clearer screenshot, or paste the schedule as text.', 'ملقيتش ماتشات في ' + (N > 1 ? 'الصور دي' : 'الصورة') + '. جرّب سكرين شوت أوضح، أو الصق الجدول كنص.'));
+      var res = parts.length > 1 ? scMerge(parts) : parts[0]; res.parts = parts.length > 1 ? JSON.parse(JSON.stringify(parts)) : null; res.cmode = 'sep';
+      if (parts.length > 1) (res.ask = res.ask || {});
+      var rr = scReady(res); if (parts.length > 1) rr.ask.cmode = 1;
+      if (bad.length) rr.notes = (rr.notes || []).concat([L10('No matches were found in picture ' + bad.join(', ') + ' – add them by hand or try a clearer copy.', 'ملقيتش ماتشات في صورة ' + bad.join('، ') + ' – ضيفهم بإيدك أو جرّب نسخة أوضح.')]);
+      SCAN = { st:'review', res:rr }; render(); try { window.scrollTo(0, 0); } catch(e){} })
+  .catch(function(e){ try { wk && wk.terminate(); } catch(x){} SCAN = { st:'err', err:String(e && e.message || e) }; render(); });
 }
+/* several pictures: groups on their own courts at the same time, or the same courts one group after the other */
+function scRecombine(r, mode){ if (!r.parts) return r; var keep = { title:r.title, date:r.date, mode:r.mode, mins:r.mins, gps:r.gps, adv:r.adv };
+  var M = scMerge(JSON.parse(JSON.stringify(r.parts)));
+  if (mode === 'same'){ var rounds = [], cmax = 1, t = null, step = +keep.mins || 15;
+    r.parts.forEach(function(p){ p.rounds.forEach(function(x){ x.ms.forEach(function(m){ cmax = Math.max(cmax, m.c + 1); }); }); });
+    r.parts.forEach(function(p){ p.rounds.forEach(function(x){ var y = JSON.parse(JSON.stringify(x)); rounds.push(y); }); });
+    var st = M.st || (rounds[0] && rounds[0].t24) || ''; if (st){ var t0 = tMin(st), gap = step; if (r.parts[0].rounds[1] && r.parts[0].rounds[0].t24 && r.parts[0].rounds[1].t24){ gap = tMin(r.parts[0].rounds[1].t24) - tMin(r.parts[0].rounds[0].t24); if (!(gap > 0 && gap <= 120)) gap = step; }
+      rounds.forEach(function(x, i){ var mm = (t0 + gap * i) % 1440; x.t24 = ('0' + Math.floor(mm / 60)).slice(-2) + ':' + ('0' + mm % 60).slice(-2); x.t = x.t24; }); }
+    M.rounds = rounds; M.courts = cmax; M.notes = [L10('Groups play one after the other on the same ' + cmax + ' courts – round times were moved on so they do not overlap.', 'المجموعات بتلعب ورا بعض على نفس الـ' + cmax + ' ملاعب – مواعيد الجولات اتأخرت عشان ميتداخلوش.')]; }
+  Object.keys(keep).forEach(function(k){ if (keep[k] != null && keep[k] !== '') M[k] = keep[k]; });
+  M.parts = r.parts; M.cmode = mode; var R2 = scReady(M); return R2; }
 var SCAN_AR = false;
 /* plain text (e.g. copied with the phone's "copy text from picture") */
 function scanText(txt){ var lines = String(txt || '').split(/\r?\n/), words = [], y = 0, colHead = false;
@@ -8356,8 +8657,11 @@ function scanCard(){
     fld(L10('Matches end by', 'الماتش بيخلص بـ'), '<select id="sc_m" class="' + need('mode') + '" onchange="SCAN.res.mode=this.value;SCAN.res.ask.mode=0;render()"><option value="tm"' + (r.mode === 'tm' ? ' selected' : '') + '>⏱ ' + L10('Time', 'الوقت') + '</option><option value="sc"' + (r.mode === 'sc' ? ' selected' : '') + '>🎾 ' + L10('Score (first to…)', 'السكور (لحد…)') + '</option></select>') +
     (r.mode === 'tm' ? fld(L10('Minutes per match', 'دقايق الماتش'), '<input id="sc_n" type="number" min="5" max="120" inputmode="numeric" class="' + need('mode') + '" value="' + esc(r.mins || 15) + '">') : fld(L10('Games to win', 'عدد الجيمات'), '<input id="sc_n" type="number" min="1" max="12" inputmode="numeric" class="' + need('mode') + '" value="' + esc(r.gps || 6) + '">')) +
     fld(L10('Format', 'النظام'), '<select id="sc_f" onchange="SCAN.res.fmt=this.value;render()"><option value="fx"' + (isFx ? ' selected' : '') + '>' + L10('Fixed teams + groups', 'فرق ثابتة + مجموعات') + '</option><option value="am"' + (!isFx ? ' selected' : '') + '>' + L10('Americano (partners change)', 'أمريكانو (الشريك بيتغير)') + '</option></select>') + '</div>';
+  if (r.parts) h += '<div class="banner' + (a.cmode ? ' warn' : '') + '">🧩 ' + L10(r.parts.length + ' pictures were joined into one tournament. How do the groups use the courts?', r.parts.length + ' صور اتجمعوا في بطولة واحدة. المجموعات بتستخدم الملاعب إزاي؟') +
+    '<select id="sc_cm" style="margin-top:8px" onchange="A.scanCmode(this.value)"><option value="sep"' + (r.cmode !== 'same' ? ' selected' : '') + '>' + L10('Same time – each group on its own courts', 'في نفس الوقت – كل مجموعة على ملاعبها') + '</option><option value="same"' + (r.cmode === 'same' ? ' selected' : '') + '>' + L10('Same courts – one group after the other', 'نفس الملاعب – مجموعة ورا التانية') + '</option></select></div>';
+  if (r.notes && r.notes.length) h += '<p class="mut">ℹ️ ' + r.notes.map(esc).join('<br>') + '</p>';
   if (isFx){ h += '<h4>' + L10('Groups – one team per line', 'المجموعات – فريق في كل سطر') + '</h4><div class="grid2">';
-    (r.groups.length ? r.groups : [teamsAll]).forEach(function(g, gi){ h += fld(L10('Group ', 'مجموعة ') + String.fromCharCode(65 + gi), '<textarea id="sc_g' + gi + '" rows="' + Math.max(3, g.length) + '" dir="auto">' + esc(g.join('\n')) + '</textarea>'); });
+    (r.groups.length ? r.groups : [teamsAll]).forEach(function(g, gi){ h += fld(L10('Group ', 'مجموعة ') + (r.glabels && r.glabels[gi] ? r.glabels[gi] : String.fromCharCode(65 + gi)), '<textarea id="sc_g' + gi + '" rows="' + Math.max(3, g.length) + '" dir="auto">' + esc(g.join('\n')) + '</textarea>'); });
     h += '</div>' + fld(L10('Teams that go through from each group', 'كام فريق يطلع من كل مجموعة'), '<input id="sc_adv" type="number" min="0" max="8" inputmode="numeric" value="' + esc(r.adv || (r.ko.length ? 2 : 0)) + '">'); }
   h += '<datalist id="sc_dl">' + teamsAll.map(function(t){ return '<option value="' + esc(t) + '">'; }).join('') + '</datalist><h4>' + L10('Matches', 'الماتشات') + '</h4>';
   r.rounds.forEach(function(x, ri){ h += '<div class="scr"><div class="scrh"><b>' + L10('Round ', 'جولة ') + (ri + 1) + '</b><input type="time" id="sc_rt' + ri + '" value="' + esc(x.t24 || '') + '">' + btn('➕', 'A.scanAdd(' + ri + ')', 'sm ghost') + '</div>';
@@ -8375,8 +8679,9 @@ function scCollect(){ var r = SCAN.res, v = function(id){ return (($(id) || {}).
   r.rounds.forEach(function(x, ri){ x.t24 = v('sc_rt' + ri) || x.t24; x.ms.forEach(function(m, mi){ if (!$('sc_a' + ri + '_' + mi)) return; m.a = scClean(v('sc_a' + ri + '_' + mi)); m.b = scClean(v('sc_b' + ri + '_' + mi)); m.c = +v('sc_c' + ri + '_' + mi) || 0; m.unk = 0; m.fix = 0; }); });
   r.ask = {}; return r; }
 Object.assign(A, {
-  scanPick:function(){ var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.style.display = 'none'; document.body.appendChild(inp);
-    inp.onchange = function(){ var f = inp.files && inp.files[0]; document.body.removeChild(inp); scRun(f); }; inp.click(); },
+  scanPick:function(){ var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true; inp.style.display = 'none'; document.body.appendChild(inp);
+    inp.onchange = function(){ var f = [].slice.call(inp.files || []); document.body.removeChild(inp); scRun(f); }; inp.click(); },
+  scanCmode:function(m){ scCollect(); SCAN.res = scRecombine(SCAN.res, m); render(); },
   scanPaste:function(){ dlgShow({ title:'📝 ' + L10('Paste the schedule as text', 'الصق الجدول كنص'), msg:L10('Tip: on most phones you can press and hold on the picture → “Copy text”, then paste it here.', 'نصيحة: في أغلب الموبايلات دوس مطوّل على الصورة ← «نسخ النص» والصقه هنا.'), input:{ type:'textarea', val:'' },
     onOk:function(t){ var r = scanText(t); if (!r.rounds.length){ say(L10('No matches found in the text. Each match should look like “Ahmed & Ali vs Omar & Kareem”.', 'ملقيتش ماتشات في النص. كل ماتش يبقى كده «Ahmed & Ali vs Omar & Kareem».')); return; } SCAN = { st:'review', res:scReady(r) }; UI.tab = 'setup'; if (typeof STARTUP !== 'undefined' && STARTUP) leaveStart(); else render(); } }); },
   scanClose:function(){ SCAN = { st:'' }; render(); },
@@ -8410,7 +8715,7 @@ Object.assign(A, {
     else go(); }
 });
 (function(){ var o = VIEWS.setup; VIEWS.setup = function(){ var h = o(); var sc = scanCard();
-  var entry = SCAN && SCAN.st ? '' : '<section class="card scanin"><div class="row"><div class="scico">📷</div><div class="sctx"><b>' + L10('Have the schedule as a picture?', 'عندك الجدول صورة؟') + '</b><div class="mut">' + L10('Import it – players, teams, groups, courts and matches are filled in for you.', 'استورده – اللاعيبة والفرق والمجموعات والملاعب والماتشات بتتملا لوحدها.') + '</div></div></div><div class="row">' + btn('📷 ' + L10('Import from picture', 'استورد من صورة'), 'A.scanPick()', 'pri') + btn('📝 ' + L10('Paste text', 'الصق نص'), 'A.scanPaste()', 'ghost') + '</div></section>';
+  var entry = SCAN && SCAN.st ? '' : '<section class="card scanin"><div class="row"><div class="scico">📷</div><div class="sctx"><b>' + L10('Have the schedule as a picture?', 'عندك الجدول صورة؟') + ' ' + L10('(one or several – e.g. one per group)', '(صورة أو أكتر – مثلاً صورة لكل مجموعة)') + '</b><div class="mut">' + L10('Import it – players, teams, groups, courts and matches are filled in for you.', 'استورده – اللاعيبة والفرق والمجموعات والملاعب والماتشات بتتملا لوحدها.') + '</div></div></div><div class="row">' + btn('📷 ' + L10('Import from picture', 'استورد من صورة'), 'A.scanPick()', 'pri') + btn('📝 ' + L10('Paste text', 'الصق نص'), 'A.scanPaste()', 'ghost') + '</div></section>';
   var i = h.indexOf('</div>', h.indexOf('class="subnav"')); if (h.indexOf('class="subnav"') >= 0 && i > 0) return h.slice(0, i + 6) + sc + entry + h.slice(i + 6);
   return sc + entry + h; }; })();
 (function(){ var _vs = vStart; vStart = function(){ var h = _vs.apply(this, arguments); if (typeof h !== 'string' || !canManage()) return h;
@@ -8479,6 +8784,72 @@ Object.assign(A, {
   vwAcc:function(c){ if (!safeColor(c)) return; lsSet('pm_vacc', c); applyTheme(); render(); },
   vwReset:function(){ lsSet('pm_vtheme', ''); lsSet('pm_vacc', ''); applyTheme(); render(); }
 });
+/* ================= v30: 👑 Owner area (platform owner only) + per-club Free / Pro control of every feature ================= */
+var FEAT_CAT = [
+  ['fmt', L10('Tournament types', 'أنواع البطولات'), Object.keys(FMTS).map(function(k){ return ['f_' + k, '🎾', FMTS[k]]; })],
+  ['lg', L10('Leagues & rankings', 'الدوري والتصنيف'), [['league', '🏁', 'Season league'], ['rules', '🧠', 'Custom ranking rules (typed)'], ['lad', '🪜', 'Ladder'], ['playoff', '🏟', 'Playoff night']]],
+  ['ops', L10('Club operations', 'تشغيل النادي'), [['book', '📅', 'Court bookings'], ['dash', '📊', 'Manager dashboard'], ['pkg', '🎟', 'Prepaid packages'], ['pay', '⚡', 'Payment matching from messages'], ['ev', '🎟', 'Events & registration'], ['coach', '🎓', 'Coach mode']]],
+  ['tools', L10('Tools & sharing', 'الأدوات والمشاركة'), [['scan', '📷', 'Import schedule pictures'], ['brand', '🎨', 'Own name, logo & colour'], ['xlsx', '📗', 'Excel export']]]
+];
+function featAll(){ var a = []; FEAT_CAT.forEach(function(c){ a = a.concat(c[2]); }); return a; }
+function featName(k){ var f = featAll().filter(function(x){ return x[0] === k; })[0]; return f ? f[2] : k; }
+/* tier of a feature for every club: 'free' or 'pro' (old saved list = pro) */
+function featTier(f){ var t = PLANS.tier || {}; if (t[f]) return t[f]; return (PLANS.feat || { book:1, dash:1, pkg:1 })[f] ? 'pro' : 'free'; }
+/* club override: 'on' (always given), 'off' (never), '' (follow the plan) */
+function featOvr(cid, f){ var c = (PLANS.club || {})[cid] || {}; return c[f] || ''; }
+proOK = function(f){ if (typeof ADMIN !== 'undefined' && ADMIN) return true;
+  var cid = CLUB && CLUB.id; if (f && cid){ var o = featOvr(cid, f); if (o === 'on') return true; if (o === 'off') return false; }
+  if (!PLANS.enforce) return true; if (!f) return !!(CLUB && CLUB.plan === 'pro');
+  if (featTier(f) === 'free') return true; return !!(CLUB && CLUB.plan === 'pro'); };
+function proLock(f){ return crd('⭐ ' + esc(tr(featName(f))), '<p class="mut">' + tr('This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.') + '</p>'); }
+function plansSave(v, msg){ var prev = PLANS; PLANS = v; render(); return SB.q('POST', 'app_cfg?on_conflict=k', [{ k:'plans', v:v }], { Prefer:'resolution=merge-duplicates,return=minimal' }).then(function(){ toast(msg || L10('Saved', 'اتحفظ')); }).catch(function(e){ PLANS = prev; render(); say('Error: ' + e.message); }); }
+function plansSaveOld(v, msg){ return SB.q('POST', 'app_cfg?on_conflict=k', [{ k:'plans', v:v }], { Prefer:'resolution=merge-duplicates,return=minimal' }).then(function(){ PLANS = v; toast(msg || L10('Saved', 'اتحفظ')); render(); }).catch(function(e){ say('Error: ' + e.message); }); }
+function plansCopy(){ var v = JSON.parse(JSON.stringify(PLANS || {})); v.tier = v.tier || {}; featAll().forEach(function(f){ if (!v.tier[f[0]]) v.tier[f[0]] = featTier(f[0]); }); v.club = v.club || {}; return v; }
+var OWN = { sec:'clubs', cid:'', q:'' };
+function vOwner(){
+  if (!ADMIN) return crd('👑', '<p class="mut">' + L10('Only the platform owner can open this page.', 'الصفحة دي لصاحب المنصة بس.') + '</p>');
+  var secs = [['clubs', '🏟', L10('Clubs', 'الأندية')], ['feat', '⭐', L10('Free / Pro', 'مجاني / Pro')], ['acc', '👤', L10('Accounts', 'الحسابات')]];
+  var h = '<div class="ownhd card"><h3>👑 ' + L10('Owner area', 'منطقة صاحب المنصة') + '</h3><p class="mut">' + L10('Only you see this. Everything about the platform is here – your clubs stay in the normal tabs.', 'إنت بس اللي شايف ده. كل حاجة تخص المنصة هنا – أنديتك في التابات العادية.') + '</p><div class="seg" role="tablist">' +
+    secs.map(function(s){ return '<button type="button" role="tab" aria-selected="' + (OWN.sec === s[0]) + '" class="' + (OWN.sec === s[0] ? 'on' : '') + '" onclick="A.ownSec(\'' + s[0] + '\')">' + s[1] + ' ' + esc(s[2]) + '</button>'; }).join('') + '</div></div>';
+  if (!SB || !SB.signedIn()) return h + crd('', '<p class="mut">' + L10('Sign in to the online database to manage the platform.', 'سجّل دخول لقاعدة البيانات أونلاين عشان تدير المنصة.') + '</p>');
+  if (OWN.sec === 'acc') return h + (typeof vAccounts === 'function' ? vAccounts() : '');
+  if (OWN.sec === 'feat') return h + vFeatures();
+  return h + vPlatform(); }
+function vFeatures(){ vPlatform(); /* keeps the club list fresh */
+  var v = PLANS, clubs = (PLAT.list || []).filter(function(c){ return c.status !== 'pending'; }), cid = OWN.cid && clubs.some(function(c){ return c.id === OWN.cid; }) ? OWN.cid : '';
+  var h = crd('⭐ ' + L10('Plans', 'الباقات'), '<div class="seg"><button type="button" class="' + (!v.enforce ? 'on' : '') + '" onclick="A.enforcePlans(0)">' + L10('Everything free', 'كله مجاني') + '</button><button type="button" class="' + (v.enforce ? 'on' : '') + '" onclick="A.enforcePlans(1)">' + L10('Pro features need Pro', 'مميزات Pro محتاجة Pro') + '</button></div>' +
+    '<p class="mut">' + L10('1) Choose Free or Pro for every feature. 2) Set each club to Free or ⭐ Pro. 3) Optional: give or block a single feature for one club.', '1) اختار مجاني أو Pro لكل ميزة. 2) حدد كل نادي مجاني ولا ⭐ Pro. 3) اختياري: اسمح أو امنع ميزة لنادي معين.') + '</p>');
+  h += crd('🧩 ' + L10('Features – for all clubs', 'المميزات – لكل الأندية'), FEAT_CAT.map(function(c){ return '<h4>' + esc(c[1]) + '</h4><div class="ftl">' + c[2].map(function(f){ var t = featTier(f[0]);
+      return '<div class="ftr"><span>' + f[1] + ' ' + esc(tr(f[2])) + '</span><div class="seg sm"><button type="button" class="' + (t === 'free' ? 'on' : '') + '" onclick="A.featTier(\'' + f[0] + '\',\'free\')">' + L10('Free', 'مجاني') + '</button><button type="button" class="' + (t === 'pro' ? 'on' : '') + '" onclick="A.featTier(\'' + f[0] + '\',\'pro\')">⭐ Pro</button></div></div>'; }).join('') + '</div>'; }).join('') +
+    (v.enforce ? '' : '<p class="mut">⚠️ ' + L10('“Everything free” is on, so these only start to count when you switch to “Pro features need Pro”. Club-specific blocks below always count.', '«كله مجاني» شغال، فده هيتطبق لما تختار «مميزات Pro محتاجة Pro». المنع لنادي معين بيتطبق دايماً.') + '</p>'));
+  if (!clubs.length) return h + crd('🏟', '<p class="mut">' + L10('No active clubs yet.', 'مفيش أندية شغالة لسه.') + '</p>');
+  var c = clubs.filter(function(x){ return x.id === cid; })[0];
+  h += crd('🏟 ' + L10('One club', 'نادي معين'), fld(L10('Club', 'النادي'), '<select onchange="A.ownClub(this.value)"><option value="">' + L10('Choose a club…', 'اختار نادي…') + '</option>' + clubs.map(function(x){ return '<option value="' + esc(x.id) + '"' + (x.id === cid ? ' selected' : '') + '>' + esc(x.name) + ((x.plan || 'free') === 'pro' ? ' ⭐' : '') + '</option>'; }).join('') + '</select>') +
+    (c ? fld(L10('Plan', 'الباقة'), '<select onchange="A.setPlan(' + jsq(c.id) + ',this.value)">' + [['free', L10('Free', 'مجاني')], ['pro', '⭐ Pro']].map(function(o){ return '<option value="' + o[0] + '"' + ((c.plan || 'free') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>') +
+      FEAT_CAT.map(function(g){ return '<h4>' + esc(g[1]) + '</h4><div class="ftl">' + g[2].map(function(f){ var o = featOvr(c.id, f[0]), plan = (c.plan || 'free') === 'pro', eff = o === 'on' ? 1 : o === 'off' ? 0 : !v.enforce || featTier(f[0]) === 'free' || plan ? 1 : 0;
+        return '<div class="ftr"><span>' + f[1] + ' ' + esc(tr(f[2])) + ' <span class="tag ' + (eff ? 'lv' : 'warn') + '">' + (eff ? L10('on', 'متاح') : L10('locked', 'مقفول')) + '</span></span><select aria-label="' + esc(f[2]) + '" onchange="A.featClub(' + jsq(c.id) + ',\'' + f[0] + '\',this.value)">' +
+          [['', L10('Follow the plan', 'حسب الباقة')], ['on', L10('Always give', 'متاح دايماً')], ['off', L10('Block', 'امنع')]].map(function(q){ return '<option value="' + q[0] + '"' + (o === q[0] ? ' selected' : '') + '>' + q[1] + '</option>'; }).join('') + '</select></div>'; }).join('') + '</div>'; }).join('') +
+      '<div class="row">' + btn(L10('Reset this club to its plan', 'رجّع النادي لباقته'), 'A.featClubReset(' + jsq(c.id) + ')', 'sm ghost') + '</div>' : ''));
+  return h; }
+Object.assign(A, {
+  ownSec:function(s){ OWN.sec = s; render(); try { window.scrollTo(0, 0); } catch(e){} },
+  ownClub:function(id){ OWN.cid = id; render(); },
+  featTier:function(f, t){ if (!ADMIN) return; var v = plansCopy(); v.tier[f] = t === 'pro' ? 'pro' : 'free'; v.feat = {}; Object.keys(v.tier).forEach(function(k){ if (v.tier[k] === 'pro') v.feat[k] = 1; }); plansSave(v); },
+  featClub:function(cid, f, o){ if (!ADMIN) return; var v = plansCopy(), c = v.club[cid] = v.club[cid] || {}; if (o === 'on' || o === 'off') c[f] = o; else delete c[f]; if (!Object.keys(c).length) delete v.club[cid]; plansSave(v); },
+  featClubReset:function(cid){ if (!ADMIN || !ask(L10('Remove every special setting of this club?', 'تشيل كل الإعدادات الخاصة بالنادي ده؟'))) return; var v = plansCopy(); delete v.club[cid]; plansSave(v); },
+  enforcePlans:function(on){ if (!ADMIN) return; var v = plansCopy(); v.enforce = !!on; plansSave(v); }
+});
+/* the Owner tab: only for the platform owner, in its own place in the bottom bar */
+TABS.push(['owner', '👑', 'Owner']); VIEWS.owner = vOwner; NAV_GROUPS.push(['owner', '👑', 'Owner', ['owner']]);
+(function(){ var _nt = navTabs; navTabs = function(){ var t = _nt.apply(this, arguments).filter(function(x){ return x[0] !== 'owner'; }); if (typeof ADMIN !== 'undefined' && ADMIN) t = t.concat([['owner', '👑', 'Owner']]); return t; }; })();
+/* platform cards leave Tools (they now live in Owner) */
+(function(){ var _vp = vPlatform; vPlatform = function(){ return UI.tab === 'owner' ? _vp.apply(this, arguments) : ''; }; })();
+/* gates: formats, league, typed rules, picture import */
+(function(){ var _al = allowed; allowed = function(name, args){ if (name === 'f' && args && args[0] === 'fmt' && !proOK('f_' + args[1])){ setTimeout(function(){ toast('⭐ ' + tr(FMTS[args[1]] || '') + ' – ' + tr('This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.')); }, 0); return false; }
+  if (/^(lg|ru)[A-Z]/.test(name) && !proOK('league')) return false; if (/^ru[A-Z]/.test(name) && name !== 'ruCancel' && !proOK('rules')) return false; if (/^scan(Pick|Paste)$/.test(name) && !proOK('scan')){ setTimeout(function(){ toast('⭐ ' + tr('This is a Pro feature for this club. Ask the platform owner to switch the club to Pro.')); }, 0); return false; }
+  if (name === 'playoff' && !proOK('playoff')) return false; return _al(name, args); }; })();
+(function(){ var o = VIEWS.league; VIEWS.league = function(){ if (!proOK('league')) return proLock('league'); var h = o.apply(this, arguments); if (!proOK('rules')) h = h.replace(/<details class="card"><summary><b>🧠[\s\S]*?<\/details>/, ''); return h; }; })();
+
 wrapActs(A); gateActs(A);
 (function(){ var _vv = viewerView; viewerView = function(){ try { if (vwOn()){ var want = lsGet('pm_vtheme', '') || LIVEVIEW.d.th || ''; if (want && document.documentElement.getAttribute('data-theme') !== want) applyTheme(); } } catch(e){} return _vv.apply(this, arguments); }; })();
 
