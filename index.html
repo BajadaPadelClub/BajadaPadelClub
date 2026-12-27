@@ -10273,6 +10273,23 @@ Object.assign(A, {
 });
 (function(){ var o = VIEWS.league; VIEWS.league = function(){ var h = o.apply(this, arguments), L = curLeague(); if (!L || /Pro feature/.test(h) && !/Season league/.test(h)) return h; return h + lgShrCard(L) + puCard(L); }; })();
 cardLeague = lgSharePic; cardResults = stuResults; cardSchedule = stuSchedule;
+/* v33: club all-time ranking picture – same boxed style */
+function stuAllTime(){ var hist = HIST.filter(periodOK), at = allTime(hist).filter(function(r){ return r.m > 0; }).sort(function(a, b){ return b.pts - a.pts || b.w - a.w || b.gd - a.gd; }); if (!at.length){ say('No results yet'); return; }
+  var lv = function(r){ try { var v = levelOf(r.n); return v == null ? '–' : v; } catch(e){ return '–'; } }, pc = function(v){ return Math.round((v || 0) * 100) + '%'; };
+  var mt = at.reduce(function(s, r){ return s + r.m; }, 0) / 4, q = at.filter(function(r){ return r.m >= 5; }), by = function(k){ return (q.length ? q : at).slice().sort(function(a, b){ return (b[k] || 0) - (a[k] || 0); })[0]; };
+  var strk = null; at.forEach(function(r){ var c = 0, b = 0; (r.form || []).forEach(function(f){ c = f === 'W' ? c + 1 : 0; b = Math.max(b, c); }); if (!strk || b > strk.b) strk = { n:r.n, b:b }; });
+  var iron = at.slice().sort(function(a, b){ return b.s - a.s || b.m - a.m; })[0], tit = at.slice().sort(function(a, b){ return b.titles - a.titles; })[0], wr = by('wp'), gd = by('gd'), el = at.filter(function(r){ return r.elo != null; }).sort(function(a, b){ return b.elo - a.elo; })[0];
+  var per = { month:L10('This month', 'الشهر ده'), '30':L10('Last 30 days', 'آخر 30 يوم'), year:L10('This year', 'السنة دي') }[HV.per] || L10('All time', 'كل الوقت');
+  posterMake({ kicker:L10('Club ranking', 'ترتيب النادي'), title:L10('All-time ranking', 'الترتيب العام'), sub:per + (HV.ven ? ' · ' + HV.ven : '') + ' · ' + hist.length + ' ' + tr('sessions'), file:'all-time.png', blocks:[
+    { k:'kpi', items:[[tr('Players'), at.length], [tr('Sessions'), hist.length], [tr('Matches'), Math.round(mt)], [L10('Titles won', 'بطولات'), at.reduce(function(s, r){ return s + r.titles; }, 0)]] },
+    { k:'podium', items:at.slice(0, 3).map(function(r){ return { n:r.n, sub:r.m + ' ' + tr('matches') + ' · ' + pc(r.wp), stat:Math.round(r.pts) + ' ' + tr('pts') }; }) },
+    { k:'title', t:tr('Ranking') }, { k:'table', cols:[['#', 50], [tr('Player'), 270], ['P', 70, 'r'], ['W-L', 110, 'r'], ['Win %', 100, 'r'], ['🏆', 60, 'r'], [tr('Level'), 90, 'r'], [tr('Pts'), 90, 'r']],
+      rows:at.slice(0, 30).map(function(r, i){ var a = [i + 1, r.n, r.m, r.w + '-' + r.l, pc(r.wp), r.titles || '', lv(r), Math.round(r.pts)]; if (R[r.n] && R[r.n].g === 'W') a.col = '#FF8FB1'; return a; }), hl:{ 0:1 } },
+    { k:'title', t:L10('Insights', 'أرقام') }, { k:'insights', items:[['👑', L10('Points leader', 'متصدر النقاط'), at[0].n, Math.round(at[0].pts) + ' ' + tr('pts')], ['📈', L10('Best win rate', 'أعلى نسبة فوز'), wr.n, pc(wr.wp) + ' · ' + wr.m + ' ' + tr('matches')],
+      ['🏆', L10('Most titles', 'أكتر بطولات'), tit && tit.titles ? tit.n : '–', tit ? tit.titles + ' ' + L10('titles', 'بطولات') : ''], ['🛡', L10('Iron player', 'الأكتر حضوراً'), iron.n, iron.s + ' ' + tr('sessions') + ' · ' + iron.m + ' ' + tr('matches')],
+      ['🔥', L10('Longest win streak', 'أطول سلسلة فوز'), strk ? strk.n : '–', strk ? strk.b + ' ' + L10('wins in a row', 'فوز ورا بعض') : ''], ['⭐', el ? L10('Highest level', 'أعلى مستوى') : L10('Best game difference', 'أحسن فارق'), el ? el.n : gd.n, el ? String(lv(el)) : (gd.gd > 0 ? '+' : '') + gd.gd]] }] }); }
+cardAllTime = stuAllTime;
+
 
 wrapActs(A); gateActs(A);
 (function(){ var _vv = viewerView; viewerView = function(){ try { if (vwOn()){ var want = lsGet('pm_vtheme', '') || LIVEVIEW.d.th || ''; if (want && document.documentElement.getAttribute('data-theme') !== want) applyTheme(); } } catch(e){} return _vv.apply(this, arguments); }; })();
