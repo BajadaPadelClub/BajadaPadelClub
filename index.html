@@ -10548,17 +10548,17 @@ function innerKey(){ try { return JSON.stringify([UI.tab, LV.scr, !!RUDRAFT, LGU
 /* league tab: list of seasons → create screen / one season */
 (function(){ var _v = VIEWS.league; VIEWS.league = function(){
   if (typeof proOK === 'function' && !proOK('league')) return _v.apply(this, arguments);
-  var can = canManage(); if (!LG.length && LV.scr === 'season') LV.scr = 'home'; if (LV.scr === 'season' && !LG.some(function(l){ return l.id === (LV.cur || S.lg); })) LV.scr = 'home';
-  if (LV.scr === 'new'){ var keep = LG, keepC = LV.cur, h; LG = []; LV.cur = ''; try { h = _v.apply(this, arguments); } finally { LG = keep; LV.cur = keepC; }
-    return crd('➕ ' + L10('New season', 'موسم جديد'), '<p class="mut">' + L10('Fill the form below, or type/paste your season rules and the app sets them up.', 'املا البيانات تحت، أو اكتب/الصق قواعد الموسم والتطبيق هيظبطها.') + '</p><div class="row">' + btn('✖ ' + L10('Cancel', 'إلغاء'), 'A.lgScr(\'home\')', 'ghost') + '</div>') + h; }
-  if (LV.scr === 'season'){ var L = curLeague(), out = _v.apply(this, arguments), i = out.indexOf('A.lgNew()');
+  var SN = typeof subNav === 'function' ? subNav('league') : '', strip = function(t){ return SN && t.indexOf(SN) === 0 ? t.slice(SN.length) : t; }; var can = canManage(); if (!LG.length && LV.scr === 'season') LV.scr = 'home'; if (LV.scr === 'season' && !LG.some(function(l){ return l.id === (LV.cur || S.lg); })) LV.scr = 'home';
+  if (LV.scr === 'new'){ var keep = LG, keepC = LV.cur, h; LG = []; LV.cur = ''; try { h = _v.apply(this, arguments); } finally { LG = keep; LV.cur = keepC; } h = strip(h);
+    return SN + crd('➕ ' + L10('New season', 'موسم جديد'), '<p class="mut">' + L10('Fill the form below, or type/paste your season rules and the app sets them up.', 'املا البيانات تحت، أو اكتب/الصق قواعد الموسم والتطبيق هيظبطها.') + '</p><div class="row">' + btn('✖ ' + L10('Cancel', 'إلغاء'), 'A.lgScr(\'home\')', 'ghost') + '</div>') + h; }
+  if (LV.scr === 'season'){ var L = curLeague(), out = strip(_v.apply(this, arguments)), i = out.indexOf('A.lgNew()');
     if (i > 0){ var a = out.lastIndexOf('<details', out.lastIndexOf('Create a season', i)), b = out.indexOf('</details>', i); if (a > 0 && b > i) out = out.slice(0, a) + out.slice(b + 10); }
-    return crd('\uD83C\uDFC1 ' + esc(L ? L.name : ''), '<div class="lghd"><span class="mut">' + esc(L ? (L.roll ? L10('Rolling 52 weeks', '52 أسبوع متحركة') : (L.from || '…') + ' → ' + (L.to || '…')) : '') + '</span><div class="row">' +
+    return SN + crd('\uD83C\uDFC1 ' + esc(L ? L.name : ''), '<div class="lghd"><span class="mut">' + esc(L ? (L.roll ? L10('Rolling 52 weeks', '52 أسبوع متحركة') : (L.from || '…') + ' → ' + (L.to || '…')) : '') + '</span><div class="row">' +
       btn((UI.lang === 'ar' ? '→ ' : '← ') + L10('All seasons', 'كل المواسم'), 'A.lgScr(\'home\')', 'sm ghost') + (can ? btn('\uD83D\uDDD1 ' + L10('Delete season', 'امسح الموسم'), 'A.lgDelId(' + jsq(L ? L.id : '') + ')', 'sm danger') : '') + '</div></div>') + out; }
   var list = LG.map(function(L){ var n = 0; try { n = lgSessions(L).filter(function(hh){ return lgIn(L, hh); }).length; } catch(e){}
     return '<div class="lgi"><div><b class="nt">' + esc(L.name) + '</b><div class="mut">' + esc(L.roll ? L10('Rolling 52 weeks', '52 أسبوع متحركة') : (L.from || '…') + ' → ' + (L.to || '…')) + ' · ' + n + ' ' + L10('tournaments', 'بطولات') + '</div></div><div class="acts">' +
       btn(L10('Open', 'افتح'), 'A.lgOpen(' + jsq(L.id) + ')', 'sm pri') + (can ? btn('\uD83D\uDDD1', 'A.lgDelId(' + jsq(L.id) + ')', 'sm danger') : '') + '</div></div>'; }).join('');
-  return crd('\uD83C\uDFC1 ' + L10('Season leagues', 'مواسم الدوري'), (LG.length ? '<div class="lgl">' + list + '</div>' : '<p class="mut">' + L10('No seasons yet.', 'مفيش مواسم لسه.') + '</p>') + (can ? '<div class="row">' + btn('➕ ' + L10('New season', 'موسم جديد'), 'A.lgScr(\'new\')', 'pri') + '</div>' : '')); }; })();
+  return SN + crd('\uD83C\uDFC1 ' + L10('Season leagues', 'مواسم الدوري'), (LG.length ? '<div class="lgl">' + list + '</div>' : '<p class="mut">' + L10('No seasons yet.', 'مفيش مواسم لسه.') + '</p>') + (can ? '<div class="row">' + btn('➕ ' + L10('New season', 'موسم جديد'), 'A.lgScr(\'new\')', 'pri') + '</div>' : '')); }; })();
 (function(){ var n0 = A.lgNew, r0 = A.ruSave, d0 = A.lgDel;
   Object.assign(A, {
     lgScr:function(s){ LV.scr = s === 'new' || s === 'season' ? s : 'home'; RUDRAFT = s === 'home' ? null : RUDRAFT; LGUI.who = ''; render(); try { scrollTo(0, 0); } catch(e){} },
@@ -10569,6 +10569,16 @@ function innerKey(){ try { return JSON.stringify([UI.tab, LV.scr, !!RUDRAFT, LGU
     ruSave:function(){ var c = LG.length, x = r0.apply(this, arguments); if (LG.length > c || (!RUDRAFT && LV.scr === 'new' && LG.length)){ LV.scr = 'season'; render(); } return x; },
     lgDel:function(){ var x = d0.apply(this, arguments); if (!LG.some(function(l){ return l.id === (LV.cur || S.lg); })){ LV.scr = 'home'; render(); } return x; }
   }); })();
+
+/* ================= v37: Owner tab only for the signed-in platform owner (checked by the server: is_admin) ================= */
+function ownerOK(){ try { return ADMIN === true && !!SB && typeof SB.signedIn === 'function' && SB.signedIn() && !LIVEVIEW; } catch(e){ return false; } }
+(function(){ var _nt = navTabs; navTabs = function(){ var t = _nt.apply(this, arguments); return ownerOK() ? t : t.filter(function(x){ return x[0] !== 'owner'; }); };
+  var _ng = navGroups; navGroups = function(){ var g = _ng.apply(this, arguments); return ownerOK() ? g : g.filter(function(x){ return x[0] !== 'owner'; }).map(function(x){ return [x[0], x[1], x[2], x[3].filter(function(k){ return k !== 'owner'; })]; }).filter(function(x){ return x[3].length; }); };
+  var _vo = VIEWS.owner; VIEWS.owner = function(){ if (!ownerOK()){ UI.tab = 'setup'; try { saveUI(); } catch(e){} setTimeout(function(){ try { render(); } catch(e){} }, 0); return ''; } return _vo.apply(this, arguments); };
+  var guard = function(name){ var f = A[name]; if (typeof f !== 'function') return; A[name] = function(t){ if (t === 'owner' && !ownerOK()) return; return f.apply(this, arguments); }; };
+  guard('tab'); guard('goTab');
+  ['clubOut', 'suOut'].forEach(function(k){ var f = A[k]; if (typeof f !== 'function') return; A[k] = function(){ ADMIN = false; if (UI.tab === 'owner') UI.tab = 'setup'; return f.apply(this, arguments); }; });
+  if (UI.tab === 'owner' && !ownerOK()) UI.tab = 'setup'; })();
 
 
 
