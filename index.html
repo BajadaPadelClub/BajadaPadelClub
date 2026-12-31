@@ -11098,6 +11098,182 @@ function mxKey(e, list, sel, it, onDone){ var k = e.key;
 ].join('\n'); document.head.appendChild(st); } catch(e){} })();
 wrapActs(A); gateActs(A);
 
+/* ===== v38 – Batch 1: event dashboard, partner confirmation, places counted in teams, registration deadline + reminder, event templates ===== */
+function lDay(off){ var d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function evById(id){ return X.ev.filter(function(z){ return z.id === id; })[0]; }
+function evDl(e){ return e && +e.dlH > 0 ? evTime(e) - (+e.dlH) * 36e5 : 0; }
+function evPastDl(e){ var d = e && (e.dlAt || evDl(e)); return !!d && Date.now() > d; }
+function tokHash(t){ var h = 5381; t = String(t || ''); for (var i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function newTok(){ var s = ''; try { var a = new Uint8Array(9); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) s += (a[i] % 36).toString(36); } catch(e){ s = Math.random().toString(36).slice(2, 11); } return s; }
+function evTeamUnit(e){ return evTeam(e) && e.unit === 'team'; }
+function fmtWhen(t){ try { return new Date(t).toLocaleString(UI.lang === 'ar' ? 'ar-EG' : 'en-GB', { weekday:'short', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }); } catch(e){ return new Date(t).toISOString().slice(0, 16); } }
+/* teams and solo players among live registrations, in sign-up order */
+function evUnitsOf(e, sts){ sts = sts || { 'in':1, wl:1, pend:1 }; var live = e.reg.filter(function(g){ return sts[g.st]; }), seen = {}, teams = [], solos = [];
+  regOrder({ reg:live }).forEach(function(g){ if (seen[g.n]) return; var p = g.pt ? live.filter(function(z){ return z.n === g.pt && normName(z.pt || '') === normName(g.n); })[0] : null;
+    if (p){ seen[g.n] = seen[p.n] = 1; teams.push({ a:g, b:p, ok:g.pc !== 'pend' && p.pc !== 'pend', at:+g.at || 0 }); } else { seen[g.n] = 1; solos.push(g); } });
+  return { teams:teams, solos:solos }; }
+/* places counted in teams: a team uses 1 place, a solo player half a place – in sign-up order */
+function evRebalance(e){ if (!evTeamUnit(e) || !(+e.cap) || !X.evAuto) return false; var U = evUnitsOf(e, { 'in':1, wl:1 }), units = [], ch = false;
+  U.teams.forEach(function(t){ units.push({ at:t.at, cost:1, m:[t.a, t.b] }); }); U.solos.forEach(function(g){ units.push({ at:+g.at || 0, cost:0.5, m:[g] }); });
+  units.sort(function(a, b){ return a.at - b.at; }); var used = 0, cap = +e.cap;
+  units.forEach(function(u){ var fit = used + u.cost <= cap + 1e-9; if (fit) used += u.cost; u.m.forEach(function(g){ var st = fit ? 'in' : 'wl'; if (g.st !== st){ g.st = st; ch = true; if (st === 'in') admit(g); } }); });
+  return ch; }
+function evTeamCount(e){ var U = evUnitsOf(e, { 'in':1 }), W = evUnitsOf(e, { wl:1 }); return { inT:U.teams.length + U.solos.length / 2, ok:U.teams.filter(function(t){ return t.ok; }).length, pend:U.teams.filter(function(t){ return !t.ok; }).length, solo:U.solos.length, wlT:W.teams.length + W.solos.length / 2 }; }
+var _promote38 = promote;
+promote = function(e){ if (evTeamUnit(e)){ evRebalance(e); return; } return _promote38(e); };
+
+/* ---------- partner confirmation: registration carries a secret token, the partner accepts / declines from his link ---------- */
+var PAT = null;
+(function(){ try { var m = /^(#ev=[^~]*)~pa\.([a-z0-9]{6,20})$/i.exec(location.hash || ''); if (m){ var id = /\.(.+)$/.exec(m[1].slice(4)); PAT = { tok:m[2], ev:id ? decodeURIComponent(id[1]) : '' }; history.replaceState(null, '', location.pathname + location.search + m[1]); } } catch(e){} })();
+var _ibSend38 = ibSend;
+ibSend = function(kind, data, ok){ if (kind === 'reg' && data && !data.out && !data.by && !data.pa && !data.tok && typeof RGX !== 'undefined' && RGX && RGX.mode === 'team' && RGX.pt){ data.tok = newTok(); lsSet('pm_pa_' + data.ev, { tok:data.tok, pt:RGX.pt, n:data.n }); } return _ibSend38.apply(this, arguments); };
+var _applyRegs38 = applyRegs;
+applyRegs = function(){
+  var all = CIB.reg || [], pa = [], rest = [];
+  all.forEach(function(row){ var x = row && (row.data || row); if (x && x.pa) pa.push({ x:x, t:rowAt(row) }); else rest.push(row); });
+  var toks = {}; rest.forEach(function(row){ var x = row && (row.data || row); if (x && x.ev && x.tok && x.mode === 'team' && !X.seenIb['r|' + (x.dev || '') + '|' + x.at + '|' + normName(x.n || '')]) toks[x.ev + '|' + normName(cleanName(x.n || '').slice(0, 30))] = x.tok; });
+  CIB.reg = rest; try { _applyRegs38(); } finally { CIB.reg = all; }
+  var ch = false;
+  Object.keys(toks).forEach(function(k){ var i = k.indexOf('|'), e = evById(k.slice(0, i)); if (!e) return; var g = e.reg.filter(function(z){ return normName(z.n) === k.slice(i + 1); })[0]; if (!g || !g.pt) return;
+    var p = regFind(e, g.pt); if (!p) return; g.tok = toks[k]; ch = true;
+    if (p.by === g.n || !p.ph){ g.pc = p.pc = 'pend'; p.tok = g.tok; } else { g.pc = p.pc = 'ok'; } });
+  pa.sort(function(a, b){ return a.t - b.t; }).forEach(function(P){ var x = P.x, key = 'pa|' + x.pa + '|' + x.at; if (X.seenIb[key]) return; X.seenIb[key] = 1; ch = true;
+    var e = evById(x.ev); if (!e) return; var g = e.reg.filter(function(z){ return z.tok === x.pa && !z.by; })[0] || e.reg.filter(function(z){ return z.tok === x.pa; })[0]; if (!g) return; var p = g.pt ? regFind(e, g.pt) : null;
+    if (x.acc){ g.pc = 'ok'; if (p){ p.pc = 'ok'; var ph = String(x.ph || '').replace(/[^\d+]/g, '').slice(0, 16); if (ph && !p.ph) p.ph = ph; } toast('🤝 ' + (p ? p.n : '') + ' ' + L10('accepted', 'وافق')); }
+    else { g.pc = 'no'; g.pt = ''; g.auto = 0; if (p){ if (p.by === g.n && !p.ph){ var was = p.st; p.st = 'no'; if (was === 'in') promote(e); } else { p.pt = ''; p.pc = ''; } } toast('✖ ' + (p ? p.n : '') + ' ' + L10('declined', 'رفض')); } });
+  X.ev.forEach(function(e){ if (evRebalance(e)) ch = true; });
+  if (ch){ saveX(); PUB.dirty = 1; } };
+
+/* ---------- public data for the club page ---------- */
+var _evPub38 = evPub;
+evPub = function(e){ var o = _evPub38(e); o.unit = evTeamUnit(e) ? 'team' : ''; o.dlAt = evDl(e) || 0; if (evPastDl(e)) o.open = 0;
+  if (o.tf){ var seen = {}; o.tm = []; o.tms = []; o.pth = {}; regOrder(e).forEach(function(g){ if (seen[g.n] || g.st === 'no' || !g.pt) return; var p = regFind(e, g.pt); if (p && p.st !== 'no' && normName(p.pt || '') === normName(g.n)){ seen[g.n] = seen[p.n] = 1; var pend = g.pc === 'pend' || p.pc === 'pend'; o.tm.push([g.n, p.n]); o.tms.push(pend ? 'p' : 'ok'); if (pend && g.tok) o.pth[tokHash(g.tok)] = [g.n, p.n]; } });
+    o.so = regOrder(e).filter(function(g){ return g.st !== 'no' && !seen[g.n]; }).map(function(g){ return [g.n, g.side || 'F']; }); }
+  if (o.unit === 'team'){ var c = evTeamCount(e); o.inT = c.inT; o.wlT = c.wlT; }
+  return o; };
+var _evCard38 = evCard;
+evCard = function(d, e, full){ if (PAT && PAT.ev === e.id && CP.ev === e.id && !PAT.seen){ PAT.seen = 1; CP.ev = ''; } var h = _evCard38(d, e, full);
+  if (e.unit === 'team' && +e.cap){ var inT = +e.inT || 0, left = Math.max(0, +e.cap - inT), pr = '<div class="prog"><div class="bar"><i style="width:' + Math.min(100, Math.round(100 * inT / +e.cap)) + '%"></i></div><span>' + fmtN(inT) + '/' + e.cap + ' ' + L10('teams', 'فرق') + (left ? ' · ' + fmtN(left) + ' ' + L10('team places left', 'أماكن فرق فاضية') : ' · ' + L10('full – waitlist open', 'كامل – قائمة الانتظار مفتوحة')) + (e.wlT ? ' · ⏳' + fmtN(e.wlT) : '') + '</span></div>';
+    h = h.replace(/<div class="prog">[\s\S]*?<\/span><\/div>/, pr); }
+  if (e.dlAt){ var past = Date.now() > e.dlAt, line = '<div class="mut">⏳ ' + (past ? L10('Registration closed', 'التسجيل اتقفل') : L10('Registration closes', 'التسجيل بيقفل') + ' ' + esc(fmtWhen(e.dlAt))) + '</div>';
+    var i = h.indexOf('<div class="prog">'); if (i < 0) i = h.indexOf('<div class="mut">' + (e.inn || []).length); if (i > 0) h = h.slice(0, i) + line + h.slice(i);
+    if (past) h = h.replace(/<div class="row big"><button class="btn pri" onclick="CP\.ev=[^"]*">[\s\S]*?<\/div>/, '<div class="mut">🔒 ' + L10('Registration is closed.', 'التسجيل مقفول.') + '</div>'); }
+  if (full && e.tf){ (e.tm || []).forEach(function(t, ti){ if ((e.tms || [])[ti] === 'p') h = h.replace(new RegExp('(' + esc(t[1]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</span></span>)(</div>)'), '$1 <span class="tag warn">⏳ ' + L10('awaiting partner', 'مستني الشريك') + '</span>$2'); }); }
+  /* partner who opened his invitation link */
+  if (PAT && PAT.ev === e.id && e.pth){ var pr2 = e.pth[tokHash(PAT.tok)];
+    if (pr2) h = h.replace('<div class="card evpub">', '<div class="card evpub"><div class="banner warn pabox"><b>🤝 ' + esc(pr2[0]) + ' ' + L10('named you as his partner', 'اختارك شريكه') + '</b><div class="mut">' + L10('Accept to confirm the team. Your WhatsApp number is optional (only the organiser sees it).', 'وافق عشان الفريق يتأكد. رقم الواتساب اختياري (المنظم بس هيشوفه).') + '</div>' +
+      '<input id="pa_ph" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx"><div class="row big">' + btn('✅ ' + L10('Accept', 'موافق'), 'A.paSend(' + jsq(e.id) + ',1)', 'pri') + btn('✖ ' + L10('Decline', 'رفض'), 'A.paSend(' + jsq(e.id) + ',0)', 'danger') + '</div></div>');
+    else if (lsGet('pm_pa_done_' + PAT.tok, 0)) h = h.replace('<div class="card evpub">', '<div class="card evpub"><div class="banner">' + L10('Thanks – your answer was sent to the organiser.', 'شكراً – ردك وصل للمنظم.') + '</div>'); }
+  /* registrant waiting for his partner */
+  var mine = lsGet('pm_pa_' + e.id, null), myReg = lsGet('pm_myreg_' + e.id, null);
+  if (mine && myReg && e.tm){ var ti = -1; e.tm.forEach(function(t, k){ if (normName(t[0]) === normName(myReg.n) || normName(t[1]) === normName(myReg.n)) ti = k; });
+    var st = ti >= 0 && (e.tms || [])[ti] === 'ok' ? 'ok' : 'p', msg = st === 'ok' ? '✅ ' + L10('Your partner accepted – your team is confirmed.', 'شريكك وافق – فريقك اتأكد.') : '⏳ ' + L10('Waiting for', 'مستنيين') + ' <span class="nt">' + esc(String(mine.pt).replace(/^@/, '')) + '</span> ' + L10('to accept. Send him the link:', 'يوافق. ابعتله اللينك:') + ' ' + btn('📤 ' + L10('Send to my partner', 'ابعت لشريكي'), 'A.paShare(' + jsq(e.id) + ')', 'sm pri');
+    h = h.replace('<div class="card evpub">', '<div class="card evpub"><div class="banner">' + msg + '</div>'); }
+  return h; };
+function fmtN(x){ return (Math.round(x * 2) / 2).toString().replace('.5', '½'); }
+var _rgSend38 = A.rgSend;
+A.rgSend = function(id){ var V = pubCtx(), e = V ? (V.d.ev || []).filter(function(z){ return z.id === id; })[0] : null; if (e && e.dlAt && Date.now() > e.dlAt){ say(L10('Registration is closed.', 'التسجيل مقفول.')); return; } return _rgSend38.apply(A, arguments); };
+Object.assign(A, {
+  paSend:function(id, acc){ if (!PAT) return; var ph = String((($('pa_ph') || {}).value) || '').replace(/[^\d+]/g, ''); if (ph && !validPhone(ph)){ say(L10('Enter a valid WhatsApp number (8–15 digits) or leave it empty', 'اكتب رقم واتساب صحيح (8–15 رقم) أو سيبه فاضي')); return; }
+    ibSend('reg', { ev:id, n:L10('partner', 'شريك'), pa:PAT.tok, acc:acc ? 1 : 0, ph:ph, at:Date.now(), dev:devId() }, function(){ lsSet('pm_pa_done_' + PAT.tok, 1); buzz(30); toast(acc ? L10('Accepted ✅', 'تمت الموافقة ✅') : L10('Declined', 'تم الرفض')); render(); }); },
+  paShare:function(id){ var mine = lsGet('pm_pa_' + id, null), V = pubCtx(); if (!mine) return; var e = V ? (V.d.ev || []).filter(function(z){ return z.id === id; })[0] : null;
+    waShare('🤝 ' + (mine.n || '') + ' ' + L10('registered you as his partner for', 'سجّلك شريكه في') + ' ' + (e ? e.t + ' – ' + dstr(e.date + 'T12:00') + (e.st ? ' ' + e.st : '') : '') + '\n' + L10('Tap to accept or decline 👇', 'دوس عشان توافق أو ترفض 👇') + '\n' + evLink(id, 'pa.' + mine.tok)); }
+});
+
+/* ---------- registration deadline: auto-close, and the reminder the evening before ---------- */
+function evAutoClose(){ if (!(typeof canManage === 'function' && canManage()) || !X || !X.ev) return; var ch = 0;
+  X.ev.forEach(function(e){ if (e.open && evPastDl(e)){ e.open = 0; e.dlClosed = 1; ch++; } }); if (ch){ saveX(); try { pubPush(1); } catch(e){} toast('🔒 ' + ch + ' ' + L10('registration(s) closed at the deadline', 'تسجيل اتقفل في الميعاد')); if (UI.tab === 'club') safeRender(); } }
+try { setInterval(function(){ if (!document.hidden) evAutoClose(); }, 30000); } catch(e){}
+function evRemText(e){ var O = regOrder(e).filter(function(g){ return g.st === 'in'; }), W = regOrder(e).filter(function(g){ return g.st === 'wl'; }), tu = evTeamUnit(e), L = [];
+  L.push('⏰ ' + L10('Reminder', 'تذكير') + ': ' + e.t); L.push('📅 ' + (e.date === lDay(1) ? L10('Tomorrow', 'بكرة') : dstr(e.date + 'T12:00')) + (e.st ? ' ⏰ ' + e.st : '') + (e.venue ? '\n📍 ' + e.venue : ''));
+  if (tu){ var U = evUnitsOf(e, { 'in':1 }); L.push(''); L.push('🤝 ' + L10('Teams', 'الفرق') + ' (' + U.teams.length + ')'); U.teams.forEach(function(t, i){ L.push((i + 1) + '. ' + t.a.n + ' & ' + t.b.n + (t.ok ? '' : ' ⏳')); }); if (U.solos.length){ L.push('🙋 ' + L10('Looking for a partner', 'محتاجين شريك') + ': ' + U.solos.map(function(g){ return g.n + ' (' + (g.side || 'F') + ')'; }).join(', ')); } }
+  else { L.push(''); L.push('👥 ' + L10('Registered', 'المسجلين') + ' (' + O.length + (+e.cap ? '/' + e.cap : '') + ')'); O.forEach(function(g, i){ L.push((i + 1) + '. ' + g.n); }); }
+  if (W.length) L.push('⏳ ' + L10('Waitlist', 'الانتظار') + ': ' + W.map(function(g){ return g.n; }).join(', '));
+  var c = tu ? evTeamCount(e) : null, left = +e.cap ? (tu ? Math.max(0, +e.cap - c.inT) : Math.max(0, +e.cap - O.length)) : 0;
+  if (+e.cap) L.push(left ? '✅ ' + fmtN(left) + ' ' + (tu ? L10('team places left', 'أماكن فرق فاضية') : L10('places left', 'أماكن فاضية')) : '🔴 ' + L10('Full – waitlist open', 'كامل – قائمة انتظار'));
+  if (e.fee) L.push('💵 ' + e.fee + ' EGP'); var d = evDl(e); if (d && e.open) L.push('🔒 ' + L10('Registration closes', 'التسجيل بيقفل') + ' ' + fmtWhen(d));
+  L.push(''); L.push(L10('Register / can\'t come 👇', 'سجّل / اعتذر 👇')); L.push(evLink(e.id)); return L.join('\n'); }
+var _evText38 = evText;
+evText = function(e){ var t = _evText38(e);
+  if (evTeamUnit(e) && +e.cap){ var c = evTeamCount(e), left = Math.max(0, +e.cap - c.inT); t = t.replace(/\n👥 [^\n]*/, '\n🤝 ' + fmtN(c.inT) + '/' + e.cap + ' ' + L10('teams', 'فرق') + (left ? ' – ' + fmtN(left) + ' ' + L10('team places left', 'أماكن فرق فاضية') : ' – ' + L10('full, waitlist open', 'كامل، قائمة انتظار'))); }
+  var d = evDl(e); if (d) t = t.replace('\n' + L10('Register here 👇', 'سجّل هنا 👇'), '\n🔒 ' + L10('Registration closes', 'التسجيل بيقفل') + ' ' + fmtWhen(d) + '\n' + L10('Register here 👇', 'سجّل هنا 👇'));
+  return t; };
+
+/* ---------- organiser dashboard per event ---------- */
+function evCheck(e){ var today = e.date === lDay(0), tu = evTeam(e), live = e.reg.filter(function(g){ return g.st === 'in'; }), items = [];
+  var U = tu ? evUnitsOf(e, { 'in':1 }) : null, pend = e.reg.filter(function(g){ return g.st === 'pend'; }).length;
+  if (pend) items.push([0, pend + ' ' + L10('registration(s) waiting for your approval', 'تسجيل مستني موافقتك')]);
+  if (tu){ if (U.solos.length) items.push([0, U.solos.length + ' ' + L10('solo player(s) to pair', 'لاعب لوحده محتاج شريك')]); var pp = U.teams.filter(function(t){ return !t.ok; }).length; if (pp) items.push([0, pp + ' ' + L10('team(s) waiting for the partner to accept', 'فريق مستني موافقة الشريك')]); }
+  if (e.fee){ var un = live.filter(function(g){ return !g.paid; }).length; items.push([un ? 0 : 1, un ? un + ' ' + L10('unpaid', 'مدفعش') : L10('Everyone paid', 'الكل دفع')]); }
+  if (today){ var nc = live.filter(function(g){ return !g.ci; }).length; items.push([nc ? 0 : 1, nc ? nc + ' ' + L10('not checked in', 'معملوش تسجيل حضور') : L10('Everyone checked in', 'الكل سجّل حضور')]); }
+  if (!(+e.courts)) items.push([0, L10('Number of courts not set', 'عدد الملاعب مش محدد')]);
+  if (+e.cap){ var full = evTeamUnit(e) ? evTeamCount(e).inT >= +e.cap : live.length >= +e.cap; items.push([full ? 1 : 2, full ? L10('All places filled', 'كل الأماكن اتملت') : L10('Places still free', 'لسه فيه أماكن')]); }
+  if (e.open && evPastDl(e)) items.push([0, L10('Deadline passed but registration is open', 'الميعاد عدّى والتسجيل لسه مفتوح')]);
+  return items; }
+function evDash(e){ var tu = evTeam(e), unit = evTeamUnit(e), live = e.reg.filter(function(g){ return g.st === 'in'; }), wl = e.reg.filter(function(g){ return g.st === 'wl'; }), c = unit ? evTeamCount(e) : null, U = tu ? evUnitsOf(e, { 'in':1 }) : null;
+  var tiles = [[unit ? fmtN(c.inT) + (+e.cap ? '/' + e.cap : '') : live.length + (+e.cap ? '/' + e.cap : ''), unit ? L10('Teams in', 'فرق داخلة') : L10('Players in', 'لاعيبة داخلين')], [unit ? fmtN(c.wlT) : wl.length, L10('Waitlist', 'الانتظار')]];
+  if (tu) tiles.push([U.teams.filter(function(t){ return t.ok; }).length, L10('Teams complete', 'فرق كاملة')], [U.teams.filter(function(t){ return !t.ok; }).length, L10('Awaiting partner', 'مستني الشريك')], [U.solos.length, L10('Solo', 'لوحده')]);
+  if (e.fee) tiles.push([live.filter(function(g){ return !g.paid; }).length, L10('Unpaid', 'مدفعش')]);
+  tiles.push([live.filter(function(g){ return g.ci; }).length + '/' + live.length, L10('Checked in', 'حضروا')]);
+  var items = evCheck(e), todo = items.filter(function(x){ return x[0] === 0; }).length;
+  var h = '<div class="evdash"><div class="evready ' + (todo ? 'todo' : 'ok') + '"><b>' + (todo ? '⚠ ' + todo + ' ' + L10('thing(s) to sort out before you start', 'حاجات محتاجة تتظبط قبل البداية') : '✅ ' + L10('Ready to start', 'جاهز للبداية')) + '</b></div>' +
+    '<div class="kp">' + tiles.map(function(t){ return '<div><b dir="ltr">' + t[0] + '</b><span>' + t[1] + '</span></div>'; }).join('') + '</div>' +
+    '<ul class="evchk">' + items.map(function(x){ return '<li class="' + (x[0] === 1 ? 'ok' : x[0] === 2 ? 'info' : 'todo') + '">' + (x[0] === 1 ? '✅' : x[0] === 2 ? 'ℹ️' : '⚠') + ' ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' +
+    '<div class="grid3">' + fld(L10('Courts', 'الملاعب'), '<select onchange="A.evSet(' + jsq(e.id) + ',\'courts\',this.value)"><option value="0">–</option>' + rng(1, 12).map(function(o){ return '<option value="' + o[0] + '"' + (+e.courts === +o[0] ? ' selected' : '') + '>' + o[0] + '</option>'; }).join('') + '</select>') +
+      fld(L10('Start', 'البداية'), '<input type="time" value="' + esc(e.st || '') + '" onchange="A.evSet(' + jsq(e.id) + ',\'st\',this.value)">') +
+      fld(L10('Registration closes', 'التسجيل بيقفل'), dlSel('A.evSet(' + jsq(e.id) + ',\'dlH\',this.value)', e.dlH)) + '</div>' +
+    (tu ? fld(L10('Places counted in', 'الأماكن بتتحسب بـ'), '<div class="seg"><button type="button" class="' + (unit ? '' : 'on') + '" onclick="A.evSet(' + jsq(e.id) + ',\'unit\',\'\')">' + L10('Players', 'لاعيبة') + '</button><button type="button" class="' + (unit ? 'on' : '') + '" onclick="A.evSet(' + jsq(e.id) + ',\'unit\',\'team\')">' + L10('Teams', 'فرق') + '</button></div>') +
+      fld(L10('Places', 'الأماكن'), '<input type="number" inputmode="numeric" min="0" max="200" value="' + (+e.cap || 0) + '" onchange="A.evSet(' + jsq(e.id) + ',\'cap\',this.value)">') : '') +
+    (evDl(e) ? '<div class="mut">🔒 ' + (evPastDl(e) ? L10('Deadline passed', 'الميعاد عدّى') : L10('Closes automatically', 'بيقفل لوحده') + ' ' + esc(fmtWhen(evDl(e)))) + '</div>' : '') +
+    '<div class="row">' + btn('📣 ' + L10('Reminder message', 'رسالة تذكير'), 'A.evRemind(' + jsq(e.id) + ')', 'sm') + btn('💾 ' + L10('Save as template', 'احفظ كقالب'), 'A.tplSave(' + jsq(e.id) + ')', 'sm ghost') + '</div></div>';
+  return h; }
+function dlSel(on, v){ return '<select onchange="' + on + '">' + [[0, L10('No deadline', 'من غير ميعاد')], [1, L10('1 h before start', 'قبلها بساعة')], [2, L10('2 h before', 'قبلها بساعتين')], [3, L10('3 h before', 'قبلها بـ3 ساعات')], [6, L10('6 h before', 'قبلها بـ6 ساعات')], [12, L10('12 h before', 'قبلها بـ12 ساعة')], [24, L10('1 day before', 'قبلها بيوم')], [48, L10('2 days before', 'قبلها بيومين')]].map(function(o){ return '<option value="' + o[0] + '"' + (+v === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>'; }
+/* event templates */
+function tplNext(t){ var now = Date.now(); for (var i = 0; i < 64; i++){ var d = lDay(i), dt = new Date(d + 'T12:00'); if (dt.getDay() === +t.wd && new Date(d + 'T' + (t.st || '20:00')).getTime() > now && !X.ev.some(function(e){ return e.date === d && normName(e.t) === normName(t.t); })) return d; } return lDay(7); }
+function tplCard(){ var T = X.evTpl || [];
+  return '<div class="evtpl"><h4>⚡ ' + L10('Event templates', 'قوالب الأحداث') + '</h4>' + (T.length ? T.map(function(t, i){ var nd = tplNext(t);
+    return '<div class="mrow"><div><b class="nt">' + esc(t.name) + '</b> <span class="mut">' + esc(FMTS[t.fmt] || '') + ' · ' + (+t.cap ? t.cap + ' ' + (t.unit === 'team' ? L10('teams', 'فرق') : L10('players', 'لاعيبة')) : '∞') + (+t.courts ? ' · ' + t.courts + ' ' + L10('courts', 'ملاعب') : '') + (t.fee ? ' · ' + t.fee + ' EGP' : '') + '</span></div><div class="row">' +
+      btn('➕ ' + esc(dstr(nd + 'T12:00')), 'A.tplGo(' + i + ')', 'sm pri') + btn('✕', 'A.tplDel(' + i + ')', 'sm ghost') + '</div></div>'; }).join('') : '<p class="mut">' + L10('Open an event below and press “💾 Save as template”. Then you can create next week\'s event in one tap.', 'افتح حدث تحت ودوس «💾 احفظ كقالب». بعدها تقدر تعمل حدث الأسبوع الجاي بدوسة واحدة.') + '</p>') + '</div>'; }
+function remBanner(){ var tm = lDay(1), hr = new Date().getHours(); if (hr < 17) return '';
+  var L = X.ev.filter(function(e){ return e.date === tm && e.remFor !== e.date; }); if (!L.length) return '';
+  return '<div class="banner warn">📣 ' + L10('Tomorrow:', 'بكرة:') + ' ' + L.map(function(e){ return '<span class="nt">' + esc(e.t) + '</span> ' + btn(L10('Send reminder', 'ابعت تذكير'), 'A.evRemind(' + jsq(e.id) + ')', 'sm pri'); }).join(' ') + '</div>'; }
+var _evAdmin38 = evAdmin;
+evAdmin = function(){ var h = _evAdmin38(); if (!proOK('ev')) return h;
+  X.ev.forEach(function(e){ var mk = 'EVO[' + esc(JSON.stringify(e.id)) + ']=this.open"><summary>', i = h.indexOf(mk); if (i < 0) return; var j = h.indexOf('</summary>', i); if (j < 0) return;
+    if (evTeamUnit(e)){ var cnt = ' · ' + inCount(e) + '/' + (+e.cap || '∞'), ci = h.indexOf(cnt, i); if (ci > 0 && ci < j){ var c = evTeamCount(e), rs = ' · <bdi dir="ltr">' + fmtN(c.inT) + '/' + (+e.cap || '∞') + '</bdi> ' + L10('teams', 'فرق'); h = h.slice(0, ci) + rs + h.slice(ci + cnt.length); j = h.indexOf('</summary>', i); } } j += 10; h = h.slice(0, j) + evDash(e) + h.slice(j); });
+  /* extra fields in "New event" */
+  var extra = '<div class="grid3">' + fld(L10('Courts', 'الملاعب'), '<select id="ev_courts"><option value="0">–</option>' + rng(1, 12).map(function(o){ return '<option value="' + o[0] + '">' + o[0] + '</option>'; }).join('') + '</select>') +
+    fld(L10('Team events: places counted in', 'أحداث الفرق: الأماكن بـ'), '<select id="ev_unit"><option value="">' + L10('Players', 'لاعيبة') + '</option><option value="team">' + L10('Teams', 'فرق') + '</option></select>') +
+    fld(L10('Registration closes', 'التسجيل بيقفل'), dlSel('', 0).replace('<select', '<select id="ev_dlh"')) + '</div>';
+  var k = h.indexOf('<label class="cb"><input type="checkbox" id="ev_b">'); if (k > 0) h = h.slice(0, k) + extra + h.slice(k);
+  var top = h.indexOf('<details class="sub"'); if (top > 0) h = h.slice(0, top) + remBanner() + tplCard() + h.slice(top);
+  return h; };
+var _evNew38 = A.evNew;
+A.evNew = function(){ var before = X.ev.length, courts = +(($('ev_courts') || {}).value || 0), unit = (($('ev_unit') || {}).value || ''), dlh = +(($('ev_dlh') || {}).value || 0);
+  var r = _evNew38.apply(A, arguments); if (X.ev.length > before){ var e = X.ev[X.ev.length - 1]; e.courts = courts; e.unit = evTeam(e) && unit === 'team' ? 'team' : ''; e.dlH = dlh; saveX(); try { pubPush(1); } catch(x){} render(); } return r; };
+Object.assign(A, {
+  evSet:function(id, k, v){ var e = evById(id); if (!e) return;
+    if (k === 'courts') e.courts = Math.max(0, Math.min(40, +v || 0)); else if (k === 'dlH'){ e.dlH = Math.max(0, +v || 0); if (!evPastDl(e) && e.dlClosed){ e.open = 1; e.dlClosed = 0; } } else if (k === 'unit') e.unit = v === 'team' && evTeam(e) ? 'team' : ''; else if (k === 'cap') e.cap = Math.max(0, Math.min(200, Math.round(+v || 0))); else if (k === 'st' && /^\d{1,2}:\d{2}$/.test(v)) e.st = v;
+    if (k === 'unit' || k === 'cap'){ if (evTeamUnit(e)) evRebalance(e); else if (X.evAuto) promote(e); }
+    saveX(); try { pubPush(1); } catch(x){} render(); },
+  evRemind:function(id){ var e = evById(id); if (!e) return; e.remFor = e.date; saveX(); waShare(evRemText(e)); },
+  tplSave:function(id){ var e = evById(id); if (!e) return; dlgShow({ title:'💾 ' + L10('Save as template', 'احفظ كقالب'), msg:L10('Template name', 'اسم القالب'), input:{ type:'text', val:e.t },
+    onOk:function(v){ v = String(v || e.t).trim().slice(0, 40) || e.t; X.evTpl = X.evTpl || []; var t = { name:v, t:e.t, st:e.st || '21:00', venue:e.venue || '', cap:+e.cap || 0, unit:e.unit || '', fmt:e.fmt, beg:e.beg ? 1 : 0, note:e.note || '', ko:e.ko ? 1 : 0, fee:+e.fee || 0, courts:+e.courts || 0, dlH:+e.dlH || 0, wd:new Date(e.date + 'T12:00').getDay() };
+      var i = X.evTpl.findIndex(function(z){ return normName(z.name) === normName(v); }); if (i >= 0) X.evTpl[i] = t; else X.evTpl.push(t); X.evTpl = X.evTpl.slice(-12); saveX(); render(); toast(L10('Template saved', 'القالب اتحفظ')); } }); },
+  tplDel:function(i){ var t = (X.evTpl || [])[i]; if (!t) return; dlgShow({ msg:L10('Delete the template', 'تمسح القالب') + ' “' + t.name + '”?', onOk:function(){ X.evTpl.splice(i, 1); saveX(); render(); } }); },
+  tplGo:function(i){ var t = (X.evTpl || [])[i]; if (!t) return; var d = tplNext(t);
+    if (X.ev.some(function(e){ return e.date === d && normName(e.t) === normName(t.t); })){ say(L10('This event already exists on', 'الحدث ده موجود يوم') + ' ' + dstr(d + 'T12:00')); return; }
+    var e = { id:'e' + uid(), t:t.t, date:d, st:t.st, venue:t.venue, cap:t.cap, fmt:t.fmt, beg:t.beg, note:t.note, rep:0, ko:t.ko, fee:t.fee, open:1, reg:[], at:Date.now(), courts:t.courts, unit:t.unit, dlH:t.dlH };
+    X.ev.push(e); EVO[e.id] = 1; saveX(); try { pubPush(1); } catch(x){} render(); toast('⚡ ' + t.t + ' – ' + dstr(d + 'T12:00')); setTimeout(function(){ A.evShare(e.id); }, 300); }
+});
+/* the tournament made from an event uses its courts */
+var _evTour38 = A.evTour;
+A.evTour = function(id){ var e = evById(id), r = _evTour38.apply(A, arguments); if (e && +e.courts){ S.courts = +e.courts; saveS(); render(); } return r; };
+(function(){ try { var st = document.createElement('style'); st.textContent = '.evdash{border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0 12px;background:var(--in)}.evready{border-radius:10px;padding:8px 10px;margin-bottom:8px}.evready.ok{background:color-mix(in srgb,var(--ok,#10b981) 14%,transparent)}.evready.todo{background:color-mix(in srgb,var(--warn,#f97316) 14%,transparent)}' +
+  '.evdash .kp{grid-template-columns:repeat(3,minmax(0,1fr))}.evdash .kp>div{background:var(--card);padding:8px 4px}.evdash .kp b{font-size:18px}.evchk{list-style:none;margin:8px 0;padding:0}.evchk li{padding:4px 0;font-size:14px}.evchk li.todo{font-weight:600}.evchk li.ok,.evchk li.info{color:var(--mut)}.evtpl{margin:6px 0 12px}.pabox input{margin:8px 0}'; document.head.appendChild(st); } catch(e){} })();
+['paSend', 'paShare'].forEach(function(k){ SCORE_ALLOW[k] = 1; VIEW_ALLOW[k] = 1; });
+wrapActs(A); gateActs(A);
+
 /* ===== boot.js ===== */
 function boot(){ if (window.X3_FRAMED) return;
     loadLocal(); initDB(); clubInit(); applyTheme(); try { loadClubsPub(); applyBrand(); plansLoad(); } catch(e){}
