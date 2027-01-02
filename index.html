@@ -3,7 +3,7 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <!-- Claude artifact capabilities (declare when publishing): {"db":{},"user":{},"sample":{},"dictation":{},"downloads":true} -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0Y23PakwxeWkYFsmqF7rhjIAVi3v/C/9YBhjqY3irGM=' 'sha256-irkPk3SGW1ToRzo9K/Z6WVmZ4tsKjKYwpt83G+dGXls=' 'sha256-3hPMh2BbRpq/6NB2MrHdR7R7ap+lDdctbuDz5EVQWzo=' 'sha256-4xO3JsGYk4RNrYspOrq4WVL68MYgEfMy7s/eRYlD/bU=' 'sha256-5muCsB0TC2OZUnyNgr9D6An8GiZZkg68uwCALRd0+8Q=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; font-src 'self' data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests; frame-src 'none'; child-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0Y23PakwxeWkYFsmqF7rhjIAVi3v/C/9YBhjqY3irGM=' 'sha256-irkPk3SGW1ToRzo9K/Z6WVmZ4tsKjKYwpt83G+dGXls=' 'sha256-iCUebQ5EpQPtA9lRN+KApfx4qtzFOk0F6J3KRdv0pjI=' 'sha256-4xO3JsGYk4RNrYspOrq4WVL68MYgEfMy7s/eRYlD/bU=' 'sha256-5muCsB0TC2OZUnyNgr9D6An8GiZZkg68uwCALRd0+8Q=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; font-src 'self' data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests; frame-src 'none'; child-src 'self'">
 <script>
 /* ===== v8.7: strict Content-Security-Policy support – inline event handlers are run by a small safe interpreter (no eval) ===== */
 (function(){
@@ -12929,12 +12929,12 @@ function stuHeader(x, P, st, o, D, W, logo){ var C = stuCtx(x, P), PAD = 56, y =
     var cn = C.fit((BO ? BO.name : 'Bajada Padel Club').toUpperCase(), W * 0.3, '800', 24, 13), kk = C.fit(kick.toUpperCase(), W * 0.3, '800', 22, 12); C.f('800', 24); var lw1 = x.measureText(cn).width; C.f('800', 22); var lw2 = x.measureText(kk).width, right0 = lx + Math.max(lw1, lw2) + 40, rw = W - PAD - right0;
     C.f('800', 24); C.tx(cn, lx, 100, P.bandSub); C.f('800', 22); C.tx(kk, lx, 136, acc);
     C.f(P.tw, 52, 't'); var tt = C.fit(P.up ? title.toUpperCase() : title, rw, P.tw, 52, 22, 't'); C.tx(tt, W - PAD, 104, P.bandTx, 'right');
-    C.f('500', 24); var sl = psWrap(x, sub, rw).slice(0, 2); sl.forEach(function(l, i){ C.f('500', 24); C.tx(C.fit(l, rw, '500', 24, 12), W - PAD, 146 + i * 30, P.bandSub, 'right'); }); return bh + 44; }
+    var su = P.up ? sub.toUpperCase() : sub; C.f('800', 26, 't'); var sl = psWrap(x, su, rw).slice(0, 2); sl.forEach(function(l, i){ C.tx(C.fit(l, rw, '800', 26, 12, 't'), W - PAD, 148 + i * 32, P.bandSub, 'right'); }); return bh + 44; }
   if (logo && o.o.logo){ x.save(); psRR(x, W / 2 - 72, y, 144, 144, P.r >= 18 ? 72 : 28); x.clip(); x.drawImage(logo, W / 2 - 72, y, 144, 144); x.restore(); if (P.frame){ C.rr(W / 2 - 74, y - 2, 148, 148, P.r >= 18 ? 74 : 30, null, P.frame, 5); } y += 170; }
   C.f('800', 26); C.tx(C.fit((BO ? BO.name : 'Bajada Padel Club').toUpperCase().split('').join(P.gold ? ' ' : ''), W - PAD * 2, '800', 26, 14), W / 2, y + 20, P.sub, 'center'); y += 46;
   C.f(P.tw, P.gold ? 78 : 84, 't'); var t2 = C.fit(P.up ? title.toUpperCase() : title, W - PAD * 2, P.tw, P.gold ? 78 : 84, 30, 't'); if (P.gold){ x.font = P.tw + ' ' + Math.min(78, +x.font.match(/(\d+)px/)[1]) + 'px ' + P.tf; stuGoldText(x, t2, W / 2, y + 70, 'center'); } else C.tx(t2, W / 2, y + 74, P.on, 'center'); y += 100;
   C.f('800', 30); var kw = x.measureText(kick.toUpperCase()).width + 64; C.rr(W / 2 - kw / 2, y, kw, 52, 26, acc); C.tx(kick.toUpperCase(), W / 2, y + 37, thLum(acc) > 0.55 ? '#111111' : '#FFFFFF', 'center'); y += 76;
-  if (sub){ C.f('600', 28); var ls = psWrap(x, sub, W - PAD * 2).slice(0, 2); ls.forEach(function(l){ C.tx(l, W / 2, y + 28, P.sub, 'center'); y += 38; }); }
+  if (sub){ var su = P.up ? sub.toUpperCase() : sub; C.f('800', 32, 't'); var ls = psWrap(x, su, W - PAD * 2).slice(0, 2); ls.forEach(function(l){ var lt = C.fit(l, W - PAD * 2, '800', 32, 16, 't'); if (P.gold) stuGoldText(x, lt, W / 2, y + 32, 'center'); else C.tx(lt, W / 2, y + 32, P.sub, 'center'); y += 42; }); }
   return y + 26; }
 function stuSec(x, P, o, t, y, W){ var C = stuCtx(x, P), acc = o.o.acc || P.acc; C.f('900', 30, 't'); C.tx((P.up ? t.toUpperCase() : t), 56, y + 34, P.on); x.fillStyle = acc; x.fillRect(56, y + 46, 70, 5); return y + 70; }
 /* ---------- schedule layouts ---------- */
@@ -13021,7 +13021,7 @@ function stuPaint(kind, o, logo){ var st = STU_STY[o.style] || STU_STY.club, P =
   var W = kind === 'sched' && (o.lay.sched === 'grid') ? Math.max(o.size === 'wide' ? 1600 : 1080, 300 + Math.max(1, D.C) * 250) : o.size === 'wide' ? 1600 : 1080;
   var draw = function(c){ var x = c.getContext('2d'); x.textBaseline = 'alphabetic'; P.bg(x, c.width, c.height); if (P.frame){ x.strokeStyle = P.frame; x.lineWidth = 10; psRR(x, 14, 14, c.width - 28, c.height - 28, 36); x.stroke(); }
     var y = stuHeader(x, P, st, o, D, W, logo); y = kind === 'sched' ? stuSchedBody(x, P, o, D, W, y) : stuTableBody(x, P, o, D, W, y, o.lay[kind]);
-    if (o.o.note){ var Cx = stuCtx(x, P); Cx.f('500', 24); psWrap(x, o.o.note, W - 112).slice(0, 3).forEach(function(l){ Cx.tx(l, 56, y + 30, P.sub); y += 34; }); y += 10; } return y + 30; };
+    if (o.o.note){ var Cx = stuCtx(x, P), nt = P.up ? o.o.note.toUpperCase() : o.o.note, na = o.o.acc || P.acc; y += 10; x.fillStyle = na; x.fillRect(W / 2 - 40, y, 80, 5); y += 18; Cx.f('800', 30, 't'); psWrap(x, nt, W - 112).slice(0, 3).forEach(function(l){ var lt = Cx.fit(l, W - 112, '800', 30, 14, 't'); if (P.gold) stuGoldText(x, lt, W / 2, y + 32, 'center'); else Cx.tx(lt, W / 2, y + 32, P.on, 'center'); y += 42; }); y += 30; } return y + 30; };
   var m = cv(W, 50), Hn = Math.ceil(draw(m)); var body = cv(W, Hn); draw(body);
   if (!sz[1]) return body;
   /* fixed size: the branding strip is added first so the final picture is exactly the chosen size */
