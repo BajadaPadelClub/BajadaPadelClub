@@ -530,6 +530,10 @@ header.hd .t1{display:block!important;white-space:nowrap!important;overflow:hidd
 .stumine .stusw1{width:22px;height:22px;border-radius:6px}
 .stumine .btn{min-height:32px;padding:0 8px}
 .mrow .row>select,.mrow select{flex:0 0 auto!important;min-width:118px!important;width:auto!important}
+
+.stumorel{margin:4px 2px 0;font-size:12px;font-weight:700}
+.stuseg.stumore{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:4px}
+.stuseg.stumore button{white-space:normal!important;line-height:1.15;text-align:center}
 /* ===== v8.1: text always fits – no cut titles, no squeezed or letter-by-letter words on small phones ===== */
 /* header: club name may use two lines instead of "Bajada Pa…" */
 header.hd .t1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;height:auto!important;max-height:none!important;font-size:clamp(13.5px,3.9vw,17px)!important;line-height:1.15!important;min-width:0;overflow-wrap:break-word}
@@ -13190,6 +13194,91 @@ Object.assign(A, {
   stuOwnLock:function(cid, k, f, v){ if (!ADMIN) return; var p = plansCopy(); p.stuLock = p.stuLock || {}; var c = p.stuLock[cid] = p.stuLock[cid] || {}, q = c[k] = c[k] || {}; if (v) q[f] = v; else delete q[f]; if (!Object.keys(q).length) delete c[k]; if (!Object.keys(c).length) delete p.stuLock[cid]; plansSave(p); },
   stuOwnUnlock:function(cid){ if (!ADMIN) return; var p = plansCopy(); if (p.stuLock) delete p.stuLock[cid]; plansSave(p, L10('Designs unlocked', 'التصميمات اتفتحت')); }
 });
+try { if (typeof gateActs === 'function') gateActs(A); } catch(e){}
+
+
+/* ===== v8.5: the chosen designs are used by every Share button in the app, and every shareable picture is in the Picture studio
+   (player card, Instagram story, monthly recap, session recap, knockout bracket, reports) ===== */
+var STU_MORE = [['card', '\uD83E\uDEAA', 'Player card', 'كارت اللاعب'], ['story', '\uD83D\uDCF7', 'Instagram story', 'ستوري إنستجرام'], ['wrap', '\uD83C\uDF81', 'Monthly recap', 'ملخص الشهر'], ['recap', '\uD83C\uDF19', 'Session recap', 'ملخص الجلسة'], ['bracket', '\uD83C\uDFC6', 'Knock-out bracket', 'شجرة الإقصائيات'], ['report', '\uD83D\uDCCA', 'Reports & receipts', 'التقارير والإيصالات']];
+var STU_KALL = ['sched', 'res', 'rank'].concat(STU_MORE.map(function(q){ return q[0]; }));
+function stuIsMore(k){ return STU_MORE.some(function(q){ return q[0] === k; }); }
+function stuKName(k){ var m = STU_MORE.filter(function(q){ return q[0] === k; })[0]; if (m) return L10(m[2], m[3]); return { sched:L10('Schedule', 'الجدول'), res:L10('Results', 'النتايج'), rank:L10('Ranking', 'الترتيب') }[k] || k; }
+function stuExt(){ var s = (typeof X !== 'undefined' && X && X.stu) || {}; return s.ext === 'classic' ? 'classic' : 'studio'; }
+(function(){ var _cfg = stuCfg; stuCfg = function(){ var o = _cfg.apply(this, arguments), s = (typeof X !== 'undefined' && X && X.stu) || {}; STU_KALL.forEach(function(k){ if (!o.sty[k] || !STU_STY[o.sty[k]]) o.sty[k] = (s.sty && STU_STY[s.sty[k]]) ? s.sty[k] : o.style; }); o.ext = s.ext === 'classic' ? 'classic' : 'studio'; return o; }; })();
+function stuKStyle(k){ try { return stuEff(k, stuCfg()).style; } catch(e){ return 'club'; } }
+/* a design turned into the colours of the pictures that keep their own layout (dark background, light text) */
+function stuTheme(key){ var st = STU_STY[key]; if (!st || key === 'club') return null; var P = st.pal(), sw = st.sw() || [], hx = function(v){ return typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : (typeof v === 'string' && /^#[0-9a-f]{3}$/i.test(v) ? thHex(v) : null); };
+  var cs = [P.band, P.bar, sw[0], sw[1], sw[2], P.card, P.cardTx, P.on, P.acc2].map(hx).filter(Boolean); if (!cs.length) return null;
+  var base = cs.slice().sort(function(a, b){ return thLum(a) - thLum(b); })[0], head = thLum(base) > 0.2 ? thMix(base, '#000000', thLum(base) > 0.6 ? 0.78 : 0.55) : base;
+  var tint = cs.filter(function(c){ return stuDist(c, head) > 60; }).sort(function(a, b){ return stuSat(b) - stuSat(a); })[0] || head, head2 = thMix(thMix(head, tint, 0.22), '#000000', 0.25);
+  var hl = [P.acc, P.acc2, P.barTx, P.headTx, sw[1], sw[2], sw[0], (P.head || [])[0]].map(hx).filter(function(c){ return c && thLum(c) >= 0.3; }).sort(function(a, b){ return stuCR(b, head) - stuCR(a, head); })[0] || '#FFFFFF';
+  if (stuCR(hl, head) < 3) hl = thMix(hl, '#FFFFFF', 0.5);
+  return { head:head, head2:head2, hl:hl, subHead:thMix('#FFFFFF', head, 0.25) }; }
+var STU_TK = null;
+function stuTK(k){ STU_TK = studioOK() ? { k:k, t:Date.now() } : null; }
+(function(){ var _st = shareTheme; shareTheme = function(){ var T = _st.apply(this, arguments); try { if (STU_TK && Date.now() - STU_TK.t < 30000 && studioOK()){ var m = stuTheme(stuKStyle(STU_TK.k)); if (m) T = Object.assign({}, T, m, { dark:true, onHead:'#FFFFFF' }); } } catch(e){} return T; }; })();
+(function(){ var _sc = shareCanvas; shareCanvas = function(){ try { return _sc.apply(this, arguments); } finally { STU_TK = null; } }; })();
+/* ---------- Share buttons outside the studio ---------- */
+function stuFile(k){ return ({ sched:'schedule', res:'results', rank:'ranking' })[k] + '-' + String(stuKStyle(k)).replace(/^my_.*/, 'custom') + '.png'; }
+function stuOut(k, patch){ if (!stuHas(k)) return false; if (patch && patch.src === 'all' && !(HIST || []).length) return false; var o = stuCfg(); if (patch) Object.assign(o.o, patch);
+  stuLogo(function(lg){ var c = null; try { c = stuPaint(k, o, lg); } catch(e){ try { console.error(e); } catch(x){} } if (!c){ say(L10('Could not create the picture', 'مقدرناش نعمل الصورة')); return; } showImage(c, stuFile(k)); }); return true; }
+function stuWrapG(name, kind, studioPath){ var f = window[name]; if (typeof f !== 'function' || f._stu) return; var g = function(){ var a = arguments; if (!studioOK()) return f.apply(this, a);
+    if (studioPath && stuExt() === 'studio'){ try { if (studioPath.apply(null, a)) return; } catch(e){} } stuTK(typeof kind === 'function' ? kind.apply(null, a) : kind); return f.apply(this, a); }; g._stu = 1; window[name] = g; }
+stuWrapG('cardSchedule', 'sched', function(){ return stuOut('sched'); });
+stuWrapG('schedPoster', 'sched', function(){ return stuOut('sched'); });
+stuWrapG('cardResults', 'res', function(){ return stuOut('res'); });
+stuWrapG('cardAllTime', 'rank', function(){ return stuOut('rank', { src:'all' }); });
+stuWrapG('lgSharePic', 'rank', function(){ var L = curLeague(); return L ? stuOut('rank', { src:'lg:' + L.id }) : false; });
+stuWrapG('cardLeague', 'rank', function(){ var L = curLeague(); return L ? stuOut('rank', { src:'lg:' + L.id }) : false; });
+stuWrapG('shareHistResults', 'res'); stuWrapG('cardRecap', 'recap'); stuWrapG('bracketCard', 'bracket'); stuWrapG('wrappedCard', 'wrap');
+stuWrapG('dashCard', 'report'); stuWrapG('receiptCard', 'report'); stuWrapG('incomeCanvas', 'report');
+var STU_PCK = '';
+['cardPlayer', 'padelCard'].forEach(function(n){ var f = window[n]; if (typeof f !== 'function') return; window[n] = function(){ STU_PCK = 'card'; return f.apply(this, arguments); }; });
+(function(){ var f = window.cardStory; if (typeof f === 'function') window.cardStory = function(){ STU_PCK = 'story'; return f.apply(this, arguments); }; })();
+(function(){ var f = window.pcRender; if (typeof f !== 'function') return; window.pcRender = function(n, px, o){ if (!(STU_TK && STU_TK.k === 'wrap' && Date.now() - STU_TK.t < 30000)) stuTK(o && o.size === 'story' && STU_PCK !== 'card' ? 'story' : (STU_PCK || (o && o.size === 'story' ? 'story' : 'card'))); return f.apply(this, arguments); }; })();
+/* ---------- the extra pictures inside the studio ---------- */
+function stuPlayers(){ var ns = {}; try { allTime(HIST).forEach(function(r){ if (r.m > 0) ns[r.n] = 1; }); } catch(e){} try { (S.P || []).forEach(function(p){ ns[p.n] = 1; }); } catch(e){} return Object.keys(ns).sort(function(a, b){ return a.localeCompare(b); }); }
+function stuWrapYm(n){ var ym = ymOf(Date.now()); for (var i = 0; i < 24; i++){ var d = null; try { d = wrapData(n, ym); } catch(e){} if (d) return [ym, d]; var p = ym.split('-'), y = +p[0], m = +p[1] - 1; if (m < 1){ m = 12; y--; } ym = y + '-' + ('0' + m).slice(-2); } return null; }
+function stuMoreState(k){ var pl = stuPlayers(), n = STU.pl && pl.indexOf(STU.pl) >= 0 ? STU.pl : pl[0] || ''; STU.pl = n;
+  if (k === 'card' || k === 'story'){ var px = null; try { px = n ? playerX(n, k === 'story' && pxSessions('tonight').length && playerX(n, 'tonight') ? 'tonight' : 'all') : null; } catch(e){} return { ok:!!px, n:n, pl:pl, msg:L10('No matches yet for this player.', 'لسه مفيش ماتشات للاعب ده.') }; }
+  if (k === 'wrap'){ var w = n ? stuWrapYm(n) : null; return { ok:!!w, n:n, pl:pl, w:w, msg:L10('No finished sessions for this player in the last 2 years.', 'مفيش جلسات خلصانة للاعب ده في آخر سنتين.') }; }
+  if (k === 'recap'){ var g = 0; try { g = games().length; } catch(e){} return { ok:g > 0, msg:L10('No results yet – enter some scores first.', 'لسه مفيش نتايج – دخّل نتايج الأول.') }; }
+  if (k === 'bracket'){ var b = []; try { b = koBracket(); } catch(e){} return { ok:!!(b.length && b[0].length), msg:L10('No knock-out stage yet (Fixed teams with groups).', 'لسه مفيش إقصائيات (فرق ثابتة بمجموعات).') }; }
+  return { ok:false, none:1, msg:L10('These pictures are made from Reports (monthly report, income report) and from payments (receipt). The design you pick here is used for their colours.', 'الصور دي بتتعمل من التقارير (التقرير الشهري وتقرير الدخل) ومن المدفوعات (الإيصال). التصميم اللي تختاره هنا بيتحط على ألوانها.') }; }
+function stuMoreRun(k, st){ var club = (typeof CLUB !== 'undefined' && CLUB && CLUB.name) || undefined;
+  if (k === 'card' || k === 'story'){ var per = k === 'story' && pxSessions('tonight').length && playerX(st.n, 'tonight') ? 'tonight' : 'all', px = playerX(st.n, per), op = UI.pcOpt || { secs:{ kpi:1, form:1, chart:1, people:1, recs:1, badges:1, league:1, qr:1 } };
+    STU_PCK = k; stuTK(k); pcRender(st.n, px, { size:k === 'story' ? 'story' : (op.size && op.size !== 'story' ? op.size : 'post'), secs:op.secs, kpi:pcKpi(px), kicker:pcPeriodLabel(per, px && px.ym), club:club }); return; }
+  if (k === 'wrap'){ stuTK('wrap'); wrappedCard(st.n, st.w[1], club); return; }
+  if (k === 'recap'){ cardRecap(); return; } if (k === 'bracket'){ bracketCard(); return; } }
+function stuMorePrev(){ clearTimeout(STU.t); STU.t = setTimeout(function(){ var k = STU.kind, st = stuMoreState(k); if (!st.ok) return; var mine = function(c){ var im = $('stuPrev'); if (!im || !c) return; try { var s = Math.min(1, 720 / Math.max(c.width, c.height)), t = cv(Math.round(c.width * s), Math.round(c.height * s)); t.getContext('2d').drawImage(c, 0, 0, t.width, t.height); im.src = t.toDataURL('image/jpeg', 0.86); var lb = $('stuDim'); if (lb) lb.textContent = c.width + ' × ' + c.height; } catch(e){} };
+  B4CAP = mine; setTimeout(function(){ if (B4CAP === mine) B4CAP = null; }, 9000); try { stuMoreRun(k, st); } catch(e){ if (B4CAP === mine) B4CAP = null; } }, 120); }
+(function(){ var _p = stuPreview; stuPreview = function(){ if (stuIsMore(STU.kind)) return stuMorePrev(); return _p.apply(this, arguments); }; })();
+function stuSegs(k){ var one = function(q, on, ok){ return '<button type="button" role="tab" aria-selected="' + on + '" class="' + (on ? 'on' : '') + (ok ? '' : ' off') + '" onclick="A.stuKind(\'' + q[0] + '\')">' + q[1] + ' ' + esc(q[2]) + '</button>'; };
+  return '<div class="stuseg" role="tablist">' + [['sched', '\uD83D\uDDD3', stuKName('sched')], ['res', '\uD83C\uDFC6', stuKName('res')], ['rank', '\uD83D\uDCC8', stuKName('rank')]].map(function(q){ return one(q, q[0] === k, stuHas(q[0])); }).join('') + '</div>' +
+    '<p class="mut stumorel">' + L10('More pictures', 'صور تانية') + '</p><div class="stuseg stumore" role="tablist">' + STU_MORE.map(function(q){ return one([q[0], q[1], L10(q[2], q[3])], q[0] === k, true); }).join('') + '</div>'; }
+function stuExtBox(){ var e = stuExt(); return '<h4>\uD83D\uDD17 ' + L10('Share buttons all over the app', 'أزرار المشاركة في كل التطبيق') + '</h4>' + fld(L10('Schedule, results and ranking pictures from any Share button', 'صور الجدول والنتايج والترتيب من أي زرار مشاركة'), '<select id="stuExt" onchange="A.stuExtSet(this.value)"><option value="studio"' + (e === 'studio' ? ' selected' : '') + '>' + esc(L10('Same picture as in the studio (design, layout and size)', 'نفس صورة الاستوديو (التصميم والترتيب والمقاس)')) + '</option><option value="classic"' + (e === 'classic' ? ' selected' : '') + '>' + esc(L10('Boxed picture with highlights, in the studio design colours', 'الصورة المقسمة بالأرقام المميزة، بألوان تصميم الاستوديو')) + '</option></select>') +
+  '<p class="mut">' + L10('Player cards, stories, recaps, brackets and reports always use the design you pick for them here.', 'كروت اللاعبين والستوري والملخصات والإقصائيات والتقارير دايماً بتستخدم التصميم اللي تختاره لها هنا.') + '</p>'; }
+(function(){ var _v = VIEWS.studio; VIEWS.studio = function(){ if (!studioOK()) return _v.apply(this, arguments); var k = STU.kind;
+  if (!stuIsMore(k)){ var h = _v.apply(this, arguments); if (typeof h !== 'string') return h; h = h.replace(/<div class="stuseg" role="tablist">[\s\S]*?<\/div>/, stuSegs(STU.kind)); var e = h.lastIndexOf('</section>'); return e > 0 ? h.slice(0, e) + stuExtBox() + h.slice(e) : h; }
+  var o = stuCfg(), L = stuLockOf(k), cur = L.s && STU_STY[L.s] ? L.s : o.sty[k], keys = Object.keys(STU_STY), i = keys.indexOf(cur), st = stuMoreState(k);
+  var h2 = '<section class="card stu"><h3>\uD83C\uDFA8 ' + L10('Picture studio', 'استوديو الصور') + '</h3><p class="mut">' + L10('Pick a picture, then a design. Your choices are saved for the club and used by every Share button for that picture.', 'اختار الصورة، وبعدين التصميم. اختياراتك بتتحفظ للنادي وبتستخدم في كل زرار مشاركة للصورة دي.') + '</p>' + stuSegs(k);
+  if ((k === 'card' || k === 'story' || k === 'wrap') && st.pl && st.pl.length) h2 += fld(L10('Player', 'اللاعب'), '<select id="stuPl" onchange="A.stuPl(this.value)">' + st.pl.map(function(n){ return '<option value="' + esc(n) + '"' + (n === st.n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>') + (k === 'wrap' && st.w ? '<p class="mut">' + esc(ymLabelEn(st.w[0])) + '</p>' : '');
+  if (st.ok) h2 += '<div class="stuprev"><img id="stuPrev" alt="' + esc(L10('Picture preview', 'معاينة الصورة')) + '"><small id="stuDim" class="mut" aria-live="polite"></small></div><div class="row">' + btn('\uD83D\uDCE4 ' + L10('Share / save picture', 'شارك / احفظ الصورة'), 'A.stuMoreGo()', 'pri') + '</div>';
+  else h2 += '<div class="banner ' + (st.none ? '' : 'warn') + '">' + esc(st.msg) + '</div>';
+  h2 += '<h4>' + L10('Design', 'التصميم') + ' – ' + esc(stuKName(k)) + '</h4><div class="stupick">' + (L.s ? '' : '<button type="button" class="btn ghost sm" aria-label="' + esc(L10('Previous design', 'التصميم اللي قبله')) + '" onclick="A.stuStep(-1)"><span class="stuar">' + (UI.lang === 'ar' ? '›' : '‹') + '</span></button>') + stuSwatch(cur) +
+    (L.s ? '<b class="stulk">\uD83D\uDD12 ' + esc(L10(STU_STY[cur].n[0], STU_STY[cur].n[1])) + '</b>' : stuDesignSel(cur, 'stuDes', 'A.stuDes(this.value)')) + (L.s ? '' : '<button type="button" class="btn ghost sm" aria-label="' + esc(L10('Next design', 'التصميم اللي بعده')) + '" onclick="A.stuStep(1)"><span class="stuar">' + (UI.lang === 'ar' ? '‹' : '›') + '</span></button>') + '</div>' +
+    '<p class="mut stunum">' + (L.s ? L10('The platform owner chose this design for your club.', 'صاحب المنصة اختار التصميم ده لناديك.') : (i + 1) + ' / ' + keys.length + ' · ' + L10('This picture keeps its own layout; the design sets its colours. “My club colours” keeps the normal look.', 'الصورة دي بتحتفظ بترتيبها؛ التصميم بيحدد ألوانها. «ألوان النادي» بتسيب الشكل العادي.')) + '</p>' +
+    (L.s ? '' : '<div class="row">' + btn(L10('Use this design for every picture', 'استخدم التصميم ده لكل الصور'), 'A.stuAll()', 'sm ghost') + '</div>') + stuExtBox() + '</section>';
+  if (st.ok) setTimeout(stuPreview, 0); return h2; }; })();
+Object.assign(A, {
+  stuAll:function(){ if (!STU_GUARD()) return; var o = stuCfg(), v = o.sty[STU.kind]; STU_KALL.forEach(function(k){ o.sty[k] = v; }); o.style = v; stuSave(o); toast(L10('Same design for every picture', 'نفس التصميم لكل الصور')); render(); },
+  stuPl:function(n){ STU.pl = n; render(); },
+  stuExtSet:function(v){ if (!STU_GUARD()) return; var o = stuCfg(); o.ext = v === 'classic' ? 'classic' : 'studio'; stuSave(o); toast(L10('Saved', 'اتحفظ')); },
+  stuMoreGo:function(){ if (!STU_GUARD()) return; var k = STU.kind, st = stuMoreState(k); if (!st.ok){ say(st.msg); return; } if (k === 'card'){ cardPlayer(st.n); return; } if (k === 'story'){ cardStory(st.n); return; } stuMoreRun(k, st); }
+});
+(function(){ var _vf = vFeatures; vFeatures = function(){ var h = _vf.apply(this, arguments); if (typeof h !== 'string' || h.indexOf('stl_rank') < 0) return h; var c = (PLAT.list || []).filter(function(x){ return x.id === OWN.cid; })[0]; if (!c) return h; var L = (PLANS.stuLock || {})[c.id] || {};
+  var more = STU_MORE.map(function(m){ var q = L[m[0]] || {}; return fld(m[1] + ' ' + esc(L10(m[2], m[3])) + ' – ' + L10('design', 'التصميم'), stuDesignSel(q.s || '', 'stl_' + m[0], 'A.stuOwnLock(' + jsq(c.id) + ',\'' + m[0] + '\',\'s\',this.value)', '<option value=""' + (q.s ? '' : ' selected') + '>' + esc(L10('Club chooses', 'النادي يختار')) + '</option>', 1)); }).join('');
+  var j = h.indexOf('A.stuOwnUnlock('); if (j < 0) return h; var r = h.lastIndexOf('<div class="row">', j); return r < 0 ? h : h.slice(0, r) + '<div class="grid2">' + more + '</div>' + h.slice(r); }; })();
 try { if (typeof gateActs === 'function') gateActs(A); } catch(e){}
 
 </script>
