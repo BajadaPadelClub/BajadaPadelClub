@@ -507,6 +507,29 @@ header.hd .t1{display:block!important;white-space:nowrap!important;overflow:hidd
 .stusw i{display:block;width:100%;height:38px;border-radius:9px}
 .chip.on,.chips .chip[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
 
+
+/* v8.4 picture studio: design drop-down, per-picture designs, copy from photo */
+.stupick{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.stupick select{flex:1 1 100%;order:-1;min-width:0;width:100%;font-weight:700;min-height:46px;font-size:15px}
+.stupick .selfull{display:none!important}
+.stupick .btn{flex:0 0 48px;min-width:48px;min-height:44px;padding:0}
+.stuar{font-size:30px;line-height:1;font-weight:700}
+.stupick>.stusw1{flex:1 1 auto;height:44px;border-radius:12px}
+.stupick .stulk{order:-1;flex:1 1 100%}
+.stusw1{display:inline-block;flex:0 0 auto;width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);vertical-align:middle}
+.stulk{flex:1 1 auto;min-width:0}
+.stunum{margin:2px 0 8px;font-size:12.5px}
+.stumap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.stumap button{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:6px 4px;font:inherit;font-size:11.5px;cursor:pointer;min-height:44px;text-align:center;min-width:0}
+.stumap button.on{border-color:var(--acc)}
+.stumap button .stusw1{width:100%;height:22px;border-radius:7px}
+.stumap button span{display:block;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.stumap button b{display:block;font-size:12px}
+.stumine{display:flex;flex-wrap:wrap;gap:6px}
+.stumine .chip{display:inline-flex;align-items:center;gap:6px}
+.stumine .stusw1{width:22px;height:22px;border-radius:6px}
+.stumine .btn{min-height:32px;padding:0 8px}
+.mrow .row>select,.mrow select{flex:0 0 auto!important;min-width:118px!important;width:auto!important}
 /* ===== v8.1: text always fits – no cut titles, no squeezed or letter-by-letter words on small phones ===== */
 /* header: club name may use two lines instead of "Bajada Pa…" */
 header.hd .t1{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block!important;height:auto!important;max-height:none!important;font-size:clamp(13.5px,3.9vw,17px)!important;line-height:1.15!important;min-width:0;overflow-wrap:break-word}
@@ -12993,6 +13016,181 @@ if (typeof document !== 'undefined' && document.readyState !== 'loading' && !PM_
       if (m && VIEWS[m[1]] && !tabAllowed(m[1])) el.style.display = 'none'; }); } catch(e){} }
   var _r = render; render = function(){ var x = _r.apply(this, arguments); hideDead(); setTimeout(hideDead, 40); return x; };
 })();
+
+
+/* ===== v8.4: Picture studio – 22 more designs (41 in total), a separate design for schedule, results and ranking, a drop-down design picker,
+   owner-only Pro access + design lock per club, and "copy a design from a photo" ===== */
+(function(){ if (typeof STU_STY !== 'object') return; var F = STU_FONT, SF = STU_SERIF;
+  var solid = function(c){ return function(x, W, H){ x.fillStyle = c; x.fillRect(0, 0, W, H); }; };
+  var grad = function(a, b, diag){ return function(x, W, H){ var g = diag ? x.createLinearGradient(0, 0, W, H) : x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, W, H); }; };
+  var lines = function(col, gap){ return function(x, W, H){ x.save(); x.strokeStyle = col; x.lineWidth = 1.5; for (var i = gap; i < W; i += gap){ x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (var j = gap; j < H; j += gap){ x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); } x.restore(); }; };
+  var add = function(k, g, n, sw, p){ STU_STY[k] = { n:n, g:g, hd:p.hd || 'center', sw:function(){ return sw; }, pal:function(){ var o = Object.assign({ it:0, up:0, r:18, tf:F, tw:900 }, p); delete o.hd; return o; } }; };
+  add('midnight', 'dark', ['Midnight', 'منتصف الليل'], ['#0A1128', '#00E5FF', '#FFFFFF'], { bg:function(x, W, H){ grad('#0A1128', '#001F54')(x, W, H); x.fillStyle = 'rgba(0,229,255,.07)'; x.beginPath(); x.arc(W * 0.12, H * 0.06, W * 0.3, 0, 7); x.fill(); },
+    on:'#FFFFFF', sub:'rgba(255,255,255,.72)', acc:'#00E5FF', acc2:'#7B61FF', card:'#FFFFFF', cardTx:'#0A1128', cardSub:'#52607A', cardBd:'rgba(0,229,255,.55)', bar:'#001F54', barTx:'#00E5FF', head:['#00E5FF', '#7B61FF'], headTx:'#0A1128', vs:'#7B61FF' });
+  add('graphite', 'dark', ['Graphite', 'جرافيت'], ['#2B2D31', '#FF8A00', '#F5F5F5'], { bg:grad('#34363B', '#1C1D20'), on:'#F5F5F5', sub:'rgba(245,245,245,.7)', acc:'#FF8A00', acc2:'#FFC27A', card:'#3A3D43', cardTx:'#FFFFFF', cardSub:'#B8BBC2', cardBd:'#4A4E55', bar:'#FF8A00', barTx:'#1C1D20', head:['#FF8A00', '#FFC27A'], headTx:'#1C1D20', vs:'#FF8A00', r:12, up:1 });
+  add('matrix', 'dark', ['Matrix', 'ماتريكس'], ['#000000', '#00FF66', '#0B2A16'], { bg:function(x, W, H){ solid('#030604')(x, W, H); lines('rgba(0,255,102,.06)', 48)(x, W, H); },
+    on:'#E8FFEF', sub:'rgba(0,255,102,.75)', acc:'#00FF66', acc2:'#00B347', card:'#0B1A10', cardTx:'#E8FFEF', cardSub:'#7BD89C', cardBd:'#00B347', bar:'#00FF66', barTx:'#031007', head:['#00FF66'], headTx:'#031007', vs:'#00FF66', r:6, tf:'"Courier New",ui-monospace,monospace', tw:800, up:1 });
+  add('cyber', 'dark', ['Cyber', 'سايبر'], ['#0D0221', '#00F0FF', '#FF00A0'], { bg:function(x, W, H){ grad('#0D0221', '#1A0540')(x, W, H); x.save(); x.strokeStyle = 'rgba(255,0,160,.18)'; x.lineWidth = 2; for (var i = 0; i < 14; i++){ var y = H - i * i * 9; if (y < H * 0.55) break; x.beginPath(); x.moveTo(0, y); x.lineTo(W, y); x.stroke(); } x.restore(); },
+    on:'#FFFFFF', sub:'rgba(0,240,255,.8)', acc:'#00F0FF', acc2:'#FF00A0', card:'#1B0B3A', cardTx:'#FFFFFF', cardSub:'#B9A6E8', cardBd:'#FF00A0', bar:'#FF00A0', barTx:'#FFFFFF', head:['#00F0FF', '#FF00A0'], headTx:'#0D0221', vs:'#00F0FF', it:1, up:1, r:10, frame:'#00F0FF' });
+  add('stadium', 'sport', ['Stadium lights', 'أنوار الاستاد'], ['#0B1320', '#FFE066', '#3DDC97'], { bg:function(x, W, H){ solid('#0B1320')(x, W, H); [[0.15, 0], [0.85, 0]].forEach(function(p){ var g = x.createRadialGradient(W * p[0], 0, 10, W * p[0], 0, H * 0.7); g.addColorStop(0, 'rgba(255,240,180,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }); },
+    on:'#FFFFFF', sub:'rgba(255,255,255,.75)', acc:'#FFE066', acc2:'#3DDC97', card:'#FFFFFF', cardTx:'#0B1320', cardSub:'#56627A', cardBd:'rgba(255,224,102,.6)', bar:'#16233A', barTx:'#FFE066', head:['#FFE066', '#3DDC97'], headTx:'#0B1320', vs:'#3DDC97', up:1 });
+  add('tennis', 'sport', ['Padel ball', 'كورة بادل'], ['#DFFF4F', '#0B3D2E', '#FFFFFF'], { bg:function(x, W, H){ solid('#DFFF4F')(x, W, H); x.save(); x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 14; x.beginPath(); x.arc(-W * 0.15, H * 0.5, W * 0.55, -1.1, 1.1); x.stroke(); x.beginPath(); x.arc(W * 1.15, H * 0.5, W * 0.55, Math.PI - 1.1, Math.PI + 1.1); x.stroke(); x.restore(); },
+    on:'#0B3D2E', sub:'#2F5E3F', acc:'#0B3D2E', acc2:'#FF6B35', card:'#FFFFFF', cardTx:'#0B3D2E', cardSub:'#4E6B57', cardBd:'rgba(11,61,46,.25)', bar:'#0B3D2E', barTx:'#DFFF4F', head:['#0B3D2E'], headTx:'#DFFF4F', vs:'#FF6B35', it:1, up:1 });
+  add('emerald', 'lux', ['Emerald luxe', 'زمردي فاخر'], ['#04261C', '#D4AF37', '#F5EBD0'], { bg:function(x, W, H){ grad('#064232', '#021711')(x, W, H); x.strokeStyle = 'rgba(212,175,55,.35)'; x.lineWidth = 3; x.strokeRect(28, 28, W - 56, H - 56); x.strokeRect(40, 40, W - 80, H - 80); },
+    on:'#F5EBD0', sub:'rgba(245,235,208,.75)', acc:'#D4AF37', acc2:'#7FD1AE', card:'#F5EBD0', cardTx:'#04261C', cardSub:'#5A6B5F', cardBd:'#D4AF37', bar:'#021711', barTx:'#D4AF37', head:['#D4AF37'], headTx:'#04261C', vs:'#0E6B4F', tf:SF, tw:800, up:1, gold:1, r:10 });
+  add('pharaoh', 'lux', ['Pharaoh', 'فرعوني'], ['#0B0B0B', '#E6B84A', '#1E3A8A'], { bg:function(x, W, H){ solid('#0B0B0B')(x, W, H); x.save(); x.fillStyle = 'rgba(230,184,74,.07)'; x.beginPath(); x.moveTo(W * 0.5, H * 0.05); x.lineTo(W * 1.05, H * 0.75); x.lineTo(-W * 0.05, H * 0.75); x.fill(); x.restore(); x.fillStyle = '#1E3A8A'; x.fillRect(0, H - 18, W, 18); x.fillStyle = '#E6B84A'; x.fillRect(0, H - 24, W, 6); },
+    on:'#F8E7B9', sub:'rgba(248,231,185,.72)', acc:'#E6B84A', acc2:'#3B5BDB', card:'#F8E7B9', cardTx:'#1A1305', cardSub:'#6B5A33', cardBd:'#E6B84A', bar:'#1E3A8A', barTx:'#F8E7B9', head:['#E6B84A', '#3B5BDB'], headTx:'#0B0B0B', vs:'#1E3A8A', tf:SF, tw:800, up:1, gold:1, r:8 });
+  add('ramadan', 'lux', ['Ramadan nights', 'ليالي رمضان'], ['#1B1446', '#F4C95D', '#FFFFFF'], { bg:function(x, W, H){ grad('#241A5C', '#0E0A2A')(x, W, H); x.save(); x.fillStyle = '#F4C95D'; x.beginPath(); x.arc(W * 0.86, H * 0.07, 62, 0, 7); x.fill(); x.fillStyle = '#241A5C'; x.beginPath(); x.arc(W * 0.86 + 26, H * 0.07 - 14, 56, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.55)'; [[.1, .05], [.22, .12], [.7, .03], [.35, .04], [.6, .1]].forEach(function(p){ x.beginPath(); x.arc(W * p[0], H * p[1], 3, 0, 7); x.fill(); }); x.restore(); },
+    on:'#FFFFFF', sub:'rgba(255,255,255,.72)', acc:'#F4C95D', acc2:'#A78BFA', card:'#FFFFFF', cardTx:'#1B1446', cardSub:'#5E5886', cardBd:'rgba(244,201,93,.6)', bar:'#2E2370', barTx:'#F4C95D', head:['#F4C95D', '#A78BFA'], headTx:'#1B1446', vs:'#A78BFA', tf:SF, tw:800 });
+  add('champagne', 'lux', ['Champagne', 'شامبين'], ['#F7E7CE', '#8C6A3F', '#2B2118'], { bg:grad('#FBF1E1', '#EED8B5'), on:'#2B2118', sub:'#7A6045', acc:'#8C6A3F', acc2:'#C9A25A', card:'#FFFDF8', cardTx:'#2B2118', cardSub:'#7A6045', cardBd:'#E2C99C', bar:'#2B2118', barTx:'#EED8B5', head:['#8C6A3F'], headTx:'#FFFFFF', vs:'#C9A25A', tf:SF, tw:800, r:14 });
+  add('sakura', 'light', ['Sakura', 'ساكورا'], ['#FFF0F5', '#E75480', '#5C2A3D'], { bg:function(x, W, H){ grad('#FFF5F8', '#FFE1EC')(x, W, H); x.fillStyle = 'rgba(231,84,128,.08)'; [[.1, .1, 120], [.9, .3, 160], [.15, .8, 140], [.85, .92, 110]].forEach(function(p){ x.beginPath(); x.arc(W * p[0], H * p[1], p[2], 0, 7); x.fill(); }); },
+    on:'#5C2A3D', sub:'#9A5870', acc:'#E75480', acc2:'#7A3E55', card:'#FFFFFF', cardTx:'#4A2232', cardSub:'#9A5870', cardBd:'#F6C6D6', bar:'#E75480', barTx:'#FFFFFF', head:['#E75480', '#F29BB5'], headTx:'#FFFFFF', vs:'#E75480', r:24 });
+  add('mint', 'light', ['Mint', 'نعناعي'], ['#E8FFF6', '#00A878', '#073B3A'], { bg:grad('#F2FFFA', '#D5F7EA'), on:'#073B3A', sub:'#2E6B5E', acc:'#00A878', acc2:'#FF8C61', card:'#FFFFFF', cardTx:'#073B3A', cardSub:'#4F7C72', cardBd:'#BDEFD9', bar:'#073B3A', barTx:'#7DF0C4', head:['#00A878', '#073B3A'], headTx:'#FFFFFF', vs:'#FF8C61', r:20 });
+  add('slate', 'light', ['Slate', 'رمادي أنيق'], ['#E2E8F0', '#334155', '#6366F1'], { bg:solid('#EEF2F7'), on:'#0F172A', sub:'#475569', acc:'#6366F1', acc2:'#0EA5E9', card:'#FFFFFF', cardTx:'#0F172A', cardSub:'#64748B', cardBd:'#CBD5E1', bar:'#334155', barTx:'#FFFFFF', head:['#6366F1', '#0EA5E9'], headTx:'#FFFFFF', vs:'#94A3B8', r:14, hd:'band', band:'#334155', bandTx:'#FFFFFF', bandSub:'rgba(255,255,255,.75)' });
+  add('desert', 'light', ['Desert', 'صحراوي'], ['#EAD7B7', '#C0562F', '#3E2A1E'], { bg:function(x, W, H){ solid('#F1E3C8')(x, W, H); x.fillStyle = 'rgba(192,86,47,.12)'; x.beginPath(); x.moveTo(0, H); x.quadraticCurveTo(W * 0.3, H - 260, W * 0.6, H - 120); x.quadraticCurveTo(W * 0.85, H - 30, W, H - 160); x.lineTo(W, H); x.fill(); },
+    on:'#3E2A1E', sub:'#7A5A44', acc:'#C0562F', acc2:'#E3A857', card:'#FFF9EE', cardTx:'#3E2A1E', cardSub:'#7A5A44', cardBd:'#E2CDA6', bar:'#3E2A1E', barTx:'#F1C27D', head:['#C0562F', '#E3A857'], headTx:'#FFFFFF', vs:'#C0562F', up:1, r:12 });
+  add('vapor', 'color', ['Vaporwave', 'فيبرويف'], ['#2D1B69', '#FF6AD5', '#26E5FF'], { bg:grad('#2D1B69', '#FF6AD5'), on:'#FFFFFF', sub:'rgba(255,255,255,.8)', acc:'#26E5FF', acc2:'#FFE45E', card:'rgba(255,255,255,.93)', cardTx:'#2D1B69', cardSub:'#6E5A9E', cardBd:'rgba(255,255,255,0)', bar:'#2D1B69', barTx:'#26E5FF', head:['#26E5FF', '#FFE45E'], headTx:'#2D1B69', vs:'#FF6AD5', it:1, up:1, r:16 });
+  add('glass', 'color', ['Glass', 'زجاجي'], ['#667EEA', '#764BA2', '#FFFFFF'], { bg:function(x, W, H){ grad('#667EEA', '#764BA2', 1)(x, W, H); x.fillStyle = 'rgba(255,255,255,.12)'; x.beginPath(); x.arc(W * 0.85, H * 0.15, W * 0.28, 0, 7); x.fill(); x.beginPath(); x.arc(W * 0.1, H * 0.7, W * 0.22, 0, 7); x.fill(); },
+    on:'#FFFFFF', sub:'rgba(255,255,255,.8)', acc:'#FFFFFF', acc2:'#FFD166', card:'rgba(255,255,255,.9)', cardTx:'#2B2358', cardSub:'#6A62A0', cardBd:'rgba(255,255,255,0)', bar:'#3B2E7E', barTx:'#FFFFFF', head:['#FFFFFF', '#FFD166'], headTx:'#3B2E7E', vs:'#764BA2', r:26 });
+  add('coral', 'color', ['Coral reef', 'مرجاني'], ['#FF7F6E', '#00777A', '#FFFFFF'], { bg:grad('#FF7F6E', '#FFB199', 1), on:'#003F41', sub:'rgba(0,63,65,.8)', acc:'#00777A', acc2:'#FFFFFF', card:'#FFFFFF', cardTx:'#003F41', cardSub:'#4D7D7E', cardBd:'rgba(255,255,255,0)', bar:'#00777A', barTx:'#FFFFFF', head:['#00777A'], headTx:'#FFFFFF', vs:'#FF7F6E', r:22 });
+  add('bauhaus', 'color', ['Bauhaus', 'باوهاوس'], ['#F2E8CF', '#D62828', '#1D4ED8'], { bg:function(x, W, H){ solid('#F2E8CF')(x, W, H); x.fillStyle = '#D62828'; x.beginPath(); x.arc(W, 0, 200, 0, 7); x.fill(); x.fillStyle = '#F7B801'; x.fillRect(0, H - 150, 150, 150); x.fillStyle = '#1D4ED8'; x.beginPath(); x.moveTo(W, H); x.lineTo(W - 220, H); x.lineTo(W, H - 220); x.fill(); },
+    on:'#111111', sub:'#444444', acc:'#D62828', acc2:'#1D4ED8', card:'#FFFFFF', cardTx:'#111111', cardSub:'#555555', cardBd:'#111111', bar:'#111111', barTx:'#F7B801', head:['#D62828', '#1D4ED8', '#F7B801'], headTx:'#FFFFFF', vs:'#D62828', up:1, r:0 });
+  add('news', 'classic', ['Newspaper', 'جرنال'], ['#F3EFE6', '#111111', '#8B0000'], { bg:solid('#F3EFE6'), on:'#111111', sub:'#4A4A4A', acc:'#8B0000', acc2:'#111111', card:'#FBF8F1', cardTx:'#111111', cardSub:'#555555', cardBd:'#111111', bar:'#111111', barTx:'#F3EFE6', head:['#111111'], headTx:'#F3EFE6', vs:'#8B0000', tf:SF, tw:800, r:0, hd:'band', band:'#111111', bandTx:'#F3EFE6', bandSub:'rgba(243,239,230,.75)' });
+  add('chalk', 'classic', ['Chalkboard', 'سبورة'], ['#23332B', '#FFFFFF', '#F6D365'], { bg:function(x, W, H){ solid('#2A3D33')(x, W, H); x.strokeStyle = '#8B5E3C'; x.lineWidth = 22; x.strokeRect(11, 11, W - 22, H - 22); },
+    on:'#F4F4EE', sub:'rgba(244,244,238,.72)', acc:'#F6D365', acc2:'#9AD0EC', card:'#34493E', cardTx:'#F4F4EE', cardSub:'#C9D3CC', cardBd:'rgba(244,244,238,.5)', bar:'#1C2922', barTx:'#F6D365', head:['#F6D365', '#9AD0EC'], headTx:'#1C2922', vs:'#F6D365', r:10 });
+  add('blueprint', 'classic', ['Blueprint', 'بلوبرنت'], ['#0F4C81', '#FFFFFF', '#9FD3FF'], { bg:function(x, W, H){ solid('#0F4C81')(x, W, H); lines('rgba(255,255,255,.09)', 40)(x, W, H); },
+    on:'#FFFFFF', sub:'rgba(255,255,255,.75)', acc:'#9FD3FF', acc2:'#FFFFFF', card:'#1A5E99', cardTx:'#FFFFFF', cardSub:'#CFE6FF', cardBd:'rgba(255,255,255,.7)', bar:'#0A365C', barTx:'#9FD3FF', head:['#FFFFFF'], headTx:'#0F4C81', vs:'#9FD3FF', up:1, r:4, tf:'"Courier New",ui-monospace,monospace', tw:800 });
+  add('navycream', 'classic', ['Navy & cream', 'كحلي وكريمي'], ['#F8F1E5', '#14213D', '#FCA311'], { bg:solid('#F8F1E5'), on:'#14213D', sub:'#4B5874', acc:'#FCA311', acc2:'#14213D', card:'#FFFFFF', cardTx:'#14213D', cardSub:'#5B6680', cardBd:'#E7DCC8', bar:'#14213D', barTx:'#FCA311', head:['#14213D', '#FCA311'], headTx:'#FFFFFF', vs:'#FCA311', r:12, hd:'band', band:'#14213D', bandTx:'#FFFFFF', bandSub:'rgba(255,255,255,.75)' });
+  var G = { club:'club', neon:'dark', gold:'lux', clean:'light', lime:'sport', sheet:'classic', night:'dark', ocean:'dark', sunset:'color', mono:'light', royal:'lux', court:'sport', clay:'sport', carbon:'sport', pastel:'light', retro:'classic', ice:'light', fire:'dark', forest:'dark' };
+  Object.keys(G).forEach(function(k){ if (STU_STY[k] && !STU_STY[k].g) STU_STY[k].g = G[k]; });
+})();
+var STU_GRPS = [['club', 'Club', 'النادي'], ['mine', 'My designs (from photos)', 'تصميماتي (من صور)'], ['dark', 'Dark', 'غامق'], ['light', 'Light', 'فاتح'], ['color', 'Colourful', 'ملوّن'], ['sport', 'Sport', 'رياضي'], ['lux', 'Luxury', 'فاخر'], ['classic', 'Classic & print', 'كلاسيك']];
+function stuBuiltIn(){ return Object.keys(STU_STY).filter(function(k){ return !/^my_/.test(k); }); }
+/* ---------- designs copied from photos (saved with the club) ---------- */
+function stuHex(r, g, b){ var h = function(v){ v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? '0' : '') + v.toString(16); }; return ('#' + h(r) + h(g) + h(b)).toUpperCase(); }
+function stuRgb(h){ h = thHex(h); return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+function stuDist(a, b){ a = stuRgb(a); b = stuRgb(b); return Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2)); }
+function stuSat(h){ var c = stuRgb(h), mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return mx ? (mx - mn) / mx : 0; }
+function stuCR(a, b){ var L = function(h){ var c = stuRgb(h).map(function(v){ v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }, x = L(a), y = L(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function stuOn(bg, pref){ if (pref && stuCR(pref, bg) >= 3) return pref; return stuCR('#FFFFFF', bg) >= stuCR('#111111', bg) ? '#FFFFFF' : '#111111'; }
+function stuFromSpec(sp){ var dark = thLum(sp.bg) < 0.5, on = stuOn(sp.bg, sp.tx), card = sp.card, cTx = stuOn(card, sp.ctx), acc = sp.acc, acc2 = sp.acc2 || thMix(acc, dark ? '#FFFFFF' : '#000000', 0.35);
+  var bar = sp.band || (dark ? thMix(sp.bg, '#000000', 0.45) : (thLum(acc2) < 0.45 ? acc2 : thMix(acc, '#000000', 0.55))), barTx = stuOn(bar, acc), accOn = stuCR(acc, sp.bg) >= 1.6 ? acc : acc2;
+  var P = { bg:function(x, W, H){ var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, sp.bg); g.addColorStop(1, sp.bg2 || sp.bg); x.fillStyle = g; x.fillRect(0, 0, W, H); },
+    on:on, sub:thMix(on, sp.bg, 0.3), acc:accOn, acc2:acc2, card:card, cardTx:cTx, cardSub:thMix(cTx, card, 0.4), cardBd:stuDist(card, sp.bg) < 40 ? thMix(card, acc, 0.5) : 'rgba(0,0,0,0)', bar:bar, barTx:barTx,
+    head:[acc, acc2], headTx:stuOn(acc), vs:acc2, r:sp.r == null ? 16 : sp.r, tf:STU_FONT, tw:900, it:0, up:sp.up ? 1 : 0 };
+  if (sp.band){ P.band = sp.band; P.bandTx = stuOn(sp.band); P.bandSub = thMix(P.bandTx, sp.band, 0.3); }
+  return { n:[sp.name, sp.name], g:'mine', hd:sp.band ? 'band' : 'center', sw:function(){ return [sp.bg, acc, card]; }, pal:function(){ return Object.assign({}, P); } }; }
+function stuRegMine(){ try { Object.keys(STU_STY).forEach(function(k){ if (/^my_/.test(k)) delete STU_STY[k]; }); ((X && X.stu && X.stu.mine) || []).forEach(function(sp){ if (sp && sp.id && sp.bg) STU_STY['my_' + sp.id] = stuFromSpec(sp); }); } catch(e){} }
+/* reads the main colours of a picture: background, header band, cards, highlight colours */
+function stuAnalyze(img){ var Wd = 160, Ht = Math.max(40, Math.round(img.height / img.width * Wd)), c = cv(Wd, Ht), x = c.getContext('2d'); x.drawImage(img, 0, 0, Wd, Ht);
+  var d = x.getImageData(0, 0, Wd, Ht).data, px = function(i, j){ var k = (j * Wd + i) * 4; return [d[k], d[k + 1], d[k + 2]]; };
+  var hist = function(test){ var m = {}; for (var j = 0; j < Ht; j++) for (var i = 0; i < Wd; i++){ if (test && !test(i, j)) continue; var p = px(i, j), key = (p[0] >> 4) + '-' + (p[1] >> 4) + '-' + (p[2] >> 4), e = m[key] || (m[key] = { n:0, r:0, g:0, b:0 }); e.n++; e.r += p[0]; e.g += p[1]; e.b += p[2]; }
+    return Object.keys(m).map(function(k){ var e = m[k]; return { n:e.n, h:stuHex(e.r / e.n, e.g / e.n, e.b / e.n) }; }).sort(function(a, b){ return b.n - a.n; }); };
+  var bw = Math.max(3, Math.round(Wd * 0.05)), edge = hist(function(i, j){ return (i < bw || i >= Wd - bw) && j > Ht * 0.2; }), bg = edge[0] ? edge[0].h : '#FFFFFF';
+  var low = hist(function(i, j){ return (i < bw || i >= Wd - bw) && j > Ht * 0.8; }), bg2 = low[0] && stuDist(low[0].h, bg) > 18 ? low[0].h : bg;
+  var top = hist(function(i, j){ return j < Ht * 0.14; }), tn = Wd * Math.floor(Ht * 0.14) || 1, band = top[0] && top[0].n / tn > 0.5 && stuDist(top[0].h, bg) > 70 ? top[0].h : '';
+  var all = hist(), tot = Wd * Ht, near = function(h, list, lim){ return list.some(function(z){ return z && stuDist(h, z) < lim; }); };
+  var card = ''; all.forEach(function(e){ if (!card && e.n / tot > 0.04 && !near(e.h, [bg, bg2, band], 45)) card = e.h; });
+  if (!card) card = thLum(bg) < 0.5 ? '#FFFFFF' : (thLum(bg) > 0.9 ? '#FFFFFF' : thMix(bg, '#FFFFFF', 0.75));
+  var cands = all.filter(function(e){ return e.n / tot > 0.003 && stuSat(e.h) > 0.35 && thLum(e.h) > 0.12 && !near(e.h, [bg, bg2, card, band], 60); })
+    .map(function(e){ return { h:e.h, s:stuSat(e.h) * Math.log(1 + e.n) }; }).sort(function(a, b){ return b.s - a.s; });
+  var acc = cands[0] ? cands[0].h : (band || (thLum(bg) < 0.5 ? '#E6FF00' : '#2F6FE4')), acc2 = ''; cands.forEach(function(e){ if (!acc2 && stuDist(e.h, acc) > 90) acc2 = e.h; });
+  var txs = hist(function(i, j){ var p = px(i, j), b = stuRgb(bg); return Math.abs(p[0] - b[0]) + Math.abs(p[1] - b[1]) + Math.abs(p[2] - b[2]) > 200; });
+  return { bg:bg, bg2:bg2, band:band, card:card, acc:acc, acc2:acc2, tx:txs[0] ? txs[0].h : '', r:16, up:1 }; }
+/* what kind of picture it is (reads the words; needs internet the first time) */
+function stuDetectKind(c){ var txt = '', done = false;
+  return new Promise(function(res){ var fin = function(k){ if (!done){ done = true; res(k); } }; setTimeout(function(){ fin(null); }, 45000);
+    if (typeof scLoadOCR !== 'function') return fin(null);
+    scLoadOCR().then(function(T){ return T.createWorker(UI.lang === 'ar' ? 'eng+ara' : 'eng', 1, { workerPath:SC_TJS + 'worker.min.js', corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1', langPath:'https://tessdata.projectnaptha.com/4.0.0' }); })
+      .then(function(w){ return w.recognize(c).then(function(r){ txt = (r && r.data && r.data.text) || ''; try { w.terminate(); } catch(e){} }); })
+      .then(function(){ fin(stuKindOf(txt)); }).catch(function(){ fin(null); }); }); }
+function stuKindOf(t){ t = String(t || '').toLowerCase(); var n = function(rx){ return (t.match(rx) || []).length; };
+  var sc = n(/court|round|\bvs\b|schedule|match ?\d|ملعب|جولة|جدول/g) * 2 + n(/\d{1,2}[:.]\d{2}/g), rk = n(/rank|ranking|league|season|standing|leaderboard|ترتيب|دوري|تصنيف/g) * 3, rs = n(/result|winner|champion|final|runner|نتا|البطل|الفائز/g) * 3, tb = n(/\bpts\b|points|\bw\b|\bl\b|win ?%|diff|نقط/g);
+  if (!sc && !rk && !rs && !tb) return null; if (sc >= rk + rs + tb && sc > 1) return { k:'sched', lay:n(/court|ملعب/g) >= 2 ? 'grid' : n(/round|جولة/g) >= 2 ? 'cards' : 'list' };
+  var k = rk > rs ? 'rank' : 'res'; return { k:k, lay:/champion|winner|البطل|1st/.test(t) ? 'podium' : 'table' }; }
+/* ---------- access: Picture studio is Pro and needs the platform owner's OK ---------- */
+try { FEAT_CAT.forEach(function(c){ if (c[0] === 'tools' && !c[2].some(function(f){ return f[0] === 'studio'; })) c[2].push(['studio', '\uD83D\uDDBC', 'Picture studio']); }); } catch(e){}
+(function(){ var _ft = featTier; featTier = function(f){ if (f === 'studio'){ var t = (PLANS && PLANS.tier) || {}; return t.studio === 'free' ? 'free' : 'pro'; } return _ft.apply(this, arguments); }; })();
+function stuAccess(c){ if (!c) return false; var o = featOvr(c.id, 'studio'); if (o === 'on') return true; if (o === 'off') return false; if ((c.plan || 'free') === 'pro') return true; return !!(PLANS && PLANS.tier && PLANS.tier.studio === 'free'); }
+function studioOK(){ if (typeof ADMIN !== 'undefined' && ADMIN) return true; return !!(typeof CLUB !== 'undefined' && CLUB && CLUB.id && stuAccess(CLUB)); }
+function stuLockOf(kind){ try { var L = (PLANS && PLANS.stuLock && CLUB && CLUB.id && PLANS.stuLock[CLUB.id]) || {}; return L[kind] || {}; } catch(e){ return {}; } }
+/* ---------- config: one design per picture type + the owner's lock ---------- */
+(function(){ var _cfg = stuCfg; stuCfg = function(){ stuRegMine(); var o = _cfg.apply(this, arguments), s = (typeof X !== 'undefined' && X && X.stu) || {}; if (!STU_STY[o.style]) o.style = 'club';
+  o.sty = Object.assign({}, s.sty || {}); ['sched', 'res', 'rank'].forEach(function(k){ if (!o.sty[k] || !STU_STY[o.sty[k]]) o.sty[k] = o.style; }); o.mine = (s.mine || []).slice(); return o; }; })();
+function stuEff(kind, o){ var e = JSON.parse(JSON.stringify(o)), L = stuLockOf(kind); e.style = L.s && STU_STY[L.s] ? L.s : (o.sty && o.sty[kind]) || o.style; if (L.l && (STU_LAY[kind] || []).some(function(q){ return q[0] === L.l; })) e.lay[kind] = L.l; return e; }
+(function(){ var _sp = stuPaint; stuPaint = function(kind, o, logo){ return _sp.call(this, kind, stuEff(kind, o), logo); }; })();
+/* ---------- the studio screen: design drop-down, per-picture designs, copy from photo ---------- */
+function stuDesignSel(cur, id, on, extra, noMine){ return '<select id="' + id + '" onchange="' + on + '" aria-label="' + esc(L10('Design', 'التصميم')) + '">' + (extra || '') + STU_GRPS.filter(function(g){ return !(noMine && g[0] === 'mine'); }).map(function(g){ var ks = Object.keys(STU_STY).filter(function(k){ return (STU_STY[k].g || 'dark') === g[0]; }); if (!ks.length) return '';
+  return '<optgroup label="' + esc(L10(g[1], g[2])) + '">' + ks.map(function(k){ return '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + esc(L10(STU_STY[k].n[0], STU_STY[k].n[1])) + '</option>'; }).join('') + '</optgroup>'; }).join('') + '</select>'; }
+function stuSwatch(k){ var z = STU_STY[k] || STU_STY.club, c = z.sw(); return '<i class="stusw1" aria-hidden="true" style="background:linear-gradient(135deg,' + c[0] + ' 0 48%,' + c[1] + ' 48% 74%,' + (c[2] || c[1]) + ' 74%)"></i>'; }
+var STU_CP = { st:'', msg:'', as:'auto' };
+(function(){ var _v = VIEWS.studio; VIEWS.studio = function(){
+  if (!studioOK()) return crd('\uD83C\uDFA8 ' + L10('Picture studio', 'استوديو الصور') + ' <span class="tag warn">⭐ Pro</span>', '<p class="mut">' + L10('Picture studio is a Pro feature. Ask the platform owner to turn it on for your club.', 'استوديو الصور ميزة Pro. اطلب من صاحب المنصة يفعّلها لناديك.') + '</p>');
+  var h = _v.apply(this, arguments); if (typeof h !== 'string') return h; var o = stuCfg(), k = STU.kind, L = stuLockOf(k), cur = L.s && STU_STY[L.s] ? L.s : o.sty[k], names = { sched:L10('Schedule', 'الجدول'), res:L10('Results', 'النتايج'), rank:L10('Ranking', 'الترتيب') };
+  var keys = Object.keys(STU_STY), i = keys.indexOf(cur);
+  var pick = '<div class="stupick">' + (L.s ? '' : '<button type="button" class="btn ghost sm" aria-label="' + esc(L10('Previous design', 'التصميم اللي قبله')) + '" onclick="A.stuStep(-1)"><span class="stuar">' + (UI.lang === 'ar' ? '›' : '‹') + '</span></button>') + stuSwatch(cur) +
+    (L.s ? '<b class="stulk">\uD83D\uDD12 ' + esc(L10(STU_STY[cur].n[0], STU_STY[cur].n[1])) + '</b>' : stuDesignSel(cur, 'stuDes', 'A.stuDes(this.value)')) +
+    (L.s ? '' : '<button type="button" class="btn ghost sm" aria-label="' + esc(L10('Next design', 'التصميم اللي بعده')) + '" onclick="A.stuStep(1)"><span class="stuar">' + (UI.lang === 'ar' ? '‹' : '›') + '</span></button>') + '</div>' +
+    '<p class="mut stunum">' + (L.s ? L10('The platform owner chose this design for your club.', 'صاحب المنصة اختار التصميم ده لناديك.') : (i + 1) + ' / ' + keys.length + ' · ' + L10('This design is for the ', 'التصميم ده لصورة ') + names[k] + L10(' picture only.', ' بس.')) + '</p>' +
+    '<div class="stumap">' + ['sched', 'res', 'rank'].map(function(q){ var lq = stuLockOf(q), s = lq.s && STU_STY[lq.s] ? lq.s : o.sty[q]; return '<button type="button" class="' + (q === k ? 'on' : '') + '" onclick="A.stuKind(\'' + q + '\')">' + stuSwatch(s) + '<span><b>' + esc(names[q]) + '</b>' + esc(L10(STU_STY[s].n[0], STU_STY[s].n[1])) + (lq.s ? ' \uD83D\uDD12' : '') + '</span></button>'; }).join('') + '</div>' +
+    (L.s ? '' : '<div class="row">' + btn(L10('Use this design for all 3 pictures', 'استخدم التصميم ده للصور الـ3'), 'A.stuAll()', 'sm ghost') + '</div>');
+  var mine = o.mine.length ? '<div class="stumine">' + o.mine.map(function(sp){ return '<span class="chip">' + stuSwatch('my_' + sp.id) + ' ' + esc(sp.name) + ' <button type="button" class="btn sm ghost" aria-label="' + esc(L10('Delete', 'امسح')) + '" onclick="A.stuMineDel(\'' + sp.id + '\')">\uD83D\uDDD1</button></span>'; }).join('') + '</div>' : '';
+  var copy = '<h4>\uD83D\uDCF7 ' + L10('Copy a design from a photo', 'انسخ تصميم من صورة') + '</h4><p class="mut">' + L10('Upload any schedule, results or ranking picture you like. The studio copies its colours and style, works out which picture it is and applies the new design to that picture. Your own data is used – not the text in the photo.', 'ارفع أي صورة جدول أو نتايج أو ترتيب عاجباك. الاستوديو بياخد ألوانها وستايلها، ويعرف نوعها، ويحط التصميم الجديد على الصورة دي. بياناتك انت اللي بتتحط – مش الكلام اللي في الصورة.') + '</p>' +
+    '<div class="grid2">' + fld(L10('This photo is a', 'الصورة دي'), '<select id="stuAs" onchange="A.stuAs(this.value)">' + [['auto', L10('Find out automatically', 'اعرفها لوحدك')], ['sched', names.sched], ['res', names.res], ['rank', names.rank]].map(function(q){ return '<option value="' + q[0] + '"' + (STU_CP.as === q[0] ? ' selected' : '') + '>' + esc(q[1]) + '</option>'; }).join('') + '</select>') +
+    fld(L10('Photo', 'الصورة'), '<input type="file" id="stuCpF" accept="image/*" onchange="A.stuCopy(this)"' + (STU_CP.st === 'busy' ? ' disabled' : '') + '>') + '</div>' +
+    '<p class="mut" id="stuCpMsg" aria-live="polite">' + esc(STU_CP.msg || '') + '</p>' + mine;
+  var a = h.indexOf('<h4>' + L10('Design', 'التصميم') + '</h4>'), b = h.indexOf('<h4>' + L10('Layout', 'الترتيب') + '</h4>');
+  if (a >= 0 && b > a) h = h.slice(0, a) + '<h4>' + L10('Design', 'التصميم') + ' – ' + names[k] + '</h4>' + pick + h.slice(b);
+  if (L.l){ h = h.replace(/<h4>[^<]*<\/h4><div class="chips">(<button type="button" class="chip[^"]*" aria-pressed="[^"]*" onclick="A\.stuLay[\s\S]*?)<\/div>/, function(m){ return m.replace(/<div class="chips">[\s\S]*$/, '<p class="mut">\uD83D\uDD12 ' + esc(L10(((STU_LAY[k] || []).filter(function(q){ return q[0] === L.l; })[0] || ['', L.l, L.l])[1], ((STU_LAY[k] || []).filter(function(q){ return q[0] === L.l; })[0] || ['', L.l, L.l])[2])) + ' – ' + L10('set by the platform owner', 'اختيار صاحب المنصة') + '</p>'); }); }
+  var e = h.lastIndexOf('</section>'); if (e > 0) h = h.slice(0, e) + copy + h.slice(e);
+  return h.replace(/10 designs/g, keys.length + ' designs'); }; })();
+(function(){ var t = VIEWS.tools; if (t) VIEWS.tools = function(){ var h = t.apply(this, arguments); if (typeof h !== 'string') return h; return h.replace('Schedule, results and ranking pictures in 10 designs and 5 sizes.', L10('Schedule, results and ranking pictures in ', '') + Object.keys(STU_STY).length + L10(' designs and 5 sizes.', '')).replace('صور الجدول والنتايج والترتيب بـ10 تصميمات و5 مقاسات.', 'صور الجدول والنتايج والترتيب بـ' + Object.keys(STU_STY).length + ' تصميم و5 مقاسات.'); }; })();
+var STU_GUARD = function(){ if (studioOK()) return true; toast(L10('Picture studio is a Pro feature. Ask the platform owner to turn it on for your club.', 'استوديو الصور ميزة Pro. اطلب من صاحب المنصة يفعّلها لناديك.')); return false; };
+['stuSet', 'stuLay', 'stuOpt', 'stuCol', 'stuReset', 'stuGo'].forEach(function(n){ var f = A[n]; if (typeof f !== 'function') return; A[n] = function(){ if (!STU_GUARD()) return; return f.apply(this, arguments); }; });
+Object.assign(A, {
+  stuDes:function(v){ if (!STU_GUARD() || !STU_STY[v] || stuLockOf(STU.kind).s) return; var o = stuCfg(); o.sty[STU.kind] = v; stuSave(o); render(); },
+  stuStep:function(d){ if (!STU_GUARD() || stuLockOf(STU.kind).s) return; var o = stuCfg(), ks = Object.keys(STU_STY), i = ks.indexOf(o.sty[STU.kind]); i = (i + d + ks.length) % ks.length; o.sty[STU.kind] = ks[i]; stuSave(o); render(); },
+  stuAll:function(){ if (!STU_GUARD()) return; var o = stuCfg(), v = o.sty[STU.kind]; ['sched', 'res', 'rank'].forEach(function(k){ o.sty[k] = v; }); o.style = v; stuSave(o); toast(L10('Same design for schedule, results and ranking', 'نفس التصميم للجدول والنتايج والترتيب')); render(); },
+  stuAs:function(v){ STU_CP.as = v; },
+  stuMineDel:function(id){ if (!STU_GUARD()) return; var o = stuCfg(); o.mine = o.mine.filter(function(s){ return s.id !== id; }); ['sched', 'res', 'rank'].forEach(function(k){ if (o.sty[k] === 'my_' + id) o.sty[k] = 'club'; }); if (o.style === 'my_' + id) o.style = 'club'; stuSave(o); stuRegMine(); render(); },
+  stuCopy:function(inp){ if (!STU_GUARD()) return; var f = inp && inp.files && inp.files[0]; if (!f) return; if (!/^image\//.test(f.type || 'image/')){ say(L10('Please choose a picture file.', 'اختار ملف صورة لو سمحت.')); return; } if (f.size > 15e6){ say(L10('The picture is too big (max 15 MB).', 'الصورة كبيرة قوي (أقصى حاجة 15 ميجا).')); return; }
+    var setMsg = function(m){ STU_CP.msg = m; var el = $('stuCpMsg'); if (el) el.textContent = m; };
+    STU_CP.st = 'busy'; setMsg(L10('Reading the colours…', 'بنقرا الألوان…'));
+    var rd = new FileReader(); rd.onerror = function(){ STU_CP.st = ''; setMsg(L10('Could not open this picture.', 'مقدرناش نفتح الصورة دي.')); };
+    rd.onload = function(){ var im = new Image(); im.onerror = rd.onerror; im.onload = function(){ var sp; try { sp = stuAnalyze(im); } catch(e){ STU_CP.st = ''; setMsg(L10('Could not read this picture.', 'مقدرناش نقرا الصورة دي.')); return; }
+        var o0 = stuCfg(), n = (o0.mine || []).length + 1; sp.id = Date.now().toString(36); sp.name = L10('From photo ', 'من صورة ') + n;
+        var finish = function(det){ var o = stuCfg(), kind = STU_CP.as !== 'auto' ? STU_CP.as : (det && det.k) || STU.kind || 'sched';
+          o.mine = (o.mine || []).concat([sp]).slice(-12); o.sty[kind] = 'my_' + sp.id; if (det && det.k === kind && det.lay && !stuLockOf(kind).l) o.lay[kind] = det.lay; stuSave(o); stuRegMine(); STU.kind = kind; STU_CP.st = '';
+          var nm = { sched:L10('Schedule', 'الجدول'), res:L10('Results', 'النتايج'), rank:L10('Ranking', 'الترتيب') }[kind];
+          STU_CP.msg = '✅ ' + L10('New design "', 'تصميم جديد "') + sp.name + L10('" added to the ', '" اتضاف لصورة ') + nm + (STU_CP.as === 'auto' && !det ? L10(' (could not tell the picture type – choose it above and upload again if this is wrong).', ' (مقدرناش نعرف نوع الصورة – اختاره فوق وارفعها تاني لو ده غلط).') : '.') + (stuLockOf(kind).s ? ' ' + L10('The owner has locked this picture\u2019s design, so it will show on the other pictures only after the lock is removed.', 'صاحب المنصة قافل تصميم الصورة دي، فالتصميم هيظهر بعد ما يشيل القفل.') : '');
+          render(); };
+        if (STU_CP.as !== 'auto') return finish(null);
+        setMsg(L10('Colours copied. Working out which picture it is (needs internet the first time)…', 'خدنا الألوان. بنشوف نوع الصورة (محتاج إنترنت أول مرة)…'));
+        var c = cv(Math.min(1400, im.width), Math.round(Math.min(1400, im.width) * im.height / im.width)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        stuDetectKind(c).then(finish); }; im.src = rd.result; }; rd.readAsDataURL(f); },
+  stuGo:function(){ if (!STU_GUARD()) return; var k = STU.kind; if (!stuHas(k)) return; stuMake(k, function(c){ if (!c){ say(L10('Could not create the picture', 'مقدرناش نعمل الصورة')); return; } var st = stuEff(k, stuCfg()).style.replace(/^my_.*/, 'custom'); showImage(c, ({ sched:'schedule', res:'results', rank:'ranking' })[k] + '-' + st + '.png'); }); }
+});
+(function(){ var _al = allowed; allowed = function(name, args){ if (/^stu[A-Z]/.test(name) && name !== 'stuAs' && !studioOK()){ setTimeout(function(){ try { STU_GUARD(); } catch(e){} }, 0); return false; } return _al(name, args); }; })();
+/* ---------- Owner tab: Picture studio access + lock designs per club ---------- */
+(function(){ var _vf = vFeatures; vFeatures = function(){ var h = _vf.apply(this, arguments); if (typeof h !== 'string') return h;
+  var clubs = (PLAT.list || []).filter(function(c){ return c.status !== 'pending'; }), c = clubs.filter(function(x){ return x.id === OWN.cid; })[0];
+  var PSN = String(tr('Picture studio')).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); h = h.replace(new RegExp('(' + PSN + '<\\/span><div class="seg sm">[\\s\\S]*?<\\/div><\\/div>)'), '$1<p class="mut">⭐ ' + L10('Picture studio always needs your OK: clubs get it only when they are ⭐ Pro, when you give it to them below, or when you set it to Free here – even while “Everything free” is on.', 'استوديو الصور محتاج موافقتك دايماً: النادي ياخده لو ⭐ Pro، أو لو انت اديته تحت، أو لو خليته مجاني هنا – حتى لو «كله مجاني» شغال.') + '</p>');
+  if (!c) return h;
+  var ok = stuAccess(c); h = h.replace(new RegExp('(' + PSN + ' <span class="tag )(lv|warn)(">)[^<]*(<\\/span>)'), function(m, a, b, d, e){ return a + (ok ? 'lv' : 'warn') + d + (ok ? L10('on', 'متاح') : L10('locked', 'مقفول')) + e; });
+  var L = (PLANS.stuLock || {})[c.id] || {}, nm = { sched:L10('Schedule', 'الجدول'), res:L10('Results', 'النتايج'), rank:L10('Ranking', 'الترتيب') };
+  var box = crd('\uD83C\uDFA8 ' + L10('Picture studio – ', 'استوديو الصور – ') + esc(c.name), '<p class="mut">' + (ok ? '✅ ' + L10('This club can use the Picture studio.', 'النادي ده يقدر يستخدم استوديو الصور.') : '\uD83D\uDD12 ' + L10('This club cannot use the Picture studio yet. Switch it to ⭐ Pro or choose “Always give” for Picture studio above.', 'النادي ده لسه مش متاح له استوديو الصور. خليه ⭐ Pro أو اختار «متاح دايماً» لاستوديو الصور فوق.')) + '</p>' +
+    '<div class="row">' + (ok ? btn('\uD83D\uDEAB ' + L10('Remove access', 'اقفل الاستوديو'), 'A.stuOwnAcc(' + jsq(c.id) + ',\'off\')', 'sm ghost') : btn('✅ ' + L10('Give access', 'افتح الاستوديو'), 'A.stuOwnAcc(' + jsq(c.id) + ',\'on\')', 'sm pri')) + '</div>' +
+    '<h4>\uD83D\uDD12 ' + L10('Lock a design for this club', 'اقفل تصميم للنادي ده') + '</h4><p class="mut">' + L10('A locked design cannot be changed by the club. Choose “Club chooses” to unlock.', 'التصميم المقفول النادي مش هيقدر يغيره. اختار «النادي يختار» عشان تفتحه.') + '</p>' +
+    ['sched', 'res', 'rank'].map(function(k){ var q = L[k] || {}; return '<div class="grid2">' + fld(nm[k] + ' – ' + L10('design', 'التصميم'), stuDesignSel(q.s || '', 'stl_' + k, 'A.stuOwnLock(' + jsq(c.id) + ',\'' + k + '\',\'s\',this.value)', '<option value=""' + (q.s ? '' : ' selected') + '>' + esc(L10('Club chooses', 'النادي يختار')) + '</option>', 1)) +
+      fld(nm[k] + ' – ' + L10('layout', 'الترتيب'), '<select onchange="A.stuOwnLock(' + jsq(c.id) + ',\'' + k + '\',\'l\',this.value)"><option value="">' + esc(L10('Club chooses', 'النادي يختار')) + '</option>' + (STU_LAY[k] || []).map(function(l){ return '<option value="' + l[0] + '"' + (q.l === l[0] ? ' selected' : '') + '>' + esc(L10(l[1], l[2])) + '</option>'; }).join('') + '</select>') + '</div>'; }).join('') +
+    '<div class="row">' + btn(L10('Unlock all designs for this club', 'افتح كل التصميمات للنادي ده'), 'A.stuOwnUnlock(' + jsq(c.id) + ')', 'sm ghost') + '</div>');
+  return h + box; }; })();
+Object.assign(A, {
+  stuOwnAcc:function(cid, v){ if (!ADMIN) return; var p = plansCopy(), c = p.club[cid] = p.club[cid] || {}; c.studio = v; plansSave(p, v === 'on' ? L10('Picture studio turned on for this club', 'استوديو الصور اتفتح للنادي ده') : L10('Picture studio turned off for this club', 'استوديو الصور اتقفل للنادي ده')); },
+  stuOwnLock:function(cid, k, f, v){ if (!ADMIN) return; var p = plansCopy(); p.stuLock = p.stuLock || {}; var c = p.stuLock[cid] = p.stuLock[cid] || {}, q = c[k] = c[k] || {}; if (v) q[f] = v; else delete q[f]; if (!Object.keys(q).length) delete c[k]; if (!Object.keys(c).length) delete p.stuLock[cid]; plansSave(p); },
+  stuOwnUnlock:function(cid){ if (!ADMIN) return; var p = plansCopy(); if (p.stuLock) delete p.stuLock[cid]; plansSave(p, L10('Designs unlocked', 'التصميمات اتفتحت')); }
+});
+try { if (typeof gateActs === 'function') gateActs(A); } catch(e){}
 
 </script>
 </body>
