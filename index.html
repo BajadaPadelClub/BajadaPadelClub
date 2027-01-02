@@ -3,7 +3,115 @@
 <head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
 <!-- Claude artifact capabilities (declare when publishing): {"db":{},"user":{},"sample":{},"dictation":{},"downloads":true} -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; font-src 'self' data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests; frame-src 'none'; child-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0Y23PakwxeWkYFsmqF7rhjIAVi3v/C/9YBhjqY3irGM=' 'sha256-irkPk3SGW1ToRzo9K/Z6WVmZ4tsKjKYwpt83G+dGXls=' 'sha256-3hPMh2BbRpq/6NB2MrHdR7R7ap+lDdctbuDz5EVQWzo=' 'sha256-4xO3JsGYk4RNrYspOrq4WVL68MYgEfMy7s/eRYlD/bU=' 'sha256-5muCsB0TC2OZUnyNgr9D6An8GiZZkg68uwCALRd0+8Q=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://cdn.jsdelivr.net https://tessdata.projectnaptha.com; font-src 'self' data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self' blob:; upgrade-insecure-requests; frame-src 'none'; child-src 'self'">
+<script>
+/* ===== v8.7: strict Content-Security-Policy support – inline event handlers are run by a small safe interpreter (no eval) ===== */
+(function(){
+  var EVS = 'click|change|input|toggle|keydown|keyup|submit|dblclick|focus|blur';
+  var RX = new RegExp('(\\s)on(' + EVS + ')\\s*=', 'gi');
+  function fix(h){ return typeof h === 'string' && h.indexOf('on') >= 0 ? h.replace(RX, '$1data-bjon-$2=') : h; }
+  window.bjFixHTML = fix;
+  try {
+    var dI = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML'); Object.defineProperty(Element.prototype, 'innerHTML', { configurable:true, enumerable:dI.enumerable, get:dI.get, set:function(v){ dI.set.call(this, fix(v)); } });
+    var dO = Object.getOwnPropertyDescriptor(Element.prototype, 'outerHTML'); Object.defineProperty(Element.prototype, 'outerHTML', { configurable:true, enumerable:dO.enumerable, get:dO.get, set:function(v){ dO.set.call(this, fix(v)); } });
+    var iA = Element.prototype.insertAdjacentHTML; Element.prototype.insertAdjacentHTML = function(p, v){ return iA.call(this, p, fix(v)); };
+    var sA = Element.prototype.setAttribute; Element.prototype.setAttribute = function(n, v){ var m = /^on([a-z]+)$/i.exec(String(n)); if (m && new RegExp('^(' + EVS + ')$', 'i').test(m[1])) n = 'data-bjon-' + m[1].toLowerCase(); return sA.call(this, n, v); };
+  } catch(e){}
+  /* ---------- tiny JavaScript-subset interpreter ---------- */
+  var KW = { 'true':1, 'false':1, 'null':1, 'undefined':1, 'this':1, 'function':1, 'if':1, 'else':1, 'return':1, 'typeof':1, 'var':1, 'new':1 };
+  function lex(s){ var t = [], i = 0, n = s.length;
+    while (i < n){ var c = s[i];
+      if (/\s/.test(c)){ i++; continue; }
+      if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(s[i + 1] || ''))){ var j = i; while (j < n && /[0-9.eE]/.test(s[j])) j++; t.push({ t:'n', v:parseFloat(s.slice(i, j)) }); i = j; continue; }
+      if (/[A-Za-z_$\u00C0-\uFFFF]/.test(c)){ var k = i; while (k < n && /[A-Za-z0-9_$\u00C0-\uFFFF]/.test(s[k])) k++; var w = s.slice(i, k); t.push(KW[w] ? { t:'k', v:w } : { t:'i', v:w }); i = k; continue; }
+      if (c === '"' || c === "'"){ var q = c, o = '', m = i + 1; while (m < n && s[m] !== q){ if (s[m] === '\\'){ m++; var e = s[m]; if (e === 'n') o += '\n'; else if (e === 't') o += '\t'; else if (e === 'u'){ o += String.fromCharCode(parseInt(s.substr(m + 1, 4), 16)); m += 4; } else o += e; m++; continue; } o += s[m++]; } t.push({ t:'s', v:o }); i = m + 1; continue; }
+      var three = s.substr(i, 3), two = s.substr(i, 2);
+      if (three === '===' || three === '!=='){ t.push({ t:'p', v:three }); i += 3; continue; }
+      if (['==', '!=', '<=', '>=', '&&', '||', '+=', '-=', '++', '--'].indexOf(two) >= 0){ t.push({ t:'p', v:two }); i += 2; continue; }
+      if ('(){}[];,.?:=+-*/%!<>'.indexOf(c) >= 0){ t.push({ t:'p', v:c }); i++; continue; }
+      throw new Error('bad char ' + c); }
+    t.push({ t:'e' }); return t; }
+  function parse(src){ var T = lex(src), p = 0;
+    var pk = function(v, o){ var x = T[p + (o || 0)]; return v === undefined ? x : x && (x.t === 'p' || x.t === 'k') && x.v === v; };
+    var eat = function(v){ if (!pk(v)) throw new Error('expected ' + v + ' at ' + p); return T[p++]; };
+    function stmts(end){ var L = []; while (!(end ? pk(end) : T[p].t === 'e')){ if (pk(';')){ p++; continue; } L.push(stmt()); } return { k:'blk', b:L }; }
+    function stmt(){ if (pk('if')){ p++; eat('('); var c = expr(); eat(')'); var a = stmt(), b = null; if (pk(';') && pk('else', 1)) p++; if (pk('else')){ p++; b = stmt(); } return { k:'if', c:c, a:a, b:b }; }
+      if (pk('{')){ p++; var B = stmts('}'); eat('}'); return B; }
+      if (pk('return')){ p++; var r = (pk(';') || pk('}') || T[p].t === 'e') ? null : expr(); return { k:'ret', v:r }; }
+      if (pk('var')){ p++; var nm = T[p++].v, iv = null; if (pk('=')){ p++; iv = asg(); } return { k:'var', n:nm, v:iv }; }
+      var e = expr(); return { k:'ex', e:e }; }
+    function expr(){ var e = asg(); while (pk(',')){ p++; var r = asg(); e = { k:'seq', a:e, b:r }; } return e; }
+    function asg(){ var l = tern(); if (pk('=') || pk('+=') || pk('-=')){ var op = T[p++].v, r = asg(); return { k:'asg', op:op, l:l, r:r }; } return l; }
+    function tern(){ var c = bin(0); if (pk('?')){ p++; var a = asg(); eat(':'); var b = asg(); return { k:'tern', c:c, a:a, b:b }; } return c; }
+    var PR = [['||'], ['&&'], ['===', '!==', '==', '!='], ['<', '>', '<=', '>='], ['+', '-'], ['*', '/', '%']];
+    function bin(l){ if (l >= PR.length) return un(); var e = bin(l + 1); while (T[p].t === 'p' && PR[l].indexOf(T[p].v) >= 0){ var op = T[p++].v, r = bin(l + 1); e = { k:'bin', op:op, a:e, b:r }; } return e; }
+    function un(){ if (pk('!') || pk('-') || pk('+')){ var op = T[p++].v; return { k:'un', op:op, a:un() }; } if (pk('typeof')){ p++; return { k:'un', op:'typeof', a:un() }; }
+      if (pk('++') || pk('--')){ var o2 = T[p++].v, a2 = un(); return { k:'asg', op:o2 === '++' ? '+=' : '-=', l:a2, r:{ k:'lit', v:1 } }; } return post(); }
+    function post(){ var e = prim(); for (;;){ if (pk('.')){ p++; var id = T[p++]; e = { k:'mem', o:e, p:{ k:'lit', v:id.v } }; }
+        else if (pk('[')){ p++; var ix = expr(); eat(']'); e = { k:'mem', o:e, p:ix }; }
+        else if (pk('(')){ p++; var A = []; while (!pk(')')){ A.push(asg()); if (pk(',')) p++; } eat(')'); e = { k:'call', f:e, a:A }; }
+        else if (pk('++') || pk('--')){ var o3 = T[p++].v; e = { k:'asg', op:o3 === '++' ? '+=' : '-=', l:e, r:{ k:'lit', v:1 } }; }
+        else return e; } }
+    function prim(){ var x = T[p++];
+      if (x.t === 'n' || x.t === 's') return { k:'lit', v:x.v };
+      if (x.t === 'i') return { k:'id', n:x.v };
+      if (x.t === 'k'){ if (x.v === 'true') return { k:'lit', v:true }; if (x.v === 'false') return { k:'lit', v:false }; if (x.v === 'null') return { k:'lit', v:null }; if (x.v === 'undefined') return { k:'lit', v:undefined }; if (x.v === 'this') return { k:'this' };
+        if (x.v === 'function'){ if (T[p].t === 'i') p++; eat('('); var ps = []; while (!pk(')')){ ps.push(T[p++].v); if (pk(',')) p++; } eat(')'); eat('{'); var b = stmts('}'); eat('}'); return { k:'fn', ps:ps, b:b }; }
+        if (x.v === 'new'){ var c = post(); return { k:'new', c:c }; } }
+      if (x.t === 'p'){ if (x.v === '('){ var e = expr(); eat(')'); return e; }
+        if (x.v === '{'){ var props = []; while (!pk('}')){ var kt = T[p++], key = kt.v; eat(':'); props.push([key, asg()]); if (pk(',')) p++; } eat('}'); return { k:'obj', ps:props }; }
+        if (x.v === '['){ var items = []; while (!pk(']')){ items.push(asg()); if (pk(',')) p++; } eat(']'); return { k:'arr', it:items }; } }
+      throw new Error('unexpected ' + (x.v || x.t)); }
+    var prog = stmts(); return prog; }
+  var RET = {};
+  function look(sc, n){ for (var s = sc; s; s = s.up){ if (Object.prototype.hasOwnProperty.call(s.v, n)) return s; } return null; }
+  function ev(N, sc){ switch (N.k){
+    case 'lit': return N.v;
+    case 'this': return sc.self;
+    case 'id': var s = look(sc, N.n); if (s) return s.v[N.n]; if (N.n === 'event') return sc.event; if (!(N.n in window)) throw new ReferenceError(N.n + ' is not defined'); return window[N.n];
+    case 'mem': var o = ev(N.o, sc), k = ev(N.p, sc); if (o == null) throw new TypeError('Cannot read ' + k); return o[k];
+    case 'call': var fn, th; if (N.f.k === 'mem'){ th = ev(N.f.o, sc); if (th == null) throw new TypeError('Cannot read ' + ev(N.f.p, sc)); fn = th[ev(N.f.p, sc)]; } else { th = undefined; fn = ev(N.f, sc); }
+      if (typeof fn !== 'function') throw new TypeError('not a function'); var args = N.a.map(function(a){ return ev(a, sc); }); return fn.apply(th, args);
+    case 'new': var C = N.c.k === 'call' ? ev(N.c.f, sc) : ev(N.c, sc), ar = N.c.k === 'call' ? N.c.a.map(function(a){ return ev(a, sc); }) : []; return new (Function.prototype.bind.apply(C, [null].concat(ar)))();
+    case 'asg': var val = ev(N.r, sc), put = function(cur){ return N.op === '+=' ? cur + val : N.op === '-=' ? cur - val : val; };
+      if (N.l.k === 'id'){ var ss = look(sc, N.l.n); if (ss){ ss.v[N.l.n] = put(ss.v[N.l.n]); return ss.v[N.l.n]; } window[N.l.n] = put(window[N.l.n]); return window[N.l.n]; }
+      if (N.l.k === 'mem'){ var ob = ev(N.l.o, sc), key = ev(N.l.p, sc); ob[key] = put(ob[key]); return ob[key]; } throw new Error('bad assignment');
+    case 'tern': return ev(N.c, sc) ? ev(N.a, sc) : ev(N.b, sc);
+    case 'un': if (N.op === 'typeof'){ if (N.a.k === 'id' && !look(sc, N.a.n) && !(N.a.n in window)) return 'undefined'; return typeof ev(N.a, sc); } var v = ev(N.a, sc); return N.op === '!' ? !v : N.op === '-' ? -v : +v;
+    case 'bin': if (N.op === '&&'){ var l1 = ev(N.a, sc); return l1 ? ev(N.b, sc) : l1; } if (N.op === '||'){ var l2 = ev(N.a, sc); return l2 ? l2 : ev(N.b, sc); }
+      var a = ev(N.a, sc), b = ev(N.b, sc); switch (N.op){ case '===': return a === b; case '!==': return a !== b; case '==': return a == b; case '!=': return a != b; case '<': return a < b; case '>': return a > b; case '<=': return a <= b; case '>=': return a >= b; case '+': return a + b; case '-': return a - b; case '*': return a * b; case '/': return a / b; case '%': return a % b; } break;
+    case 'seq': ev(N.a, sc); return ev(N.b, sc);
+    case 'obj': var O = {}; N.ps.forEach(function(q){ O[q[0]] = ev(q[1], sc); }); return O;
+    case 'arr': return N.it.map(function(a){ return ev(a, sc); });
+    case 'fn': return function(){ var loc = { v:{}, up:sc, self:this, event:sc.event }, A2 = arguments; N.ps.forEach(function(nm, i){ loc.v[nm] = A2[i]; }); var r = run(N.b, loc); return r === RET ? loc.rv : undefined; };
+    case 'blk': return run(N, sc);
+    case 'if': if (ev(N.c, sc)) return exe(N.a, sc); if (N.b) return exe(N.b, sc); return;
+    case 'ret': sc.rv = N.v ? ev(N.v, sc) : undefined; return RET;
+    case 'var': sc.v[N.n] = N.v ? ev(N.v, sc) : undefined; return;
+    case 'ex': return ev(N.e, sc); }
+    throw new Error('bad node ' + N.k); }
+  function exe(N, sc){ return N.k === 'blk' ? run(N, sc) : (N.k === 'if' || N.k === 'ret' || N.k === 'var' || N.k === 'ex') ? ev(N, sc) : ev(N, sc); }
+  function run(B, sc){ for (var i = 0; i < B.b.length; i++){ var r = exe(B.b[i], sc); if (r === RET) return RET; } }
+  var CACHE = {};
+  function compile(src){ if (CACHE[src]) return CACHE[src]; var c; try { c = parse(src); } catch(e){ c = { err:e }; } CACHE[src] = c; return c; }
+  window.bjRunHandler = function(src, el, event){ var c = compile(src); if (c.err){ try { console.error('Handler not supported: ' + src, c.err); if (typeof errPush === 'function') errPush('Handler not supported: ' + String(src).slice(0, 80)); } catch(x){} return; }
+    var sc = { v:{}, up:null, self:el, event:event }; var r = run(c, sc); return r === RET ? sc.rv : undefined; };
+  window.bjCompile = compile;
+  /* ---------- delegation ---------- */
+  function on(type, capture){ document.addEventListener(type, function(e){ var a = 'data-bjon-' + type, el = e.target;
+      if (!el || el.nodeType !== 1) el = el && el.parentElement;
+      if (capture){ if (el && el.getAttribute && el.hasAttribute(a)) fire(el, a, e); return; }
+      while (el && el !== document){ if (el.getAttribute && el.hasAttribute(a)){ fire(el, a, e); if (e.cancelBubble) return; } el = el.parentElement; } }, capture); }
+  function fire(el, a, e){ var src = el.getAttribute(a); if (!src) return; var r; try { r = window.bjRunHandler(src, el, e); } catch(x){ try { console.error(x); if (typeof errPush === 'function') errPush(String(x && x.message || x).slice(0, 200)); } catch(y){} } if (r === false){ e.preventDefault(); } }
+  ['click', 'change', 'input', 'keydown', 'keyup', 'submit', 'dblclick'].forEach(function(t){ on(t, false); });
+  ['toggle', 'focus', 'blur'].forEach(function(t){ on(t, true); });
+  /* static markup already in the page */
+  function sweep(root){ try { (root || document).querySelectorAll('*').forEach(function(el){ for (var i = el.attributes.length - 1; i >= 0; i--){ var at = el.attributes[i], m = /^on([a-z]+)$/i.exec(at.name); if (m && new RegExp('^(' + EVS + ')$', 'i').test(m[1])){ el.setAttribute('data-bjon-' + m[1].toLowerCase(), at.value); el.removeAttribute(at.name); } } }); } catch(e){} }
+  window.bjSweep = sweep;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ sweep(); }); else sweep();
+})();
+
+</script>
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -2735,11 +2843,12 @@ function fxSchedule(E, F, startR, kept, rnd, maxSlots){
     var idRun = qt ? Math.ceil(pt / qt) : 999, idRest = qt ? Math.ceil(qt / pt) : 0;
     function fk(n){ return gc[n] * 10000 + (last[n] + 10) * 10 + (last[n] === r - 1 ? run[n] : 0); }
   var rem = F.slice(), r = startR, guard = 0;
-  while (rem.length && guard++ < 400 && (maxSlots == null || r - startR < maxSlots)){
-    var best = null, bsc = -Infinity;
+  while (rem.length && guard++ < Math.max(400, F.length + 10) && (maxSlots == null || r - startR < maxSlots)){
+    var best = null, bsc = -Infinity, fkc = {}; E.forEach(function(e){ fkc[e.n] = fk(e.n); }); var fkey = function(x){ var a = fkc[x[0].n], b = fkc[x[1].n]; return Math.max(a, b) + Math.min(a, b) / 2; };
+    var can = {}; rem.forEach(function(f){ can[f[0].n] = can[f[1].n] = 1; });
           for (var tr = 0, trN = Math.min(fxSchedule.tries || 240, Math.max(6, Math.floor(8000 / Math.max(1, rem.length)))); tr < trN; tr++){
         var ord = rem.slice(); if (tr) ord = shuffle(ord, rnd);
-        ord.sort(function(x, y){ return (Math.max(fk(x[0].n), fk(x[1].n)) + Math.min(fk(x[0].n), fk(x[1].n)) / 2) - (Math.max(fk(y[0].n), fk(y[1].n)) + Math.min(fk(y[0].n), fk(y[1].n)) / 2); });
+        ord.sort(function(x, y){ return fkey(x) - fkey(y); });
       if (tr) ord = ord.map(function(f, i){ return [f, i + rnd() * 3]; }).sort(function(a, b){ return a[1] - b[1]; }).map(function(z){ return z[0]; });
       var ch = [], busy = {}, sc = 0;
       ord.forEach(function(f){ if (ch.length >= C) return; if (busy[f[0].n] || busy[f[1].n]) return; if (f[0].fl || f[1].fl) return; ch.push({ f:f }); busy[f[0].n] = busy[f[1].n] = 1; });
@@ -2753,8 +2862,7 @@ function fxSchedule(E, F, startR, kept, rnd, maxSlots){
           var oa = (fs !== 'F' && sa !== 'F' && sa === fs) ? 1 : 0, ob = (fs !== 'F' && sb !== 'F' && sb === fs) ? 1 : 0;
           return (oa - ob) || ((guestUse[a.p] || 0) - (guestUse[b.p] || 0)) || (a.p < b.p ? -1 : 1); });
         var gsel = gs[0]; busy[f[0].n] = busy[f[1].n] = busy[gsel.e.n] = 1; ch.push({ f:f, g:gsel.p, gt:gsel.e.n }); });
-              var on = {}; ch.forEach(function(c){ on[c.f[0].n] = on[c.f[1].n] = 1; }); var pen = 0, can = {};
-        rem.forEach(function(f){ can[f[0].n] = can[f[1].n] = 1; });
+              var on = {}; ch.forEach(function(c){ on[c.f[0].n] = on[c.f[1].n] = 1; }); var pen = 0;
         E.forEach(function(e){ var n = e.n; if (on[n]){ if (last[n] === r - 1 && run[n] + 1 > idRun) pen += 60 * (run[n] + 1 - idRun); }
           else if (can[n]){ var rest = r - last[n]; if (last[n] > -9 && rest > idRest) pen += 60 * (rest - idRest); if (last[n] === -9 && r - startR >= idRest) pen += 30; } });
         sc = ch.length * 1000 - sum(ch.map(function(c){ return gc[c.f[0].n] + gc[c.f[1].n]; })) * 10 - pen - ch.filter(function(c){ return c.g; }).length;
@@ -2789,10 +2897,11 @@ function fxDFS(E, F, startR, kept, C){
   var run0 = T.map(function(){ return 0; }), rest0 = T.map(function(){ return 0; });
   kept.slice().sort(function(a, b){ return a.r - b.r; }).forEach(function(m){ (m.e || []).forEach(function(n){ var i = idx[n]; if (i == null) return; run0[i] = (m.r === startR - 1) ? (run0[i] + 1) : 0; }); });
   T.forEach(function(n, i){ var lastR = -1; kept.forEach(function(m){ if ((m.e || []).indexOf(n) >= 0) lastR = Math.max(lastR, m.r); }); rest0[i] = lastR === startR - 1 ? 0 : (lastR < 0 ? 0 : startR - 1 - lastR); if (lastR !== startR - 1) run0[i] = 0; });
+  var T0 = Date.now(), DL = fx.length > 300 ? 400 : fx.length > 60 ? 1200 : 4000;
   function attempt(Lrun, Lrest, budget){
     var used = fx.map(function(){ return 0; }), run = run0.slice(), rest = rest0.slice(), lf = left.slice(), plan = [], nodes = 0, remaining = fx.length;
     function round(){
-      if (!remaining) return true; if (++nodes > budget) return false;
+      if (!remaining) return true; if (++nodes > budget || ((nodes & 127) === 0 && Date.now() - T0 > DL)){ nodes = budget + 1; return false; }
       var must = [], ban = [];
       for (var i = 0; i < nT; i++){ if (!lf[i]) continue; if (run[i] >= Lrun) ban[i] = 1; else if (rest[i] >= Lrest) must.push(i); }
       if (must.length > 2 * k) return false;
@@ -2803,7 +2912,7 @@ function fxDFS(E, F, startR, kept, C){
       return false;
     }
     function pick(ch, busy, from, m, must, cand){
-      if (++nodes > budget) return false;
+      if (++nodes > budget || ((nodes & 127) === 0 && Date.now() - T0 > DL)){ nodes = budget + 1; return false; }
       if (ch.length === m){ for (var a = 0; a < must.length; a++) if (!busy[must[a]]) return false; return apply(ch); }
       var need = must.filter(function(t){ return !busy[t]; }); if (need.length > 2 * (m - ch.length)) return false;
       var target = need.length ? need[0] : -1;
@@ -2821,7 +2930,7 @@ function fxDFS(E, F, startR, kept, C){
     return round() ? plan : null;
   }
   var tries = [[iu, ir], [iu + 1, ir], [iu, ir + 1], [iu + 1, ir + 1], [iu + 2, ir + 1], [iu + 1, ir + 2], [iu + 2, ir + 2], [iu + 3, ir + 3]];
-  for (var t = 0; t < tries.length; t++){ var p = attempt(tries[t][0], tries[t][1], 60000); if (p) return p.map(function(ch){ return ch.map(function(j){ return fx[j][2]; }); }); }
+  for (var t = 0; t < tries.length; t++){ if (Date.now() - T0 > DL) break; var p = attempt(tries[t][0], tries[t][1], 60000); if (p) return p.map(function(ch){ return ch.map(function(j){ return fx[j][2]; }); }); }
   return null;
 }
 function fxBest(E, F, startR, kept, rnd){
@@ -2831,8 +2940,8 @@ function fxBest(E, F, startR, kept, rnd){
       plan.forEach(function(ch, ri){ ch.forEach(function(f, ci){ var t = f.map(function(e){ return trioPick(e, pcnt); }); t[0].concat(t[1]).forEach(function(n){ pcnt[n] = (pcnt[n] || 0) + 1; }); res.push(canon({ r:startR + ri, c:ci, t:t, e:[f[0].n, f[1].n] })); }); });
       return { m:res, left:0 }; } }
   if (F.length < 3) return fxSchedule(E, F, startR, kept, rnd);
-  var best = null, bs = Infinity, N = F.length > 30 ? 16 : 30, tF = Date.now(); fxSchedule.tries = F.length > 150 ? 10 : F.length > 60 ? 20 : 50;
-  for (var i = 0; i < N; i++){ if (i >= 1 && Date.now() - tF > 1500) break; var sch = fxSchedule(E, F, startR, kept, i ? rngOf(Math.floor(rnd() * 1e9) + i) : rnd), q = fxRhythm(E, sch.m, kept, startR);
+  var best = null, bs = Infinity, N = F.length > 30 ? 16 : 30, tF = Date.now(); fxSchedule.tries = F.length > 300 ? 4 : F.length > 150 ? 10 : F.length > 60 ? 20 : 50;
+  for (var i = 0; i < N; i++){ if (i >= 1 && Date.now() - tF > (F.length > 300 ? 500 : 1500)) break; var sch = fxSchedule(E, F, startR, kept, i ? rngOf(Math.floor(rnd() * 1e9) + i) : rnd), q = fxRhythm(E, sch.m, kept, startR);
     var sc = sch.left * 1e6 + q.R * 50 + q.ex * 400 + q.run * 5 + q.rest * 5; if (sc < bs){ bs = sc; best = sch; } }
   fxSchedule.tries = 0; return best;
 }
@@ -13373,6 +13482,25 @@ try { if (typeof gateActs === 'function') gateActs(A); } catch(e){}
 
 
 try { if (typeof SETUP_SQL === 'string' && SETUP_SQL.indexOf('v8.6 SECURITY') < 0) SETUP_SQL += "\n-- =====================================================================\n-- v8.6 SECURITY & PRO-PLAN ENFORCEMENT (added after the QA review) \u2013 safe to run again\n-- =====================================================================\n-- 9) Which features a club has \u2013 the same rules as Owner \u2192 Free / Pro, decided by the database\ncreate or replace function public.club_feat(cid uuid, f text) returns boolean language plpgsql stable security definer set search_path = public as $$\ndeclare v jsonb; pl text; o text; t text; begin\n  if public.is_admin() then return true; end if;\n  select coalesce(plan, 'free') into pl from public.clubs where id = cid;\n  if pl is null then return false; end if;\n  select a.v into v from public.app_cfg a where a.k = 'plans';\n  v := coalesce(v, '{}'::jsonb);\n  o := v -> 'club' -> (cid::text) ->> f;\n  if o = 'on' then return true; end if;\n  if o = 'off' then return false; end if;\n  if pl = 'pro' then return true; end if;\n  t := v -> 'tier' ->> f;\n  if t is null then\n    if f = 'studio' then t := 'pro';\n    elsif v ? 'feat' then t := case when (v -> 'feat' ->> f) is not null then 'pro' else 'free' end;\n    else t := case when f in ('book','dash','pkg') then 'pro' else 'free' end; end if;\n  end if;\n  if f = 'studio' then return t = 'free'; end if;           -- Picture studio always needs your OK\n  if not coalesce((v ->> 'enforce')::boolean, false) then return true; end if;\n  return t = 'free'; end $$;\n\n-- 10) Club data: Pro parts are only stored online for clubs that have the feature\ncreate or replace function public.club_kv_pro_guard() returns trigger language plpgsql security definer set search_path = public as $$\ndeclare r record; k text; begin\n  if public.is_admin() then return new; end if;\n  if new.id like 'lg\\_%' and not public.club_feat(new.club_id, 'league') then return null; end if;   -- league data is not saved\n  if new.id = 'x' and jsonb_typeof(new.data) = 'object' then\n    for r in select * from (values\n      ('studio', array['stu']), ('book', array['book','bseen']), ('pkg', array['pkgs','wal']),\n      ('ev', array['ev','evAuto','evTpl','ciSeen']), ('lad', array['lad','ladLog','ladDone']),\n      ('coach', array['coach']), ('pay', array['payQ','payAuto','payLog','payNote','payDel','paySeen'])) as m(f, ks)\n    loop\n      if not public.club_feat(new.club_id, r.f) then\n        foreach k in array r.ks loop\n          if tg_op = 'UPDATE' and old.data ? k then new.data := jsonb_set(new.data, array[k], old.data -> k);   -- keep what was saved before\n          else new.data := new.data - k; end if;\n        end loop;\n      end if;\n    end loop;\n  end if;\n  return new; end $$;\ndrop trigger if exists club_kv_pro_guard on public.club_kv;\ncreate trigger club_kv_pro_guard before insert or update on public.club_kv for each row execute function public.club_kv_pro_guard();\n\n-- 11) Club brand (own logo & colour) only for clubs that have 'brand'\ncreate or replace function public.clubs_pro_guard() returns trigger language plpgsql security definer set search_path = public as $$ begin\n  if tg_op = 'UPDATE' and not public.is_admin() and not public.club_feat(new.id, 'brand') then new.logo := old.logo; new.acc := old.acc; end if;\n  return new; end $$;\ndrop trigger if exists clubs_pro_guard on public.clubs;\ncreate trigger clubs_pro_guard before update on public.clubs for each row execute function public.clubs_pro_guard();\n\n-- 12) Score PIN checked by the database (the app saves the PIN fingerprint here; nobody else can read it)\ncreate table if not exists public.live_pin (code text primary key, owner uuid not null default auth.uid() references auth.users on delete cascade, pin text, updated_at timestamptz default now());\nalter table public.live_pin enable row level security;\ndrop policy if exists \"pin owner\" on public.live_pin;\ncreate policy \"pin owner\" on public.live_pin for all using (auth.uid() = owner)\n  with check (auth.uid() = owner and not exists (select 1 from public.live l where l.code = live_pin.code and l.owner <> auth.uid()));\nrevoke all on public.live_pin from anon; grant select, insert, update, delete on public.live_pin to authenticated;\n\n-- 13) Inbox: wrong score PIN is refused; registrations, bookings and payment messages need the club's feature\ncreate or replace function public.inbox_pro_guard() returns trigger language plpgsql security definer set search_path = public as $$\ndeclare p text; cid uuid; f text; begin\n  if new.kind = 'score' and (new.data ? 'r') and not (new.data ? 'k') then\n    select pin into p from public.live_pin where code = new.code;\n    if coalesce(p, '') <> '' and coalesce(new.data ->> 'ph', '') <> p then raise exception 'Wrong score PIN'; end if;\n  end if;\n  f := case new.kind when 'reg' then 'ev' when 'regn' then 'ev' when 'book' then 'book' when 'pay' then 'pay' else null end;\n  if f is not null then\n    select id into cid from public.clubs where code = new.code;\n    if cid is not null and not public.club_feat(cid, f) then raise exception 'This club needs the Pro plan for this feature'; end if;\n  end if;\n  return new; end $$;\ndrop trigger if exists inbox_pro_guard on public.inbox;\ncreate trigger inbox_pro_guard before insert on public.inbox for each row execute function public.inbox_pro_guard();\n\n-- 14) Sign-up lists: players' e-mails are only returned to the organiser of that sign-up\ncreate or replace function public.ib_list(c text, ks text[]) returns setof json language sql stable security definer set search_path = public as $$\n  select json_build_object('data', case when i.kind = 'su' and not exists (select 1 from public.live l where l.code = 'su_' || i.code and l.owner = auth.uid()) then i.data - 'em' else i.data end, 'at', i.at, 'kind', i.kind)\n  from public.inbox i where i.code = c and i.kind = any(ks) and i.kind in ('su','vote','lfg','lfgj','chal','regn','ci','pred') order by i.at desc limit 500 $$;\n\n-- 15) Stricter flood limit for public inserts: 30 per code and kind per minute, 300 per code per hour\ncreate or replace function public.inbox_guard() returns trigger language plpgsql security definer set search_path = public as $$\ndeclare n int; h int; begin\n  new.at := now();\n  select count(*) into n from public.inbox where code = new.code and kind = new.kind and at > now() - interval '1 minute';\n  if n >= 30 then raise exception 'Too many requests \u2013 try again in a minute'; end if;\n  select count(*) into h from public.inbox where code = new.code and at > now() - interval '1 hour';\n  if h >= 300 then raise exception 'Too many requests \u2013 try again later'; end if;\n  return new; end $$;\n\n-- 16) permissions for the new functions\nrevoke execute on function public.club_feat(uuid, text) from public;\ngrant execute on function public.club_feat(uuid, text) to authenticated;\ngrant execute on function public.ib_list(text, text[]) to anon, authenticated;\n"; } catch(e){}
+
+/* ===== v8.7: faster History / Insights with big archives – results are cached until the archive changes ===== */
+var BJ_HV = { v:1, ref:null };
+function bjHistVer(){ if (typeof HIST !== 'undefined' && HIST !== BJ_HV.ref){ BJ_HV.ref = HIST; BJ_HV.v++; } return BJ_HV.v; }
+(function(){ var _s = saveH; saveH = function(){ BJ_HV.v++; return _s.apply(this, arguments); }; })();
+function bjMemo(fn, name, max){ var C = {}, keys = [];
+  return function(arr){ if (!Array.isArray(arr) || arguments.length > 1) return fn.apply(this, arguments);
+    var k = bjHistVer() + '|' + arr.length + '|' + (arr === HIST ? 'H' : arr.map(function(h){ return h && (h.id || h.tid) || ''; }).join(','));
+    if (C.hasOwnProperty(k)) return JSON.parse(C[k]);
+    var r = fn.apply(this, arguments), s; try { s = JSON.stringify(r); } catch(e){ return r; }
+    C[k] = s; keys.push(k); if (keys.length > (max || 12)) delete C[keys.shift()]; return JSON.parse(s); }; }
+allTime = bjMemo(allTime, 'allTime');
+function bjHash(s){ var h = 5381, i = s.length; while (i) h = (h * 33) ^ s.charCodeAt(--i); return (h >>> 0).toString(36) + s.length; }
+function bjSessSig(){ try { return bjHash(JSON.stringify([S.tid, S.M.length, S.res, S.raw, S.abs, S.late, S.scoring, S.fmt, S.pre && S.pre.length, R, UI.lang])); } catch(e){ return String(Math.random()); } }
+(function(){ var f = levelsTable, C = {}, keys = []; if (typeof f !== 'function') return; levelsTable = function(){ var k = bjHistVer() + '|' + bjSessSig() + '|' + (RT ? 1 : 0); if (C.hasOwnProperty(k)) return JSON.parse(C[k]); var r = f.apply(this, arguments); try { C[k] = JSON.stringify(r); keys.push(k); if (keys.length > 4) delete C[keys.shift()]; } catch(e){} return r; }; })();
+['improveCard', 'whenWhereCard', 'rivalCard', 'partnerCard', 'attendCard', 'vBadgesCard'].forEach(function(n){ var f = window[n]; if (typeof f !== 'function') return; var C = {}, keys = [];
+  window[n] = function(){ if (arguments.length) return f.apply(this, arguments); var k = bjHistVer() + '|' + bjSessSig() + '|' + (typeof PF !== 'undefined' && PF ? PF.n : '') + '|' + (typeof ADMIN !== 'undefined' && ADMIN ? 1 : 0) + '|' + (typeof role === 'function' ? role() : '');
+    if (C.hasOwnProperty(k)) return C[k]; var r = f.apply(this, arguments); C[k] = r; keys.push(k); if (keys.length > 4) delete C[keys.shift()]; return r; }; });
+
 </script>
 </body>
 </html>
